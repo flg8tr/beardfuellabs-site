@@ -1,3 +1,6 @@
-/limits    /limits-2026    301
-/rovo      /rovo-readiness 301
-/sentinel  /               301
+/limits    /limits-2026           301
+/rovo      /rovo-readiness        301
+/sentinel  /                      301
+/ciso      /security-questionnaire 301
+/fields    /field-cleanup-guide   301
+/migration /dc-to-cloud-checklist 301

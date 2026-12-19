@@ -1,0 +1,528 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Jira Data Center to Cloud (2026–2029) Pre-Migration Governance Checklist — Beardfuel Labs</title>
+  <meta name="description" content="Interactive Jira Data Center to Cloud (2026–2029) pre-migration and post-migration governance checklist for Atlassian Solution Partners and enterprise migration leads. Avoid 2026 cap collisions, pass InfoSec review with zero egress, and verify Rovo AI readiness." />
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+  <link rel="canonical" href="https://beardfuellabs.com/dc-to-cloud-checklist.html" />
+  <meta property="og:title" content="Jira Data Center to Cloud (2026–2029) Pre-Migration Governance Checklist" />
+  <meta property="og:description" content="Interactive browser-local pre-migration &amp; post-migration checklist built for Atlassian Solution Partners and enterprise Jira migration leads ahead of the March 28, 2029 Data Center EOL." />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Beardfuel Labs" />
+  <meta property="og:url" content="https://beardfuellabs.com/dc-to-cloud-checklist.html" />
+  <link rel="stylesheet" href="./styles.css" />
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "TechArticle",
+      "headline": "Jira Data Center to Cloud (2026–2029) Pre-Migration Governance Checklist",
+      "description": "Interactive pre-migration and post-migration governance checklist for Atlassian Solution Partners and enterprise migration leads transitioning from Jira Data Center to Jira Cloud ahead of March 28, 2029 Data Center End-of-Life.",
+      "url": "https://beardfuellabs.com/dc-to-cloud-checklist.html",
+      "mainEntityOfPage": "https://beardfuellabs.com/dc-to-cloud-checklist.html",
+      "datePublished": "2026-12-19",
+      "dateModified": "2026-12-19",
+      "proficiencyLevel": "Intermediate",
+      "author": {
+        "@type": "Organization",
+        "name": "Beardfuel Labs",
+        "url": "https://beardfuellabs.com/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Beardfuel Labs",
+        "url": "https://beardfuellabs.com/"
+      },
+      "about": [
+        "Jira Data Center to Cloud migration",
+        "Jira Data Center End of Life March 2029",
+        "Jira Cloud 2026 enforced limits",
+        "Atlassian Solution Partner migration governance"
+      ]
+    }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="./index.html" aria-label="Beardfuel Labs Home">
+        <span class="brand-mark brand-mark-studio" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 64 64" fill="none">
+            <path d="M32 6L12 14v15.2c0 12.7 8.4 24.3 20 27.3 11.6-3 20-14.6 20-27.3V14L32 6z" fill="#0052CC" />
+            <path d="M21 25h22l4 0c-0.9 3.6-3.7 5.8-7.4 6.2L37.5 34v5.5H42v3.5H22v-3.5h4.5V34l-2.1-2.8C20.7 30.8 18 28.6 17 25h4z" fill="#FFFFFF" />
+            <rect x="27" y="21" width="10" height="2.6" rx="1.3" fill="#CCE0FF" />
+          </svg>
+        </span>
+        <span>Beardfuel Labs</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a class="nav-link" href="./index.html">Overview</a>
+        <a class="nav-link" href="./limits-2026.html">Limits Guide</a>
+        <a class="nav-link" href="./rovo-readiness.html">Rovo Readiness</a>
+        <a class="nav-link" href="./compare.html">Compare</a>
+        <a class="nav-link" href="./calculator.html">Risk Calculator</a>
+        <a class="nav-link" href="./cli.html">CLI</a>
+        <a class="nav-link" href="./partners.html">Partners</a>
+        <a class="nav-link" href="./index.html#trust-center">Trust Center</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero hero-compact">
+      <div class="container">
+        <div class="hero-eyebrow">
+          <span class="badge badge-brand">DC &rarr; Cloud 2026&ndash;2029 &middot; Pre- &amp; Post-Migration Checklist</span>
+        </div>
+        <h1>Jira Data Center to Cloud Pre-Migration Governance Checklist</h1>
+        <p class="hero-lead">
+          Built for <strong>Atlassian Solution Partners</strong> and enterprise migration leads moving off Jira Data Center ahead of the <strong>March 28, 2029 End-of-Life</strong>. Clear 2026 Cloud cap blockers, streamline InfoSec sign-off, and lock down post-migration governance &amp; Rovo AI exposure inside a single browser-local checklist.
+        </p>
+        <div class="btn-group">
+          <a class="btn btn-primary" href="./calculator.html">Scope Migration in Calculator &rarr;</a>
+          <a class="btn btn-secondary" href="./partners.html">Solution Partner Co-Sell Kit</a>
+          <a class="btn btn-secondary" href="./security-questionnaire.html">CISO Security Questionnaire</a>
+          <a class="btn btn-subtle" href="#migration-checklist">Jump to Checklist</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top: 28px;">
+      <div class="container container-narrow">
+        <nav class="article-toc mb-3" aria-label="On this page">
+          <span class="article-toc-label">On this page</span>
+          <a href="#timeline">2026–2029 Migration Reality</a>
+          <a href="#funnel-tools">Partner &amp; InfoSec Toolkit</a>
+          <a href="#migration-checklist">Interactive Pre/Post Checklist</a>
+          <a href="#next-steps">Co-Sell &amp; Next Steps</a>
+        </nav>
+
+        <section id="timeline" class="mb-3">
+          <h2>Why Governance Must Happen <em>Before</em> JCMA Cutover</h2>
+          <div class="grid-3 mt-2">
+            <article class="card">
+              <span class="badge badge-amber mb-1">March &amp; Sep 2026</span>
+              <h3>Enforced Cloud Caps</h3>
+              <p class="text-secondary text-sm">
+                Legacy DC instances routinely carry 800+ Global-context fields, 180+ work types, and bloated permission schemes. Cloud caps enforce <strong>700 fields/space</strong>, <strong>150 work types/space</strong>, and <strong>50 grants/permission</strong>.
+              </p>
+            </article>
+            <article class="card">
+              <span class="badge badge-brand mb-1">90-Day Window</span>
+              <h3>Post-Migration Remediation</h3>
+              <p class="text-secondary text-sm">
+                Imported sites exceeding caps face tight 90-day remediation windows before entity creation is blocked. Cleaning up before cutover avoids stalled team launches and emergency war rooms.
+              </p>
+            </article>
+            <article class="card">
+              <span class="badge badge-red mb-1">March 28, 2029</span>
+              <h3>Data Center End-of-Life</h3>
+              <p class="text-secondary text-sm">
+                With enterprise migration queues building toward 2029 EOL, Solution Partners need repeatable discovery, InfoSec clearance, and post-migration drift monitoring that works even on <strong>Jira Cloud Standard</strong>.
+              </p>
+            </article>
+          </div>
+        </section>
+
+        <section id="funnel-tools" class="mb-3">
+          <h2>Zero-Friction Partner, Calculator &amp; Security Toolkit</h2>
+          <div class="grid-3 mt-2">
+            <article class="card card-interactive">
+              <span class="badge badge-brand mb-1">1. Discovery</span>
+              <h3>Risk Calculator</h3>
+              <p class="text-secondary text-sm">Enter client field, work-type, grant, and filter counts to export a Markdown Readiness Summary for Statements of Work.</p>
+              <p class="mt-2"><a href="./calculator.html"><strong>Open Calculator &rarr;</strong></a></p>
+            </article>
+            <article class="card card-interactive">
+              <span class="badge badge-green mb-1">2. InfoSec Clearance</span>
+              <h3>CAIQ-Lite Questionnaire</h3>
+              <p class="text-secondary text-sm">Hand procurement 24 pre-answered controls covering zero egress, Data Residency, 8 read-only scopes, and Atlassian-only processing.</p>
+              <p class="mt-2"><a href="./security-questionnaire.html"><strong>Open Questionnaire &rarr;</strong></a></p>
+            </article>
+            <article class="card card-interactive">
+              <span class="badge badge-neutral mb-1">3. Co-Sell &amp; NFR</span>
+              <h3>Solution Partner Kit</h3>
+              <p class="text-secondary text-sm">Access NFR sandbox guidance, reseller billing details, and direct partner desk routing at <code>partners@beardfuellabs.com</code>.</p>
+              <p class="mt-2"><a href="./partners.html"><strong>Open Partner Kit &rarr;</strong></a></p>
+            </article>
+          </div>
+        </section>
+
+        <section id="migration-checklist" class="mb-3">
+          <h2>Interactive Pre-Migration &amp; Post-Migration Checklist</h2>
+          <p class="text-secondary text-sm mt-1 mb-2">
+            Work through every governance gate with your client migration squad. Progress is saved locally in your browser (<code>localStorage</code>) with zero telemetry. Export clean Markdown into your migration runbook or Statement of Work anytime.
+          </p>
+
+          <div class="checklist-card" id="migrationChecklist">
+            <div class="checklist-header">
+              <strong>Migration Governance Progress</strong>
+              <span class="checklist-counter" id="migChecklistCounter" aria-live="polite">0 / 12 completed (0%)</span>
+            </div>
+            <div class="checklist-progress" role="progressbar" aria-valuemin="0" aria-valuemax="12" aria-valuenow="0" id="migProgressBar" aria-label="Data Center to Cloud migration governance progress">
+              <div class="checklist-progress-fill" id="migProgressFill"></div>
+            </div>
+
+            <div class="checklist-toolbar">
+              <button type="button" class="btn btn-primary btn-sm" id="migCopyMdBtn">Copy Markdown Runbook</button>
+              <button type="button" class="btn btn-subtle btn-sm" id="migResetBtn">Reset Progress</button>
+              <span class="copy-status" id="migCopyStatus" role="status" aria-live="polite"></span>
+            </div>
+
+            <div class="checklist-group" data-group="Pre-Migration: Discovery & Scoping">
+              <div class="checklist-group-title">Pre-Migration: Discovery &amp; Scoping</div>
+              <div class="checklist-items">
+                <label class="checklist-item">
+                  <input type="checkbox" data-check-id="mig-pre-1-calculator" />
+                  <span class="checklist-item-body">
+                    <span class="checklist-item-title">Baseline source DC configuration counts in the Risk Calculator</span>
+                    <span class="checklist-item-desc">Capture peak custom fields, work types, permission grants, field options, releases, components, and shared JQL filters for the migration SOW.</span>
+                  </span>
+                </label>
+                <label class="checklist-item">
+                  <input type="checkbox" data-check-id="mig-pre-2-security-pack" />
+                  <span class="checklist-item-body">
+                    <span class="checklist-item-title">Share CAIQ-Lite Security Questionnaire with client InfoSec</span>
+                    <span class="checklist-item-desc">Clear governance tooling upfront using our <a href="./security-questionnaire.html">24-question zero-egress CAIQ-Lite</a> and 8 read-only Forge scopes.</span>
+                  </span>
+                </label>
+                <label class="checklist-item">
+                  <input type="checkbox" data-check-id="mig-pre-3-residency" />
+                  <span class="checklist-item-body">
+                    <span class="checklist-item-title">Confirm target Jira Cloud Data Residency region &amp; tier</span>
+                    <span class="checklist-item-desc">Verify pinning requirements (US, EU, AU, DE, UK, etc.) and flag whether the client lands on Standard (no native Site Optimizer) vs. Premium/Enterprise.</span>
+                  </span>
+                </label>
+              </div>
+            </div>
+
+            <div class="checklist-group" data-group="Pre-Migration: Hygiene & Cap De-Risking">
+              <div class="checklist-group-title">Pre-Migration: Hygiene &amp; Cap De-Risking</div>
+              <div class="checklist-items">
+                <label class="checklist-item">
+                  <input type="checkbox" data-check-id="mig-pre-4-fields" />
+                  <span class="checklist-item-body">
+                    <span class="checklist-item-title">Execute custom field cleanup &amp; narrow Global contexts</span>
+                    <span class="checklist-item-desc">Follow the <a href="./field-cleanup-guide.html">Custom Field Cleanup Playbook</a> so migrated spaces stay well below the 700-field cap without breaking <code>cf[id]</code> JQL filters.</span>
+                  </span>
+                </label>
+                <label class="checklist-item">
+                  <input type="checkbox" data-check-id="mig-pre-5-worktypes-grants" />
+                  <span class="checklist-item-body">
+                    <span class="checklist-item-title">Consolidate work types (&le;150/space) &amp; convert user grants to groups/roles (&le;50/perm)</span>
+                    <span class="checklist-item-desc">Eliminate individual user accounts inside permission schemes and merge duplicate issue/work types before JCMA runs.</span>
+                  </span>
+                </label>
+                <label class="checklist-item">
+                  <input type="checkbox" data-check-id="mig-pre-6-lists-options" />
+                  <span class="checklist-item-body">
+                    <span class="checklist-item-title">Archive stale versions, components, priorities &amp; check 20k field options</span>
+                    <span class="checklist-item-desc">Bring legacy release pipelines (&le;15,000/space), components (&le;10,000/space), site priorities (&le;100), and single-context options (&le;20,000) under September 2026 caps.</span>
+                  </span>
+                </label>
+              </div>
+            </div>
+
+            <div class="checklist-group" data-group="Post-Migration: Day 1–30 Verification & Security">
+              <div class="checklist-group-title">Post-Migration: Day 1–30 Verification &amp; Security</div>
+              <div class="checklist-items">
+                <label class="checklist-item">
+                  <input type="checkbox" data-check-id="mig-post-1-cli-gate" />
+                  <span class="checklist-item-body">
+                    <span class="checklist-item-title">Run <code>sentinel-jira-check</code> CLI baseline against target Cloud site</span>
+                    <span class="checklist-item-desc">Execute <code>npx sentinel-jira-check@0.2.0 --fail-on-critical --github-summary</code> to document post-JCMA cap proximity and generate a clean handoff artifact.</span>
+                  </span>
+                </label>
+                <label class="checklist-item">
+                  <input type="checkbox" data-check-id="mig-post-2-anonymous" />
+                  <span class="checklist-item-body">
+                    <span class="checklist-item-title">Remediate any migrated <code>Anyone</code> anonymous permission schemes</span>
+                    <span class="checklist-item-desc">Audit every scheme for unintended anonymous browse/search grants introduced during legacy Data Center imports.</span>
+                  </span>
+                </label>
+                <label class="checklist-item">
+                  <input type="checkbox" data-check-id="mig-post-3-rovo-filters" />
+                  <span class="checklist-item-body">
+                    <span class="checklist-item-title">Lock down global public &amp; org-wide JQL filters before enabling Rovo AI</span>
+                    <span class="checklist-item-desc">Complete the <a href="./rovo-readiness.html">Rovo AI Readiness Guide</a> to avoid over-exposing migrated project titles and metadata in AI search results.</span>
+                  </span>
+                </label>
+              </div>
+            </div>
+
+            <div class="checklist-group" data-group="Post-Migration: Day 31–90 Continuous Governance">
+              <div class="checklist-group-title">Post-Migration: Day 31–90 Continuous Governance</div>
+              <div class="checklist-items">
+                <label class="checklist-item">
+                  <input type="checkbox" data-check-id="mig-post-4-install-sentinel" />
+                  <span class="checklist-item-body">
+                    <span class="checklist-item-title">Install Sentinel Governance &amp; Hygiene Auditor in Cloud (Standard or Advanced)</span>
+                    <span class="checklist-item-desc">Activate strictly read-only live cap tracking (Free 0&ndash;10 users in sandboxes) inside Atlassian Forge with zero external egress.</span>
+                  </span>
+                </label>
+                <label class="checklist-item">
+                  <input type="checkbox" data-check-id="mig-post-5-drift-guard" />
+                  <span class="checklist-item-body">
+                    <span class="checklist-item-title">Enable weekly drift monitoring &amp; RFC-4180 CSV change-control exports</span>
+                    <span class="checklist-item-desc">Catch newly created Global-context fields, permission-grant spikes, and filter regressions automatically during the 90-day stabilization window.</span>
+                  </span>
+                </label>
+                <label class="checklist-item">
+                  <input type="checkbox" data-check-id="mig-post-6-cab-signoff" />
+                  <span class="checklist-item-body">
+                    <span class="checklist-item-title">Deliver Executive CISO Markdown Audit Pack for migration close-out</span>
+                    <span class="checklist-item-desc">Attach health score trend, remaining headroom across 2026 caps, and zero-egress security confirmation to final client sign-off.</span>
+                  </span>
+                </label>
+              </div>
+            </div>
+
+            <details class="md-preview">
+              <summary>Preview Markdown runbook export</summary>
+              <pre><code id="migMdPreview"></code></pre>
+            </details>
+          </div>
+        </section>
+
+        <section id="next-steps">
+          <div class="card card-highlight">
+            <h3>Running multiple Data Center &rarr; Cloud migrations?</h3>
+            <p class="text-secondary text-sm mt-1">
+              Equip your delivery practice with NFR sandboxes, co-sell enablement, and reseller billing via the Atlassian Marketplace Partner Portal. Direct partner desk: <a href="mailto:partners@beardfuellabs.com"><strong>partners@beardfuellabs.com</strong></a>.
+            </p>
+            <div class="btn-group mt-2">
+              <a class="btn btn-primary btn-sm" href="./partners.html">Open Partner Kit</a>
+              <a class="btn btn-secondary btn-sm" href="./calculator.html">Risk Calculator</a>
+              <a class="btn btn-secondary btn-sm" href="./security-questionnaire.html">Security Questionnaire</a>
+              <a class="btn btn-secondary btn-sm" href="./field-cleanup-guide.html">Field Cleanup Playbook</a>
+              <a class="btn btn-secondary btn-sm" href="./cli.html">CLI Docs</a>
+              <a class="btn btn-subtle btn-sm" href="./limits-2026.html">2026 Limits Guide</a>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-heading">Beardfuel Labs</div>
+          <p class="text-sm text-secondary" style="max-width:340px;">
+            Autonomous Cloud Governance &amp; Security Software Studio. Publisher of <strong>Sentinel Governance &amp; Hygiene Auditor</strong> for Jira Cloud &mdash; built natively on Atlassian Forge with zero external egress.
+          </p>
+          <p class="text-sm text-secondary mt-1">
+            Partners: <a href="mailto:partners@beardfuellabs.com">partners@beardfuellabs.com</a>
+          </p>
+        </div>
+        <div>
+          <div class="footer-heading">Tools &amp; Guides</div>
+          <ul class="footer-links">
+            <li><a href="./index.html">Homepage &amp; Overview</a></li>
+            <li><a href="./limits-2026.html">2026 Enforced Limits Guide</a></li>
+            <li><a href="./rovo-readiness.html">Rovo AI Readiness Guide</a></li>
+            <li><a href="./field-cleanup-guide.html">Custom Field Cleanup Playbook</a></li>
+            <li><a href="./dc-to-cloud-checklist.html">DC-to-Cloud Migration Checklist</a></li>
+            <li><a href="./compare.html">Governance Comparison</a></li>
+            <li><a href="./calculator.html">2026 Limits &amp; Rovo Risk Calculator</a></li>
+            <li><a href="./cli.html">Open-Source <code>sentinel-jira-check</code> CLI</a></li>
+            <li><a href="./partners.html">Solution Partner Co-Sell &amp; NFR Kit</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-heading">Trust &amp; Legal</div>
+          <ul class="footer-links">
+            <li><a href="./security-questionnaire.html">CISO Security Questionnaire (CAIQ-Lite)</a></li>
+            <li><a href="./privacy.html">Privacy Policy</a></li>
+            <li><a href="./terms.html">Terms of Service (EULA)</a></li>
+            <li><a href="./security.html">Security &amp; Data Residency</a></li>
+            <li><a href="./sla.html">Support &amp; SLA Statement</a></li>
+            <li><a href="./.well-known/security.txt">RFC 9116 <code>security.txt</code></a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Beardfuel Labs &middot; Zero cookies, zero analytics, zero external CDNs.</span>
+        <span>Last updated: December 19, 2026</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var STORAGE_KEY = 'bfl_dc_to_cloud_checklist_v1';
+      var root = document.getElementById('migrationChecklist');
+      if (!root) return;
+
+      var checkboxes = Array.prototype.slice.call(root.querySelectorAll('input[type="checkbox"][data-check-id]'));
+      var counterEl = document.getElementById('migChecklistCounter');
+      var barEl = document.getElementById('migProgressBar');
+      var fillEl = document.getElementById('migProgressFill');
+      var previewEl = document.getElementById('migMdPreview');
+      var statusEl = document.getElementById('migCopyStatus');
+      var copyBtn = document.getElementById('migCopyMdBtn');
+      var resetBtn = document.getElementById('migResetBtn');
+
+      function loadState() {
+        try {
+          var raw = window.localStorage.getItem(STORAGE_KEY);
+          if (!raw) return {};
+          var parsed = JSON.parse(raw);
+          return parsed && typeof parsed === 'object' ? parsed : {};
+        } catch (err) {
+          return {};
+        }
+      }
+
+      function saveState(state) {
+        try {
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (err) {
+          // Ignore storage restrictions in private browsing / sandboxed contexts.
+        }
+      }
+
+      function currentState() {
+        var state = {};
+        checkboxes.forEach(function (cb) {
+          var id = cb.getAttribute('data-check-id');
+          if (id && cb.checked) state[id] = true;
+        });
+        return state;
+      }
+
+      function buildMarkdown() {
+        var total = checkboxes.length;
+        var done = checkboxes.filter(function (cb) { return cb.checked; }).length;
+        var pct = total > 0 ? Math.round((done / total) * 100) : 0;
+        var lines = [
+          '# Jira Data Center to Cloud (2026–2029) Governance Checklist',
+          '',
+          '- **Progress:** ' + done + ' / ' + total + ' completed (' + pct + '%)',
+          '- **Source Guide:** https://beardfuellabs.com/dc-to-cloud-checklist.html',
+          '- **Partner Kit:** https://beardfuellabs.com/partners.html',
+          '- **Security Questionnaire:** https://beardfuellabs.com/security-questionnaire.html',
+          ''
+        ];
+
+        var groups = Array.prototype.slice.call(root.querySelectorAll('.checklist-group'));
+        groups.forEach(function (group) {
+          var title = group.getAttribute('data-group') || 'Checklist';
+          lines.push('## ' + title);
+          var items = Array.prototype.slice.call(group.querySelectorAll('.checklist-item'));
+          items.forEach(function (item) {
+            var cb = item.querySelector('input[type="checkbox"]');
+            var labelEl = item.querySelector('.checklist-item-title');
+            if (!cb || !labelEl) return;
+            lines.push('- [' + (cb.checked ? 'x' : ' ') + '] ' + (labelEl.textContent || '').trim());
+          });
+          lines.push('');
+        });
+
+        return lines.join('\n').trim() + '\n';
+      }
+
+      function updateUI() {
+        var total = checkboxes.length;
+        var done = 0;
+        checkboxes.forEach(function (cb) {
+          var item = cb.closest('.checklist-item');
+          if (cb.checked) {
+            done += 1;
+            if (item) item.classList.add('is-checked');
+          } else {
+            if (item) item.classList.remove('is-checked');
+          }
+        });
+
+        var pct = total > 0 ? Math.round((done / total) * 100) : 0;
+        var complete = total > 0 && done === total;
+
+        if (counterEl) {
+          counterEl.textContent = done + ' / ' + total + ' completed (' + pct + '%)';
+          counterEl.classList.toggle('is-complete', complete);
+        }
+        if (barEl) {
+          barEl.setAttribute('aria-valuenow', String(done));
+          barEl.setAttribute('aria-valuemax', String(total));
+        }
+        if (fillEl) {
+          fillEl.style.width = pct + '%';
+          fillEl.classList.toggle('is-complete', complete);
+        }
+        if (previewEl) {
+          previewEl.textContent = buildMarkdown();
+        }
+      }
+
+      function fallbackCopy(text) {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.top = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        var ok = false;
+        try {
+          ok = document.execCommand('copy');
+        } catch (err) {
+          ok = false;
+        }
+        document.body.removeChild(ta);
+        return ok;
+      }
+
+      function showStatus(msg) {
+        if (!statusEl) return;
+        statusEl.textContent = msg;
+        window.setTimeout(function () {
+          if (statusEl.textContent === msg) statusEl.textContent = '';
+        }, 2800);
+      }
+
+      var saved = loadState();
+      checkboxes.forEach(function (cb) {
+        var id = cb.getAttribute('data-check-id');
+        if (id && saved[id]) cb.checked = true;
+        cb.addEventListener('change', function () {
+          saveState(currentState());
+          updateUI();
+        });
+      });
+
+      if (resetBtn) {
+        resetBtn.addEventListener('click', function () {
+          checkboxes.forEach(function (cb) { cb.checked = false; });
+          saveState({});
+          updateUI();
+          showStatus('Checklist reset.');
+        });
+      }
+
+      if (copyBtn) {
+        copyBtn.addEventListener('click', function () {
+          var md = buildMarkdown();
+          if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+            navigator.clipboard.writeText(md).then(function () {
+              showStatus('Markdown runbook copied!');
+            }).catch(function () {
+              showStatus(fallbackCopy(md) ? 'Markdown runbook copied!' : 'Open preview below to copy.');
+            });
+          } else {
+            showStatus(fallbackCopy(md) ? 'Markdown runbook copied!' : 'Open preview below to copy.');
+          }
+        });
+      }
+
+      updateUI();
+    })();
+  </script>
+</body>
+</html>

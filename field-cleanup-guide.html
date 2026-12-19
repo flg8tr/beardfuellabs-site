@@ -1,0 +1,591 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Jira Cloud Custom Field Cleanup Playbook — Beardfuel Labs</title>
+  <meta name="description" content="Step-by-step Jira Cloud custom field cleanup playbook to stay under the 700-field March 2026 limit without breaking JQL filters, boards, or dashboards. Covers locked fields, NOT_TRACKED fields, Global vs. project contexts, cf[id] checks, and an interactive 8-step safe cleanup checklist." />
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+  <link rel="canonical" href="https://beardfuellabs.com/field-cleanup-guide.html" />
+  <meta property="og:title" content="Jira Cloud Custom Field Cleanup Playbook (Without Breaking JQL, Boards, or Dashboards)" />
+  <meta property="og:description" content="Safely reduce custom field sprawl under the 700-field March 2026 cap. Covers locked/app fields, NOT_TRACKED metadata, Global vs. scoped contexts, cf[id] JQL audits, and an interactive 8-step checklist." />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Beardfuel Labs" />
+  <meta property="og:url" content="https://beardfuellabs.com/field-cleanup-guide.html" />
+  <link rel="stylesheet" href="./styles.css" />
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "TechArticle",
+      "headline": "Jira Cloud Custom Field Cleanup Playbook (Without Breaking JQL Filters, Boards, or Dashboards)",
+      "description": "Technical playbook for safely auditing and trashing unused Jira Cloud custom fields without breaking JQL filters, agile boards, or dashboards. Covers locked/app fields, NOT_TRACKED fields, Global vs. project-scoped contexts, cf[id] dependency checks, and an 8-step safe cleanup checklist.",
+      "url": "https://beardfuellabs.com/field-cleanup-guide.html",
+      "mainEntityOfPage": "https://beardfuellabs.com/field-cleanup-guide.html",
+      "datePublished": "2026-12-19",
+      "dateModified": "2026-12-19",
+      "proficiencyLevel": "Intermediate",
+      "author": {
+        "@type": "Organization",
+        "name": "Beardfuel Labs",
+        "url": "https://beardfuellabs.com/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Beardfuel Labs",
+        "url": "https://beardfuellabs.com/"
+      },
+      "about": [
+        "Jira Cloud custom field cleanup",
+        "Jira Cloud 700 custom field limit",
+        "JQL cf[id] dependency verification",
+        "Jira Cloud configuration hygiene"
+      ]
+    }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="./index.html" aria-label="Beardfuel Labs Home">
+        <span class="brand-mark brand-mark-studio" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 64 64" fill="none">
+            <path d="M32 6L12 14v15.2c0 12.7 8.4 24.3 20 27.3 11.6-3 20-14.6 20-27.3V14L32 6z" fill="#0052CC" />
+            <path d="M21 25h22l4 0c-0.9 3.6-3.7 5.8-7.4 6.2L37.5 34v5.5H42v3.5H22v-3.5h4.5V34l-2.1-2.8C20.7 30.8 18 28.6 17 25h4z" fill="#FFFFFF" />
+            <rect x="27" y="21" width="10" height="2.6" rx="1.3" fill="#CCE0FF" />
+          </svg>
+        </span>
+        <span>Beardfuel Labs</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a class="nav-link" href="./index.html">Overview</a>
+        <a class="nav-link" href="./limits-2026.html">Limits Guide</a>
+        <a class="nav-link" href="./rovo-readiness.html">Rovo Readiness</a>
+        <a class="nav-link" href="./compare.html">Compare</a>
+        <a class="nav-link" href="./calculator.html">Risk Calculator</a>
+        <a class="nav-link" href="./cli.html">CLI</a>
+        <a class="nav-link" href="./partners.html">Partners</a>
+        <a class="nav-link" href="./index.html#trust-center">Trust Center</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero hero-compact">
+      <div class="container">
+        <div class="hero-eyebrow">
+          <span class="badge badge-amber">Field Hygiene Playbook &middot; 700-Field Cap &middot; 8-Step Safe Checklist</span>
+        </div>
+        <h1>Jira Cloud Custom Field Cleanup Playbook</h1>
+        <p class="hero-lead">
+          How to eliminate custom field bloat under the <strong>March 2026 700-field-per-space limit</strong> <em>without breaking JQL filters, agile boards, swimlanes, or executive dashboards</em>. Includes locked/app field traps, <code>NOT_TRACKED</code> caveats, Global vs. project-scoped contexts, <code>cf[id]</code> verification, and a browser-local 8-step safe cleanup checklist.
+        </p>
+        <div class="btn-group">
+          <a class="btn btn-primary" href="#cleanup-checklist">Jump to 8-Step Checklist &rarr;</a>
+          <a class="btn btn-secondary" href="./calculator.html">Model Field Risk in Calculator</a>
+          <a class="btn btn-secondary" href="./limits-2026.html">2026 Enforced Limits Guide</a>
+          <a class="btn btn-subtle" href="./cli.html">Scan with <code>sentinel-jira-check</code></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top: 28px;">
+      <div class="container container-narrow">
+        <nav class="article-toc mb-3" aria-label="On this page">
+          <span class="article-toc-label">On this page</span>
+          <a href="#field-classes">Field Classifications</a>
+          <a href="#context-scoping">Global vs. Project Contexts</a>
+          <a href="#jql-dependencies">JQL &amp; cf[id] Checks</a>
+          <a href="#safe-trash">Safe-to-Trash Verification</a>
+          <a href="#cleanup-checklist">8-Step Interactive Checklist</a>
+          <a href="#next-steps">Next Steps</a>
+        </nav>
+
+        <section id="field-classes" class="mb-3">
+          <h2>1. Know Which Custom Fields You Cannot (or Should Not) Trash</h2>
+          <p class="text-secondary text-sm mt-1 mb-2">
+            Before touching a single field in Jira Cloud Settings, separate true admin-created custom fields from system-locked, Marketplace app-owned, and untracked fields. Treating all &ldquo;zero value&rdquo; rows alike is the fastest way to break SLA reporting or Jira Product Discovery views.
+          </p>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Field Classification</th>
+                  <th>How Jira Displays It</th>
+                  <th>Cleanup Action</th>
+                  <th>Common Breakage Trap</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Locked / System Fields</strong></td>
+                  <td>Padlock icon (<code>isLocked: true</code>)</td>
+                  <td><span class="badge badge-neutral">Never Touch</span></td>
+                  <td>Managed by Jira Software, JSM, or Jira Plans (e.g., <em>Story Points</em>, <em>Rank</em>, <em>Sprint</em>, <em>Development</em>). Excluded from deletion.</td>
+                </tr>
+                <tr>
+                  <td><strong>Marketplace App Fields</strong></td>
+                  <td>Owned by Forge/Connect app (often hidden/locked or typed)</td>
+                  <td><span class="badge badge-amber">Verify App Owner</span></td>
+                  <td>Uninstall the app or confirm zero workflow/automation dependencies before removing app-created custom fields.</td>
+                </tr>
+                <tr>
+                  <td><strong><code>NOT_TRACKED</code> Fields</strong></td>
+                  <td>Last value update returns <code>NOT_TRACKED</code></td>
+                  <td><span class="badge badge-red">Do Not Auto-Trash</span></td>
+                  <td>Jira Cloud does not track last-used timestamps for every field type (for example certain app, calculated, or legacy fields). Always inspect screens, JQL, and automations manually.</td>
+                </tr>
+                <tr>
+                  <td><strong>Duplicate / Migrated Fields</strong></td>
+                  <td>Same display name, different IDs (<code>customfield_10412</code> vs. <code>10889</code>)</td>
+                  <td><span class="badge badge-brand">Audit <code>cf[id]</code> First</span></td>
+                  <td>Two fields named &ldquo;Customer Tier&rdquo; silently split dashboards and break filters referencing numeric <code>cf[10412]</code> instead of the name.</td>
+                </tr>
+                <tr>
+                  <td><strong>True Unused Candidates</strong></td>
+                  <td>0–low issues, stale last-updated, 0 screens, 0 JQL refs</td>
+                  <td><span class="badge badge-green">Safe Staging Candidate</span></td>
+                  <td>Move to Jira&rsquo;s <strong>Trash</strong> only after documenting in change control and preserving a rollback snapshot for the 60-day recovery window.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="callout callout-amber mt-2">
+            <strong>Why <code>NOT_TRACKED</code> deserves extra care:</strong> A blank or <code>NOT_TRACKED</code> &ldquo;last value updated&rdquo; column does <em>not</em> mean a field is unused. Treat it as &ldquo;usage unknown&rdquo; and require an explicit dependency check across saved JQL filters, board queries, automation rules, and API integrations before changing its context or trashing it.
+          </div>
+        </section>
+
+        <section id="context-scoping" class="mb-3">
+          <h2>2. Global vs. Project-Scoped Contexts (Fastest Relief Under 700 Fields)</h2>
+          <p class="text-secondary text-sm mt-1 mb-2">
+            Under Atlassian&rsquo;s <strong>March 2026 700-field-per-space cap</strong>, you often do <em>not</em> need to delete fields to regain massive headroom. A single custom field configured with a <strong>Global context</strong> applies to <em>every</em> Jira space on your site &mdash; even spaces that never show it on a screen.
+          </p>
+
+          <div class="grid-2">
+            <article class="card">
+              <span class="badge badge-red mb-1">High-Risk Pattern</span>
+              <h3>Global Context Sprawl</h3>
+              <p class="text-secondary text-sm">
+                Legacy migrations from Data Center routinely import 300&ndash;600 custom fields with default <strong>Global (all projects)</strong> contexts. Every new space inherits the entire backlog and collides with the 700-field cap immediately.
+              </p>
+            </article>
+            <article class="card">
+              <span class="badge badge-green mb-1">Lowest-Risk Win</span>
+              <h3>Explicit Space/Project Contexts</h3>
+              <p class="text-secondary text-sm">
+                Restrict department-specific fields (Finance, Legal, Security, HR) to the exact spaces and work types that actually populate them. You keep 100% of historical data and drop field counts per space dramatically with zero deletion.
+              </p>
+            </article>
+          </div>
+        </section>
+
+        <section id="jql-dependencies" class="mb-3">
+          <h2>3. JQL, <code>cf[id]</code>, Board &amp; Dashboard Dependency Checks</h2>
+          <p class="text-secondary text-sm mt-1 mb-2">
+            Even when a field appears on zero active Create/Edit screens, deleting or scoping it away breaks reporting if any filter or board still queries it by display name or numeric ID (<code>cf[10412]</code>). Check all five dependency layers before trashing:
+          </p>
+          <div class="code-block">
+            <div class="code-header">
+              <span>jql-dependency-audit-patterns.txt</span>
+              <button type="button" class="copy-btn" data-copy-target="jqlAuditPatterns">Copy</button>
+            </div>
+            <pre><code id="jqlAuditPatterns"># Search saved filters, board filters, quick filters, and swimlanes for BOTH forms:
+1. Exact field display name (case-insensitive):   "Customer Tier"
+2. Numeric custom field ID syntax:                cf[10412]
+3. REST API / Automation JSON smart values:       customfield_10412
+4. Dashboard gadgets &amp; columns:                   Filter Results, Two-Dimensional Stats, Pie Charts
+5. Board card layouts &amp; ranking queries:          Sub-queries, card fields, and backlog filters</code></pre>
+          </div>
+          <p class="text-secondary text-sm">
+            <strong>Shortcut with zero write scopes:</strong> Run <strong>Sentinel Governance &amp; Hygiene Auditor</strong> inside Jira Cloud (uses <code>read:filter:jira</code>, <code>read:field:jira</code>, and <code>read:custom-field-contextual-configuration:jira</code> with zero external egress) to flag <em>filter-protected fields</em> referenced inside saved JQL filters before you touch a single context.
+          </p>
+        </section>
+
+        <section id="safe-trash" class="mb-3">
+          <h2>4. Safe-to-Trash Verification &amp; Rollback Protocol</h2>
+          <p class="text-secondary text-sm mt-1 mb-2">
+            Always treat custom field cleanup as a reversible, staged change-control process instead of a single weekend purge:
+          </p>
+          <ol class="step-list">
+            <li>
+              <div>
+                <strong>Export a Change-Control Baseline First</strong>
+                <p class="text-secondary text-sm mt-1">Record field ID (<code>customfield_XXXXX</code>), name, type, context scope, screens, and issue population count in RFC-4180 CSV or Markdown before modifying anything.</p>
+              </div>
+            </li>
+            <li>
+              <div>
+                <strong>Decouple Screens &amp; Notify Space Leads</strong>
+                <p class="text-secondary text-sm mt-1">Remove confirmed candidates from screens first (or narrow Global contexts to active spaces) and announce a 14-day soak window inside your Jira Admin channel so stakeholders can speak up.</p>
+              </div>
+            </li>
+            <li>
+              <div>
+                <strong>Use Jira&rsquo;s Trash &mdash; Never Permanent Delete First</strong>
+                <p class="text-secondary text-sm mt-1">Moving a field to Jira Cloud Trash preserves recovery options during Atlassian&rsquo;s retention window and prevents accidental permanent loss of historical values if an overlooked dashboard owner files a ticket.</p>
+              </div>
+            </li>
+          </ol>
+        </section>
+
+        <section id="cleanup-checklist" class="mb-3">
+          <h2>Interactive 8-Step Safe Custom Field Cleanup Checklist</h2>
+          <p class="text-secondary text-sm mt-1 mb-2">
+            Track your cleanup wave directly in your browser. State persists only in local <code>localStorage</code> with zero network requests and zero cookies. Copy the checklist as Markdown anytime for your CAB ticket or change-control log.
+          </p>
+
+          <div class="checklist-card" id="fieldCleanupChecklist">
+            <div class="checklist-header">
+              <strong>Safe Cleanup Progress</strong>
+              <span class="checklist-counter" id="fcChecklistCounter" aria-live="polite">0 / 8 completed (0%)</span>
+            </div>
+            <div class="checklist-progress" role="progressbar" aria-valuemin="0" aria-valuemax="8" aria-valuenow="0" id="fcProgressBar" aria-label="Custom field cleanup checklist progress">
+              <div class="checklist-progress-fill" id="fcProgressFill"></div>
+            </div>
+
+            <div class="checklist-toolbar">
+              <button type="button" class="btn btn-primary btn-sm" id="fcCopyMdBtn">Copy Markdown Checklist</button>
+              <button type="button" class="btn btn-subtle btn-sm" id="fcResetBtn">Reset Progress</button>
+              <span class="copy-status" id="fcCopyStatus" role="status" aria-live="polite"></span>
+            </div>
+
+            <div class="checklist-group" data-group="Phase 1: Inventory & Exclusions">
+              <div class="checklist-group-title">Phase 1: Inventory &amp; Exclusions</div>
+              <div class="checklist-items">
+                <label class="checklist-item">
+                  <input type="checkbox" data-check-id="fc-1-baseline" />
+                  <span class="checklist-item-body">
+                    <span class="checklist-item-title">1. Export full field inventory &amp; space-level baseline</span>
+                    <span class="checklist-item-desc">Capture every field&rsquo;s ID (<code>customfield_XXXXX</code>), type, screen count, context scope, and proximity to the 700-field March 2026 cap.</span>
+                  </span>
+                </label>
+                <label class="checklist-item">
+                  <input type="checkbox" data-check-id="fc-2-exclude-locked" />
+                  <span class="checklist-item-body">
+                    <span class="checklist-item-title">2. Exclude all locked, system, and active Marketplace app fields</span>
+                    <span class="checklist-item-desc">Mark <code>isLocked: true</code> rows and app-managed fields as protected so they are never scheduled for context narrowing or trash.</span>
+                  </span>
+                </label>
+                <label class="checklist-item">
+                  <input type="checkbox" data-check-id="fc-3-quarantine-not-tracked" />
+                  <span class="checklist-item-body">
+                    <span class="checklist-item-title">3. Quarantine <code>NOT_TRACKED</code> fields for manual review</span>
+                    <span class="checklist-item-desc">Never auto-trash fields reporting <code>NOT_TRACKED</code>; require explicit owner verification of scripts, calculated fields, or external syncs.</span>
+                  </span>
+                </label>
+              </div>
+            </div>
+
+            <div class="checklist-group" data-group="Phase 2: Contexts & Dependency Verification">
+              <div class="checklist-group-title">Phase 2: Contexts &amp; Dependency Verification</div>
+              <div class="checklist-items">
+                <label class="checklist-item">
+                  <input type="checkbox" data-check-id="fc-4-narrow-global" />
+                  <span class="checklist-item-body">
+                    <span class="checklist-item-title">4. Replace unnecessary Global contexts with explicit project contexts</span>
+                    <span class="checklist-item-desc">Scope team-specific fields strictly to the spaces and work types that use them to reclaim headroom without deleting historical data.</span>
+                  </span>
+                </label>
+                <label class="checklist-item">
+                  <input type="checkbox" data-check-id="fc-5-jql-cfid" />
+                  <span class="checklist-item-body">
+                    <span class="checklist-item-title">5. Audit saved JQL filters for both display name and <code>cf[id]</code> syntax</span>
+                    <span class="checklist-item-desc">Cross-check all shared filters, quick filters, and swimlanes for <code>"Field Name"</code> and numeric <code>cf[id]</code> references before moving candidates.</span>
+                  </span>
+                </label>
+                <label class="checklist-item">
+                  <input type="checkbox" data-check-id="fc-6-boards-dashboards" />
+                  <span class="checklist-item-body">
+                    <span class="checklist-item-title">6. Verify agile boards, dashboard gadgets, automations &amp; webhooks</span>
+                    <span class="checklist-item-desc">Confirm zero active card layouts, two-dimensional dashboard gadgets, Automation rules, or REST API integrations read <code>customfield_XXXXX</code>.</span>
+                  </span>
+                </label>
+              </div>
+            </div>
+
+            <div class="checklist-group" data-group="Phase 3: Staged Trash & Governance">
+              <div class="checklist-group-title">Phase 3: Staged Trash &amp; Governance</div>
+              <div class="checklist-items">
+                <label class="checklist-item">
+                  <input type="checkbox" data-check-id="fc-7-stage-trash" />
+                  <span class="checklist-item-body">
+                    <span class="checklist-item-title">7. Soak on zero screens, then move verified candidates to Jira Trash</span>
+                    <span class="checklist-item-desc">Notify space leads with a 14-day window, move candidates to Trash (never permanent delete first), and log the rollback ticket ID.</span>
+                  </span>
+                </label>
+                <label class="checklist-item">
+                  <input type="checkbox" data-check-id="fc-8-post-audit" />
+                  <span class="checklist-item-body">
+                    <span class="checklist-item-title">8. Re-run read-only audit &amp; enable recurring drift checks</span>
+                    <span class="checklist-item-desc">Confirm your site drops cleanly below the 700-field warning threshold and monitor weekly so new Global-context fields cannot quietly creep back.</span>
+                  </span>
+                </label>
+              </div>
+            </div>
+
+            <details class="md-preview">
+              <summary>Preview Markdown checklist export</summary>
+              <pre><code id="fcMdPreview"></code></pre>
+            </details>
+          </div>
+        </section>
+
+        <section id="next-steps">
+          <div class="card card-muted">
+            <h3>Want automated <code>filter-protected</code> detection with zero write scopes?</h3>
+            <p class="text-secondary text-sm mt-1">
+              <strong>Sentinel Governance &amp; Hygiene Auditor</strong> flags unused custom fields, highlights fields referenced in saved JQL filters, and monitors the 700-field cap natively inside Atlassian Forge with zero external egress.
+            </p>
+            <div class="btn-group mt-2">
+              <a class="btn btn-primary btn-sm" href="./calculator.html">Risk Calculator</a>
+              <a class="btn btn-secondary btn-sm" href="./limits-2026.html">2026 Limits Guide</a>
+              <a class="btn btn-secondary btn-sm" href="./dc-to-cloud-checklist.html">DC-to-Cloud Checklist &rarr;</a>
+              <a class="btn btn-secondary btn-sm" href="./security-questionnaire.html">CISO Security Questionnaire</a>
+              <a class="btn btn-secondary btn-sm" href="./cli.html">Open-Source CLI</a>
+              <a class="btn btn-subtle btn-sm" href="./partners.html">Partner Kit</a>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-heading">Beardfuel Labs</div>
+          <p class="text-sm text-secondary" style="max-width:340px;">
+            Autonomous Cloud Governance &amp; Security Software Studio. Publisher of <strong>Sentinel Governance &amp; Hygiene Auditor</strong> for Jira Cloud &mdash; built natively on Atlassian Forge with zero external egress.
+          </p>
+          <p class="text-sm text-secondary mt-1">
+            General: <a href="mailto:hello@beardfuellabs.com">hello@beardfuellabs.com</a>
+          </p>
+        </div>
+        <div>
+          <div class="footer-heading">Tools &amp; Guides</div>
+          <ul class="footer-links">
+            <li><a href="./index.html">Homepage &amp; Overview</a></li>
+            <li><a href="./limits-2026.html">2026 Enforced Limits Guide</a></li>
+            <li><a href="./rovo-readiness.html">Rovo AI Readiness Guide</a></li>
+            <li><a href="./field-cleanup-guide.html">Custom Field Cleanup Playbook</a></li>
+            <li><a href="./dc-to-cloud-checklist.html">DC-to-Cloud Migration Checklist</a></li>
+            <li><a href="./compare.html">Governance Comparison</a></li>
+            <li><a href="./calculator.html">2026 Limits &amp; Rovo Risk Calculator</a></li>
+            <li><a href="./cli.html">Open-Source <code>sentinel-jira-check</code> CLI</a></li>
+            <li><a href="./partners.html">Solution Partner Co-Sell &amp; NFR Kit</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-heading">Trust &amp; Legal</div>
+          <ul class="footer-links">
+            <li><a href="./security-questionnaire.html">CISO Security Questionnaire (CAIQ-Lite)</a></li>
+            <li><a href="./privacy.html">Privacy Policy</a></li>
+            <li><a href="./terms.html">Terms of Service (EULA)</a></li>
+            <li><a href="./security.html">Security &amp; Data Residency</a></li>
+            <li><a href="./sla.html">Support &amp; SLA Statement</a></li>
+            <li><a href="./.well-known/security.txt">RFC 9116 <code>security.txt</code></a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Beardfuel Labs &middot; Zero cookies, zero analytics, zero external CDNs.</span>
+        <span>Last updated: December 19, 2026</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      function fallbackCopy(text) {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.top = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        var ok = false;
+        try {
+          ok = document.execCommand('copy');
+        } catch (err) {
+          ok = false;
+        }
+        document.body.removeChild(ta);
+        return ok;
+      }
+
+      Array.prototype.forEach.call(document.querySelectorAll('[data-copy-target]'), function (btn) {
+        btn.addEventListener('click', function () {
+          var target = document.getElementById(btn.getAttribute('data-copy-target'));
+          if (!target) return;
+          var text = target.textContent || '';
+          var orig = btn.getAttribute('data-orig') || btn.textContent;
+          btn.setAttribute('data-orig', orig);
+          var done = function (ok) {
+            btn.textContent = ok ? 'Copied!' : 'Select & copy';
+            window.setTimeout(function () { btn.textContent = orig; }, 2000);
+          };
+          if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+            navigator.clipboard.writeText(text).then(function () { done(true); }).catch(function () { done(fallbackCopy(text)); });
+          } else {
+            done(fallbackCopy(text));
+          }
+        });
+      });
+
+      var STORAGE_KEY = 'bfl_field_cleanup_checklist_v1';
+      var root = document.getElementById('fieldCleanupChecklist');
+      if (!root) return;
+
+      var checkboxes = Array.prototype.slice.call(root.querySelectorAll('input[type="checkbox"][data-check-id]'));
+      var counterEl = document.getElementById('fcChecklistCounter');
+      var barEl = document.getElementById('fcProgressBar');
+      var fillEl = document.getElementById('fcProgressFill');
+      var previewEl = document.getElementById('fcMdPreview');
+      var statusEl = document.getElementById('fcCopyStatus');
+      var copyBtn = document.getElementById('fcCopyMdBtn');
+      var resetBtn = document.getElementById('fcResetBtn');
+
+      function loadState() {
+        try {
+          var raw = window.localStorage.getItem(STORAGE_KEY);
+          if (!raw) return {};
+          var parsed = JSON.parse(raw);
+          return parsed && typeof parsed === 'object' ? parsed : {};
+        } catch (err) {
+          return {};
+        }
+      }
+
+      function saveState(state) {
+        try {
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (err) {
+          // Ignore storage restrictions in private browsing / sandboxed contexts.
+        }
+      }
+
+      function currentState() {
+        var state = {};
+        checkboxes.forEach(function (cb) {
+          var id = cb.getAttribute('data-check-id');
+          if (id && cb.checked) state[id] = true;
+        });
+        return state;
+      }
+
+      function buildMarkdown() {
+        var total = checkboxes.length;
+        var done = checkboxes.filter(function (cb) { return cb.checked; }).length;
+        var pct = total > 0 ? Math.round((done / total) * 100) : 0;
+        var lines = [
+          '# Jira Cloud Custom Field Cleanup Playbook — 8-Step Checklist',
+          '',
+          '- **Progress:** ' + done + ' / ' + total + ' completed (' + pct + '%)',
+          '- **Source Guide:** https://beardfuellabs.com/field-cleanup-guide.html',
+          ''
+        ];
+
+        var groups = Array.prototype.slice.call(root.querySelectorAll('.checklist-group'));
+        groups.forEach(function (group) {
+          var title = group.getAttribute('data-group') || 'Checklist';
+          lines.push('## ' + title);
+          var items = Array.prototype.slice.call(group.querySelectorAll('.checklist-item'));
+          items.forEach(function (item) {
+            var cb = item.querySelector('input[type="checkbox"]');
+            var labelEl = item.querySelector('.checklist-item-title');
+            if (!cb || !labelEl) return;
+            lines.push('- [' + (cb.checked ? 'x' : ' ') + '] ' + (labelEl.textContent || '').trim());
+          });
+          lines.push('');
+        });
+
+        return lines.join('\n').trim() + '\n';
+      }
+
+      function updateUI() {
+        var total = checkboxes.length;
+        var done = 0;
+        checkboxes.forEach(function (cb) {
+          var item = cb.closest('.checklist-item');
+          if (cb.checked) {
+            done += 1;
+            if (item) item.classList.add('is-checked');
+          } else {
+            if (item) item.classList.remove('is-checked');
+          }
+        });
+
+        var pct = total > 0 ? Math.round((done / total) * 100) : 0;
+        var complete = total > 0 && done === total;
+
+        if (counterEl) {
+          counterEl.textContent = done + ' / ' + total + ' completed (' + pct + '%)';
+          counterEl.classList.toggle('is-complete', complete);
+        }
+        if (barEl) {
+          barEl.setAttribute('aria-valuenow', String(done));
+          barEl.setAttribute('aria-valuemax', String(total));
+        }
+        if (fillEl) {
+          fillEl.style.width = pct + '%';
+          fillEl.classList.toggle('is-complete', complete);
+        }
+        if (previewEl) {
+          previewEl.textContent = buildMarkdown();
+        }
+      }
+
+      function showStatus(msg) {
+        if (!statusEl) return;
+        statusEl.textContent = msg;
+        window.setTimeout(function () {
+          if (statusEl.textContent === msg) statusEl.textContent = '';
+        }, 2800);
+      }
+
+      var saved = loadState();
+      checkboxes.forEach(function (cb) {
+        var id = cb.getAttribute('data-check-id');
+        if (id && saved[id]) cb.checked = true;
+        cb.addEventListener('change', function () {
+          saveState(currentState());
+          updateUI();
+        });
+      });
+
+      if (resetBtn) {
+        resetBtn.addEventListener('click', function () {
+          checkboxes.forEach(function (cb) { cb.checked = false; });
+          saveState({});
+          updateUI();
+          showStatus('Checklist reset.');
+        });
+      }
+
+      if (copyBtn) {
+        copyBtn.addEventListener('click', function () {
+          var md = buildMarkdown();
+          if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+            navigator.clipboard.writeText(md).then(function () {
+              showStatus('Markdown checklist copied!');
+            }).catch(function () {
+              showStatus(fallbackCopy(md) ? 'Markdown checklist copied!' : 'Open preview below to copy.');
+            });
+          } else {
+            showStatus(fallbackCopy(md) ? 'Markdown checklist copied!' : 'Open preview below to copy.');
+          }
+        });
+      }
+
+      updateUI();
+    })();
+  </script>
+</body>
+</html>

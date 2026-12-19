@@ -12,6 +12,9 @@ const HTML_PAGES = [
   'calculator.html',
   'limits-2026.html',
   'rovo-readiness.html',
+  'security-questionnaire.html',
+  'field-cleanup-guide.html',
+  'dc-to-cloud-checklist.html',
   'compare.html',
   'cli.html',
   'partners.html',
@@ -27,6 +30,9 @@ const EXPECTED_SITEMAP_URLS = [
   'https://beardfuellabs.com/calculator.html',
   'https://beardfuellabs.com/limits-2026.html',
   'https://beardfuellabs.com/rovo-readiness.html',
+  'https://beardfuellabs.com/security-questionnaire.html',
+  'https://beardfuellabs.com/field-cleanup-guide.html',
+  'https://beardfuellabs.com/dc-to-cloud-checklist.html',
   'https://beardfuellabs.com/compare.html',
   'https://beardfuellabs.com/cli.html',
   'https://beardfuellabs.com/partners.html',
@@ -117,16 +123,31 @@ if (headersTxt) {
 
 const redirectsTxt = readText('_redirects');
 if (redirectsTxt) {
-  for (const required of ['/limits', '/rovo', '/sentinel']) {
-    if (!redirectsTxt.includes(required)) {
-      fail(`_redirects missing route: ${required}`);
-    }
-  }
+  const expectedRedirects = [
+    ['/limits', '/limits-2026', '301'],
+    ['/rovo', '/rovo-readiness', '301'],
+    ['/sentinel', '/', '301'],
+    ['/ciso', '/security-questionnaire', '301'],
+    ['/fields', '/field-cleanup-guide', '301'],
+    ['/migration', '/dc-to-cloud-checklist', '301'],
+  ];
+  const parsedRedirects = [];
   for (const rawLine of redirectsTxt.split(/\r?\n/)) {
     const line = rawLine.trim();
     if (!line || line.startsWith('#')) continue;
     if (/^\/([a-z0-9-]+)\s+\/\1\.html\s+200\b/i.test(line)) {
       fail(`_redirects self-loop rewrite conflicts with Cloudflare Pages Pretty URLs: ${line}`);
+    }
+    const parts = line.split(/\s+/);
+    parsedRedirects.push(parts);
+  }
+  if (parsedRedirects.length !== expectedRedirects.length) {
+    fail(`_redirects expected exactly ${expectedRedirects.length} rules, found ${parsedRedirects.length}`);
+  }
+  for (const [from, to, code] of expectedRedirects) {
+    const found = parsedRedirects.some((p) => p[0] === from && p[1] === to && p[2] === code);
+    if (!found) {
+      fail(`_redirects missing required redirect rule: ${from} ${to} ${code}`);
     }
   }
 }

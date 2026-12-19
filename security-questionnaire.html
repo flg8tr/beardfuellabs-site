@@ -1,0 +1,972 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Enterprise Security Questionnaire (CAIQ-Lite) — Beardfuel Labs</title>
+  <meta name="description" content="Interactive 24-question CISO and Procurement Security Questionnaire (CAIQ-Lite) for Sentinel Governance &amp; Hygiene Auditor by Beardfuel Labs. Search, filter, copy Markdown, or download CSV locally with zero external egress." />
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+  <link rel="canonical" href="https://beardfuellabs.com/security-questionnaire.html" />
+  <meta property="og:title" content="Enterprise CISO &amp; Procurement Security Questionnaire (CAIQ-Lite) — Beardfuel Labs" />
+  <meta property="og:description" content="24 pre-answered vendor security questions covering Atlassian Forge architecture, zero egress, Data Residency, 8 read-only scopes, subprocessors, privacy, RFC 9116 disclosure, and SLA." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Beardfuel Labs" />
+  <meta property="og:url" content="https://beardfuellabs.com/security-questionnaire.html" />
+  <link rel="stylesheet" href="./styles.css" />
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "name": "Enterprise CISO & Procurement Security Questionnaire (CAIQ-Lite) — Beardfuel Labs",
+      "url": "https://beardfuellabs.com/security-questionnaire.html",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Where does Sentinel Governance & Hygiene Auditor execute its backend code?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "100% of backend logic executes inside Atlassian Forge's serverless runtime (nodejs24.x), hosted and operated by Atlassian. Beardfuel Labs operates zero external backend servers, containers, virtual machines, or third-party APIs for the application."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does the application send any Jira Cloud data to external domains or third-party services?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. The application enforces strict zero external network egress. Zero remote domains are declared in manifest.yml, and Atlassian Forge's platform sandbox blocks outbound network requests outside declared permissions."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does Sentinel use external AI, LLM, analytics, telemetry, or webhook endpoints?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. All governance scoring, 2026 limit proximity checks, and Rovo AI exposure analysis run deterministically inside Atlassian Forge. No external AI inference providers, SaaS logging collectors, analytics pixels, or webhook receivers are used."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does the app support Atlassian Cloud Data Residency pinning?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Because all persistent audit snapshots reside exclusively in Atlassian Forge Hosted Storage (@forge/kvs), data automatically inherits your Jira Cloud site's configured Data Residency pinning region (such as US, EU, Australia, Germany, Singapore, Canada, or UK where supported by Atlassian Forge)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can Jira Cloud configuration metadata leave the customer's pinned region?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. With zero external egress domains and storage limited to site-isolated @forge/kvs inside Atlassian Forge, Beardfuel Labs never copies, replicates, or transfers customer metadata outside Atlassian's managed boundary or pinned residency zone."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What happens to stored data if the customer migrates residency regions or uninstalls the app?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Atlassian manages Forge Hosted Storage residency alignment during supported realm moves. Uninstalling the app immediately revokes all app permissions and purges stored snapshots under Atlassian Forge's standard lifecycle policy."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which exact Atlassian Forge permission scopes does Sentinel request?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sentinel requests exactly 8 minimal scopes: read:jira-work, read:project:jira, read:field:jira, read:field-configuration:jira, read:custom-field-contextual-configuration:jira, read:filter:jira, read:permission-scheme:jira, and storage:app. Seven are strictly read-only Jira Cloud REST API v3 scopes and one provides site-isolated Forge app storage."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does Sentinel intentionally omit manage:jira-configuration?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The manage:jira-configuration scope grants elevated administrative write privileges capable of modifying or deleting Jira Cloud configuration. Beardfuel Labs omits it by design so InfoSec teams can approve a strictly read-only auditor. As a deliberate trade-off, live counting of the 20,000 field-options-per-context limit is deferred rather than introducing write privileges."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can Sentinel modify, delete, or trash Jira issues, custom fields, filters, or permission schemes?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. The application performs only read-only GET requests against Jira Cloud REST API v3 and cannot write, mutate, archive, trash, or delete any Jira issue, custom field, context, JQL filter, or permission scheme."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Where is application state stored and how is it isolated between customers?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Summarized audit snapshots and drift baselines are stored exclusively inside Atlassian Forge Hosted Storage (@forge/kvs). Storage is logically site-isolated per Jira Cloud tenant by the Atlassian Forge platform, preventing cross-tenant access."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How is customer data encrypted at rest and in transit?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "All data in transit between Jira Cloud, Forge compute, and @forge/kvs uses Atlassian-managed TLS encryption. Data at rest inside @forge/kvs is encrypted by Atlassian using industry-standard platform encryption controls."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are any static API tokens, OAuth secrets, or administrator passwords stored by the app?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Authentication between Sentinel and Jira Cloud REST API v3 is handled automatically by Atlassian Forge using short-lived, scope-bound platform tokens. Zero static API keys, service-account passwords, or customer credentials are collected or stored."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which subprocessors process customer Jira Cloud data for Sentinel?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Atlassian Pty Ltd is the sole infrastructure provider and subprocessor for Sentinel Governance & Hygiene Auditor. Beardfuel Labs uses zero external third-party subprocessors for compute, storage, logging, support telemetry, or AI processing of customer Jira Cloud data."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does Beardfuel Labs maintain a separate hosting vendor list (AWS, GCP, Cloudflare) for app data?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. While this static marketing site (beardfuellabs.com) serves public HTML/CSS pages with zero trackers or cookies, customer Jira Cloud data processed by Sentinel never touches Beardfuel Labs web hosting and stays solely inside Atlassian Forge."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does Sentinel share customer metadata with partners, advertisers, or brokers?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Because customer Jira Cloud data never leaves Atlassian's Forge boundary, Beardfuel Labs has no technical path to access, monetize, sell, or share customer configuration metadata with third parties."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does Sentinel collect, process, or store end-user personally identifiable information (PII)?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Sentinel audits Jira Cloud configuration metadata such as custom field definitions, context scoping, project-to-scheme assignments, permission grant counts, anonymous-access flags, and saved JQL filter share scopes. It does not index issue descriptions, attachments, comments, or end-user PII."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How are local browser tools and beardfuellabs.com privacy-hardened?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "beardfuellabs.com deploys strict HTTP security headers (HSTS preload, self-contained CSP with default-src 'self', X-Frame-Options: DENY, nosniff, and locked Permissions-Policy). It uses zero cookies, zero external CDNs, zero web fonts, and zero analytics. Interactive checklists save state solely in browser-local localStorage."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does Beardfuel Labs provide a privacy policy and DPA alignment summary?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Our Privacy Policy is published at https://beardfuellabs.com/privacy.html and confirms zero external egress, zero external subprocessors, and Atlassian-hosted processing. For formal privacy inquiries or DPA confirmations, contact legal@beardfuellabs.com."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How should security researchers or customers report a vulnerability?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Please report suspected vulnerabilities privately to security@beardfuellabs.com. Beardfuel Labs also publishes machine-readable RFC 9116 disclosure metadata at https://beardfuellabs.com/.well-known/security.txt."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the expected response time for security reports and disclosures?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Beardfuel Labs targets initial acknowledgement of vulnerability reports within 1 business day (24 hours) and coordinates remediation transparently before any public disclosure."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How are security patches and updates delivered to customers?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Patches and releases are deployed through Atlassian Forge with zero planned customer downtime. Any future major update introducing new Forge scopes triggers Atlassian's standard administrator consent workflow before taking effect."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What are Beardfuel Labs' support channels and business hours?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Licensed Marketplace customers contact support@beardfuellabs.com directly. Open-source CLI users can also file issues on GitHub at github.com/flg8tr/sentinel-jira-check/issues. Standard business hours are Monday–Friday, 9:00 AM–5:00 PM US Pacific Time (PT), excluding US federal holidays."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What are the target initial response SLAs by severity?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Severity 1 (Critical) targets under 24 hours (1 business day). Severity 2 (Major) targets under 24 hours (max 2 business days). Severity 3 (Standard) targets under 24 hours (max 3 business days). Full details are published at https://beardfuellabs.com/sla.html."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What uptime SLA applies to Sentinel Governance & Hygiene Auditor?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Because Sentinel runs natively inside Atlassian Forge with zero external servers or databases, runtime availability and uptime directly inherit Atlassian Cloud's platform SLA."
+          }
+        }
+      ]
+    }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="./index.html" aria-label="Beardfuel Labs Home">
+        <span class="brand-mark brand-mark-studio" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 64 64" fill="none">
+            <path d="M32 6L12 14v15.2c0 12.7 8.4 24.3 20 27.3 11.6-3 20-14.6 20-27.3V14L32 6z" fill="#0052CC" />
+            <path d="M21 25h22l4 0c-0.9 3.6-3.7 5.8-7.4 6.2L37.5 34v5.5H42v3.5H22v-3.5h4.5V34l-2.1-2.8C20.7 30.8 18 28.6 17 25h4z" fill="#FFFFFF" />
+            <rect x="27" y="21" width="10" height="2.6" rx="1.3" fill="#CCE0FF" />
+          </svg>
+        </span>
+        <span>Beardfuel Labs</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a class="nav-link" href="./index.html">Overview</a>
+        <a class="nav-link" href="./limits-2026.html">Limits Guide</a>
+        <a class="nav-link" href="./rovo-readiness.html">Rovo Readiness</a>
+        <a class="nav-link" href="./compare.html">Compare</a>
+        <a class="nav-link" href="./calculator.html">Risk Calculator</a>
+        <a class="nav-link" href="./cli.html">CLI</a>
+        <a class="nav-link" href="./partners.html">Partners</a>
+        <a class="nav-link active" href="./index.html#trust-center" aria-current="page">Trust Center</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero hero-compact">
+      <div class="container">
+        <div class="hero-eyebrow">
+          <span class="badge badge-green">CAIQ-Lite &middot; 24 Pre-Answered Controls &middot; 100% Browser-Local Export</span>
+        </div>
+        <h1>Enterprise CISO &amp; Procurement Security Questionnaire</h1>
+        <p class="hero-lead">
+          Fast-track InfoSec vendor review for <strong>Sentinel Governance &amp; Hygiene Auditor</strong> by <strong>Beardfuel Labs</strong>. Filter all 24 pre-answered controls by domain, search keywords instantly, copy the full Q&amp;A as Markdown, or download an audit-safe CSV for procurement tickets &mdash; with zero network calls or external tracking.
+        </p>
+        <div class="btn-group">
+          <button type="button" class="btn btn-primary" id="heroCopyMdBtn">Copy Full Q&amp;A as Markdown</button>
+          <button type="button" class="btn btn-secondary" id="heroDownloadCsvBtn">Download CSV</button>
+          <a class="btn btn-secondary" href="./security.html">Trust Center Overview</a>
+          <a class="btn btn-subtle" href="./.well-known/security.txt">RFC 9116 <code>security.txt</code></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top: 28px;">
+      <div class="container container-narrow">
+        <div class="grid-4 mb-3">
+          <div class="stat-tile">
+            <div class="stat-label">Controls</div>
+            <div class="stat-value">24</div>
+            <div class="stat-note">8 procurement domains</div>
+          </div>
+          <div class="stat-tile">
+            <div class="stat-label">External Egress</div>
+            <div class="stat-value" style="font-size:1.25rem;">0 Domains</div>
+            <div class="stat-note">Runs on Atlassian Forge</div>
+          </div>
+          <div class="stat-tile">
+            <div class="stat-label">Subprocessors</div>
+            <div class="stat-value" style="font-size:1.25rem;">Atlassian Only</div>
+            <div class="stat-note">Zero 3rd-party vendors</div>
+          </div>
+          <div class="stat-tile">
+            <div class="stat-label">Forge Scopes</div>
+            <div class="stat-value" style="font-size:1.25rem;">8 Total</div>
+            <div class="stat-note">7 read-only + storage</div>
+          </div>
+        </div>
+
+        <section class="filter-toolbar mb-3" aria-label="Search and filter security questionnaire">
+          <div class="filter-search-row">
+            <label for="qaSearch" class="skip-link">Search security questions and answers</label>
+            <input
+              type="search"
+              id="qaSearch"
+              class="search-input"
+              placeholder="Search controls, scopes, Data Residency, PII, manage:jira-configuration, SLA..."
+              autocomplete="off"
+            />
+            <button type="button" class="btn btn-primary btn-sm" id="copyMdBtn">Copy Full Q&amp;A as Markdown</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="downloadCsvBtn">Download CSV</button>
+          </div>
+
+          <div class="filter-pills" id="categoryPills" role="group" aria-label="Filter by security domain">
+            <button type="button" class="filter-pill is-active" data-category="all">All Domains <span class="filter-pill-count">24</span></button>
+            <button type="button" class="filter-pill" data-category="Architecture & Zero Egress">Architecture &amp; Zero Egress <span class="filter-pill-count">3</span></button>
+            <button type="button" class="filter-pill" data-category="Data Residency">Data Residency <span class="filter-pill-count">3</span></button>
+            <button type="button" class="filter-pill" data-category="Forge Read-Only Scopes">Forge Read-Only Scopes <span class="filter-pill-count">3</span></button>
+            <button type="button" class="filter-pill" data-category="Storage & Encryption">Storage &amp; Encryption <span class="filter-pill-count">3</span></button>
+            <button type="button" class="filter-pill" data-category="Subprocessors">Subprocessors <span class="filter-pill-count">3</span></button>
+            <button type="button" class="filter-pill" data-category="Privacy & PII">Privacy &amp; PII <span class="filter-pill-count">3</span></button>
+            <button type="button" class="filter-pill" data-category="Vulnerability Disclosure">Vulnerability Disclosure <span class="filter-pill-count">3</span></button>
+            <button type="button" class="filter-pill" data-category="SLA & Support">SLA &amp; Support <span class="filter-pill-count">3</span></button>
+          </div>
+
+          <div class="filter-meta-row">
+            <span id="qaResultCount" aria-live="polite">Showing 24 of 24 controls</span>
+            <div class="btn-group">
+              <button type="button" class="btn btn-subtle btn-sm" id="expandAllBtn">Expand Visible</button>
+              <button type="button" class="btn btn-subtle btn-sm" id="collapseAllBtn">Collapse All</button>
+              <span class="copy-status" id="qaActionStatus" role="status" aria-live="polite"></span>
+            </div>
+          </div>
+        </section>
+
+        <div class="faq-list" id="qaList">
+          <!-- Architecture & Zero Egress -->
+          <details class="faq-item" data-qa-id="ARC-01" data-category="Architecture & Zero Egress" data-answer="Compliant" data-reference="https://beardfuellabs.com/security.html" open>
+            <summary class="faq-summary">
+              <span class="faq-summary-main">
+                <span class="faq-meta"><span class="faq-id">ARC-01</span><span>Architecture &amp; Zero Egress</span><span class="badge badge-green">Runs on Atlassian</span></span>
+                <span class="faq-question">Where does Sentinel Governance &amp; Hygiene Auditor execute its backend code?</span>
+              </span>
+              <span class="faq-chevron" aria-hidden="true">+</span>
+            </summary>
+            <div class="faq-answer">
+              <p>100% of backend logic executes inside Atlassian Forge&rsquo;s serverless runtime (<code>nodejs24.x</code>), hosted and operated by Atlassian. Beardfuel Labs operates zero external backend servers, containers, virtual machines, or third-party APIs for the application.</p>
+              <div class="faq-answer-meta"><span><strong>Status:</strong> Compliant</span><span><strong>Evidence:</strong> Atlassian Forge <code>manifest.yml</code> &middot; <a href="./security.html">Trust Center</a></span></div>
+            </div>
+          </details>
+
+          <details class="faq-item" data-qa-id="ARC-02" data-category="Architecture & Zero Egress" data-answer="Compliant" data-reference="https://beardfuellabs.com/security.html">
+            <summary class="faq-summary">
+              <span class="faq-summary-main">
+                <span class="faq-meta"><span class="faq-id">ARC-02</span><span>Architecture &amp; Zero Egress</span><span class="badge badge-green">0 Egress Domains</span></span>
+                <span class="faq-question">Does the application send any Jira Cloud data to external domains or third-party services?</span>
+              </span>
+              <span class="faq-chevron" aria-hidden="true">+</span>
+            </summary>
+            <div class="faq-answer">
+              <p>No. The application enforces strict zero external network egress. Zero remote domains are declared in <code>manifest.yml</code>, and Atlassian Forge&rsquo;s platform sandbox blocks outbound network requests outside declared permissions.</p>
+              <div class="faq-answer-meta"><span><strong>Status:</strong> Compliant</span><span><strong>Evidence:</strong> Forge platform sandbox enforcement &middot; <a href="./security.html">Trust Center</a></span></div>
+            </div>
+          </details>
+
+          <details class="faq-item" data-qa-id="ARC-03" data-category="Architecture & Zero Egress" data-answer="No External AI" data-reference="https://beardfuellabs.com/security.html">
+            <summary class="faq-summary">
+              <span class="faq-summary-main">
+                <span class="faq-meta"><span class="faq-id">ARC-03</span><span>Architecture &amp; Zero Egress</span><span class="badge badge-green">Deterministic</span></span>
+                <span class="faq-question">Does Sentinel use external AI, LLM, analytics, telemetry, or webhook endpoints?</span>
+              </span>
+              <span class="faq-chevron" aria-hidden="true">+</span>
+            </summary>
+            <div class="faq-answer">
+              <p>No. All governance scoring, 2026 limit proximity checks, and Rovo AI exposure analysis run deterministically inside Atlassian Forge. No external AI inference providers, SaaS logging collectors, analytics pixels, or webhook receivers are used.</p>
+              <div class="faq-answer-meta"><span><strong>Status:</strong> Compliant (Zero External AI)</span><span><strong>Evidence:</strong> <a href="./compare.html">Governance Comparison</a></span></div>
+            </div>
+          </details>
+
+          <!-- Data Residency -->
+          <details class="faq-item" data-qa-id="RES-01" data-category="Data Residency" data-answer="Supported" data-reference="https://beardfuellabs.com/security.html">
+            <summary class="faq-summary">
+              <span class="faq-summary-main">
+                <span class="faq-meta"><span class="faq-id">RES-01</span><span>Data Residency</span><span class="badge badge-green">Automatic</span></span>
+                <span class="faq-question">Does the app support Atlassian Cloud Data Residency pinning?</span>
+              </span>
+              <span class="faq-chevron" aria-hidden="true">+</span>
+            </summary>
+            <div class="faq-answer">
+              <p>Yes. Because all persistent audit snapshots reside exclusively in Atlassian Forge Hosted Storage (<code>@forge/kvs</code>), data automatically inherits your Jira Cloud site&rsquo;s configured Data Residency pinning region (such as US, EU, Australia, Germany, Singapore, Canada, or UK where supported by Atlassian Forge).</p>
+              <div class="faq-answer-meta"><span><strong>Status:</strong> Supported</span><span><strong>Evidence:</strong> Atlassian Forge Hosted Storage &middot; <a href="./security.html">Security &amp; Data Residency</a></span></div>
+            </div>
+          </details>
+
+          <details class="faq-item" data-qa-id="RES-02" data-category="Data Residency" data-answer="No" data-reference="https://beardfuellabs.com/privacy.html">
+            <summary class="faq-summary">
+              <span class="faq-summary-main">
+                <span class="faq-meta"><span class="faq-id">RES-02</span><span>Data Residency</span><span class="badge badge-green">In-Region Only</span></span>
+                <span class="faq-question">Can Jira Cloud configuration metadata leave the customer&rsquo;s pinned region?</span>
+              </span>
+              <span class="faq-chevron" aria-hidden="true">+</span>
+            </summary>
+            <div class="faq-answer">
+              <p>No. With zero external egress domains and storage limited to site-isolated <code>@forge/kvs</code> inside Atlassian Forge, Beardfuel Labs never copies, replicates, or transfers customer metadata outside Atlassian&rsquo;s managed boundary or pinned residency zone.</p>
+              <div class="faq-answer-meta"><span><strong>Status:</strong> Compliant</span><span><strong>Evidence:</strong> <a href="./privacy.html">Privacy Policy</a></span></div>
+            </div>
+          </details>
+
+          <details class="faq-item" data-qa-id="RES-03" data-category="Data Residency" data-answer="Atlassian Managed" data-reference="https://beardfuellabs.com/privacy.html">
+            <summary class="faq-summary">
+              <span class="faq-summary-main">
+                <span class="faq-meta"><span class="faq-id">RES-03</span><span>Data Residency</span><span class="badge badge-brand">Lifecycle Policy</span></span>
+                <span class="faq-question">What happens to stored data if the customer migrates residency regions or uninstalls the app?</span>
+              </span>
+              <span class="faq-chevron" aria-hidden="true">+</span>
+            </summary>
+            <div class="faq-answer">
+              <p>Atlassian manages Forge Hosted Storage residency alignment during supported realm moves. Uninstalling the app immediately revokes all app permissions and purges stored snapshots under Atlassian Forge&rsquo;s standard lifecycle policy.</p>
+              <div class="faq-answer-meta"><span><strong>Status:</strong> Atlassian-Managed Lifecycle</span><span><strong>Evidence:</strong> <a href="./privacy.html">Privacy Policy &sect;3</a></span></div>
+            </div>
+          </details>
+
+          <!-- Forge Read-Only Scopes -->
+          <details class="faq-item" data-qa-id="SCP-01" data-category="Forge Read-Only Scopes" data-answer="8 Least-Privilege Scopes" data-reference="https://beardfuellabs.com/privacy.html">
+            <summary class="faq-summary">
+              <span class="faq-summary-main">
+                <span class="faq-meta"><span class="faq-id">SCP-01</span><span>Forge Read-Only Scopes</span><span class="badge badge-brand">8 Scopes Total</span></span>
+                <span class="faq-question">Which exact Atlassian Forge permission scopes does Sentinel request?</span>
+              </span>
+              <span class="faq-chevron" aria-hidden="true">+</span>
+            </summary>
+            <div class="faq-answer">
+              <p>Sentinel requests exactly <strong>8 minimal scopes</strong>: <code>read:jira-work</code>, <code>read:project:jira</code>, <code>read:field:jira</code>, <code>read:field-configuration:jira</code>, <code>read:custom-field-contextual-configuration:jira</code>, <code>read:filter:jira</code>, <code>read:permission-scheme:jira</code>, and <code>storage:app</code>. Seven are strictly read-only Jira Cloud REST API v3 scopes and one provides site-isolated Forge app storage.</p>
+              <div class="faq-answer-meta"><span><strong>Status:</strong> Least-Privilege Verified</span><span><strong>Evidence:</strong> <a href="./privacy.html">Scope Table in Privacy Policy</a></span></div>
+            </div>
+          </details>
+
+          <details class="faq-item" data-qa-id="SCP-02" data-category="Forge Read-Only Scopes" data-answer="Omitted by Design" data-reference="https://beardfuellabs.com/limits-2026.html">
+            <summary class="faq-summary">
+              <span class="faq-summary-main">
+                <span class="faq-meta"><span class="faq-id">SCP-02</span><span>Forge Read-Only Scopes</span><span class="badge badge-green">Zero Write Scopes</span></span>
+                <span class="faq-question">Why does Sentinel intentionally omit <code>manage:jira-configuration</code>?</span>
+              </span>
+              <span class="faq-chevron" aria-hidden="true">+</span>
+            </summary>
+            <div class="faq-answer">
+              <p>The <code>manage:jira-configuration</code> scope grants elevated administrative write privileges capable of modifying or deleting Jira Cloud configuration. Beardfuel Labs omits it by design so InfoSec teams can approve a strictly read-only auditor. As a deliberate trade-off, live counting of the 20,000 field-options-per-context limit is deferred rather than introducing write privileges.</p>
+              <div class="faq-answer-meta"><span><strong>Status:</strong> Omitted by Design</span><span><strong>Evidence:</strong> <a href="./limits-2026.html#read-only-coverage">2026 Limits Scope Rationale</a></span></div>
+            </div>
+          </details>
+
+          <details class="faq-item" data-qa-id="SCP-03" data-category="Forge Read-Only Scopes" data-answer="No" data-reference="https://beardfuellabs.com/security.html">
+            <summary class="faq-summary">
+              <span class="faq-summary-main">
+                <span class="faq-meta"><span class="faq-id">SCP-03</span><span>Forge Read-Only Scopes</span><span class="badge badge-green">Read-Only GETs</span></span>
+                <span class="faq-question">Can Sentinel modify, delete, or trash Jira issues, custom fields, filters, or permission schemes?</span>
+              </span>
+              <span class="faq-chevron" aria-hidden="true">+</span>
+            </summary>
+            <div class="faq-answer">
+              <p>No. The application performs only read-only <code>GET</code> requests against Jira Cloud REST API v3 and cannot write, mutate, archive, trash, or delete any Jira issue, custom field, context, JQL filter, or permission scheme.</p>
+              <div class="faq-answer-meta"><span><strong>Status:</strong> Enforced by Atlassian Forge</span><span><strong>Evidence:</strong> <a href="./security.html">Trust Center &sect;3</a></span></div>
+            </div>
+          </details>
+
+          <!-- Storage & Encryption -->
+          <details class="faq-item" data-qa-id="STR-01" data-category="Storage & Encryption" data-answer="Tenant-Isolated" data-reference="https://beardfuellabs.com/security.html">
+            <summary class="faq-summary">
+              <span class="faq-summary-main">
+                <span class="faq-meta"><span class="faq-id">STR-01</span><span>Storage &amp; Encryption</span><span class="badge badge-brand">@forge/kvs</span></span>
+                <span class="faq-question">Where is application state stored and how is it isolated between customers?</span>
+              </span>
+              <span class="faq-chevron" aria-hidden="true">+</span>
+            </summary>
+            <div class="faq-answer">
+              <p>Summarized audit snapshots and drift baselines are stored exclusively inside Atlassian Forge Hosted Storage (<code>@forge/kvs</code>). Storage is logically site-isolated per Jira Cloud tenant by the Atlassian Forge platform, preventing cross-tenant access.</p>
+              <div class="faq-answer-meta"><span><strong>Status:</strong> Compliant</span><span><strong>Evidence:</strong> Atlassian Forge KVS isolation</span></div>
+            </div>
+          </details>
+
+          <details class="faq-item" data-qa-id="STR-02" data-category="Storage & Encryption" data-answer="Encrypted at Rest & In Transit" data-reference="https://beardfuellabs.com/security.html">
+            <summary class="faq-summary">
+              <span class="faq-summary-main">
+                <span class="faq-meta"><span class="faq-id">STR-02</span><span>Storage &amp; Encryption</span><span class="badge badge-green">Platform Encrypted</span></span>
+                <span class="faq-question">How is customer data encrypted at rest and in transit?</span>
+              </span>
+              <span class="faq-chevron" aria-hidden="true">+</span>
+            </summary>
+            <div class="faq-answer">
+              <p>All data in transit between Jira Cloud, Forge compute, and <code>@forge/kvs</code> uses Atlassian-managed TLS encryption. Data at rest inside <code>@forge/kvs</code> is encrypted by Atlassian using industry-standard platform encryption controls.</p>
+              <div class="faq-answer-meta"><span><strong>Status:</strong> Compliant</span><span><strong>Evidence:</strong> Atlassian Cloud encryption baseline</span></div>
+            </div>
+          </details>
+
+          <details class="faq-item" data-qa-id="STR-03" data-category="Storage & Encryption" data-answer="No" data-reference="https://beardfuellabs.com/security.html">
+            <summary class="faq-summary">
+              <span class="faq-summary-main">
+                <span class="faq-meta"><span class="faq-id">STR-03</span><span>Storage &amp; Encryption</span><span class="badge badge-green">Zero Static Secrets</span></span>
+                <span class="faq-question">Are any static API tokens, OAuth secrets, or administrator passwords stored by the app?</span>
+              </span>
+              <span class="faq-chevron" aria-hidden="true">+</span>
+            </summary>
+            <div class="faq-answer">
+              <p>No. Authentication between Sentinel and Jira Cloud REST API v3 is handled automatically by Atlassian Forge using short-lived, scope-bound platform tokens. Zero static API keys, service-account passwords, or customer credentials are collected or stored.</p>
+              <div class="faq-answer-meta"><span><strong>Status:</strong> Compliant</span><span><strong>Evidence:</strong> <a href="./security.html">Trust Center &sect;1</a></span></div>
+            </div>
+          </details>
+
+          <!-- Subprocessors -->
+          <details class="faq-item" data-qa-id="SUB-01" data-category="Subprocessors" data-answer="Atlassian Only" data-reference="https://beardfuellabs.com/privacy.html">
+            <summary class="faq-summary">
+              <span class="faq-summary-main">
+                <span class="faq-meta"><span class="faq-id">SUB-01</span><span>Subprocessors</span><span class="badge badge-green">Atlassian Only</span></span>
+                <span class="faq-question">Which subprocessors process customer Jira Cloud data for Sentinel?</span>
+              </span>
+              <span class="faq-chevron" aria-hidden="true">+</span>
+            </summary>
+            <div class="faq-answer">
+              <p><strong>Atlassian Pty Ltd</strong> is the sole infrastructure provider and subprocessor for Sentinel Governance &amp; Hygiene Auditor. Beardfuel Labs uses zero external third-party subprocessors for compute, storage, logging, support telemetry, or AI processing of customer Jira Cloud data.</p>
+              <div class="faq-answer-meta"><span><strong>Status:</strong> 1 Platform Provider (Atlassian)</span><span><strong>Evidence:</strong> <a href="./privacy.html">Privacy Policy &sect;4</a></span></div>
+            </div>
+          </details>
+
+          <details class="faq-item" data-qa-id="SUB-02" data-category="Subprocessors" data-answer="No" data-reference="https://beardfuellabs.com/privacy.html">
+            <summary class="faq-summary">
+              <span class="faq-summary-main">
+                <span class="faq-meta"><span class="faq-id">SUB-02</span><span>Subprocessors</span><span class="badge badge-neutral">Strict Separation</span></span>
+                <span class="faq-question">Does Beardfuel Labs maintain a separate hosting vendor list (AWS, GCP, Cloudflare) for app data?</span>
+              </span>
+              <span class="faq-chevron" aria-hidden="true">+</span>
+            </summary>
+            <div class="faq-answer">
+              <p>No. While this static marketing site (<code>beardfuellabs.com</code>) serves public HTML/CSS pages with zero trackers or cookies, customer Jira Cloud data processed by Sentinel never touches Beardfuel Labs web hosting and stays solely inside Atlassian Forge.</p>
+              <div class="faq-answer-meta"><span><strong>Status:</strong> Compliant</span><span><strong>Evidence:</strong> <a href="./privacy.html">Privacy Policy &sect;5</a></span></div>
+            </div>
+          </details>
+
+          <details class="faq-item" data-qa-id="SUB-03" data-category="Subprocessors" data-answer="No" data-reference="https://beardfuellabs.com/privacy.html">
+            <summary class="faq-summary">
+              <span class="faq-summary-main">
+                <span class="faq-meta"><span class="faq-id">SUB-03</span><span>Subprocessors</span><span class="badge badge-green">Zero Data Sharing</span></span>
+                <span class="faq-question">Does Sentinel share customer metadata with partners, advertisers, or brokers?</span>
+              </span>
+              <span class="faq-chevron" aria-hidden="true">+</span>
+            </summary>
+            <div class="faq-answer">
+              <p>No. Because customer Jira Cloud data never leaves Atlassian&rsquo;s Forge boundary, Beardfuel Labs has no technical path to access, monetize, sell, or share customer configuration metadata with third parties.</p>
+              <div class="faq-answer-meta"><span><strong>Status:</strong> Compliant</span><span><strong>Evidence:</strong> Zero-egress manifest architecture</span></div>
+            </div>
+          </details>
+
+          <!-- Privacy & PII -->
+          <details class="faq-item" data-qa-id="PRV-01" data-category="Privacy & PII" data-answer="No PII Collected" data-reference="https://beardfuellabs.com/privacy.html">
+            <summary class="faq-summary">
+              <span class="faq-summary-main">
+                <span class="faq-meta"><span class="faq-id">PRV-01</span><span>Privacy &amp; PII</span><span class="badge badge-green">Metadata Only</span></span>
+                <span class="faq-question">Does Sentinel collect, process, or store end-user personally identifiable information (PII)?</span>
+              </span>
+              <span class="faq-chevron" aria-hidden="true">+</span>
+            </summary>
+            <div class="faq-answer">
+              <p>No. Sentinel audits Jira Cloud configuration metadata such as custom field definitions, context scoping, project-to-scheme assignments, permission grant counts, anonymous-access flags, and saved JQL filter share scopes. It does not index issue descriptions, attachments, comments, or end-user PII.</p>
+              <div class="faq-answer-meta"><span><strong>Status:</strong> Zero PII Storage</span><span><strong>Evidence:</strong> <a href="./privacy.html">Privacy Policy &sect;2</a></span></div>
+            </div>
+          </details>
+
+          <details class="faq-item" data-qa-id="PRV-02" data-category="Privacy & PII" data-answer="Hardened Static Site" data-reference="https://beardfuellabs.com/security.html">
+            <summary class="faq-summary">
+              <span class="faq-summary-main">
+                <span class="faq-meta"><span class="faq-id">PRV-02</span><span>Privacy &amp; PII</span><span class="badge badge-green">Zero Trackers</span></span>
+                <span class="faq-question">How are local browser tools and <code>beardfuellabs.com</code> privacy-hardened?</span>
+              </span>
+              <span class="faq-chevron" aria-hidden="true">+</span>
+            </summary>
+            <div class="faq-answer">
+              <p><code>beardfuellabs.com</code> deploys strict HTTP security headers (HSTS preload, self-contained CSP with <code>default-src 'self'</code>, <code>X-Frame-Options: DENY</code>, <code>nosniff</code>, and locked <code>Permissions-Policy</code>). It uses zero cookies, zero external CDNs, zero web fonts, and zero analytics. Interactive checklists save state solely in browser-local <code>localStorage</code>.</p>
+              <div class="faq-answer-meta"><span><strong>Status:</strong> Compliant</span><span><strong>Evidence:</strong> <a href="./security.html">Trust Center &sect;4</a></span></div>
+            </div>
+          </details>
+
+          <details class="faq-item" data-qa-id="PRV-03" data-category="Privacy & PII" data-answer="Available" data-reference="https://beardfuellabs.com/privacy.html">
+            <summary class="faq-summary">
+              <span class="faq-summary-main">
+                <span class="faq-meta"><span class="faq-id">PRV-03</span><span>Privacy &amp; PII</span><span class="badge badge-brand">DPA Confirmation</span></span>
+                <span class="faq-question">Does Beardfuel Labs provide a privacy policy and DPA alignment summary?</span>
+              </span>
+              <span class="faq-chevron" aria-hidden="true">+</span>
+            </summary>
+            <div class="faq-answer">
+              <p>Yes. Our Privacy Policy is published at <a href="./privacy.html"><code>https://beardfuellabs.com/privacy.html</code></a> and confirms zero external egress, zero external subprocessors, and Atlassian-hosted processing. For formal privacy inquiries or DPA confirmations, contact <a href="mailto:legal@beardfuellabs.com">legal@beardfuellabs.com</a>.</p>
+              <div class="faq-answer-meta"><span><strong>Status:</strong> Published</span><span><strong>Contact:</strong> <a href="mailto:legal@beardfuellabs.com">legal@beardfuellabs.com</a></span></div>
+            </div>
+          </details>
+
+          <!-- Vulnerability Disclosure -->
+          <details class="faq-item" data-qa-id="VUL-01" data-category="Vulnerability Disclosure" data-answer="RFC 9116 Published" data-reference="https://beardfuellabs.com/.well-known/security.txt">
+            <summary class="faq-summary">
+              <span class="faq-summary-main">
+                <span class="faq-meta"><span class="faq-id">VUL-01</span><span>Vulnerability Disclosure</span><span class="badge badge-brand">RFC 9116</span></span>
+                <span class="faq-question">How should security researchers or customers report a vulnerability?</span>
+              </span>
+              <span class="faq-chevron" aria-hidden="true">+</span>
+            </summary>
+            <div class="faq-answer">
+              <p>Please report suspected vulnerabilities privately to <a href="mailto:security@beardfuellabs.com">security@beardfuellabs.com</a>. Beardfuel Labs also publishes machine-readable RFC 9116 disclosure metadata at <a href="./.well-known/security.txt"><code>https://beardfuellabs.com/.well-known/security.txt</code></a>.</p>
+              <div class="faq-answer-meta"><span><strong>Status:</strong> Active Program</span><span><strong>Evidence:</strong> <a href="./.well-known/security.txt"><code>/.well-known/security.txt</code></a></span></div>
+            </div>
+          </details>
+
+          <details class="faq-item" data-qa-id="VUL-02" data-category="Vulnerability Disclosure" data-answer="Within 1 Business Day" data-reference="https://beardfuellabs.com/security.html">
+            <summary class="faq-summary">
+              <span class="faq-summary-main">
+                <span class="faq-meta"><span class="faq-id">VUL-02</span><span>Vulnerability Disclosure</span><span class="badge badge-green">&lt; 24h Ack</span></span>
+                <span class="faq-question">What is the expected response time for security reports and disclosures?</span>
+              </span>
+              <span class="faq-chevron" aria-hidden="true">+</span>
+            </summary>
+            <div class="faq-answer">
+              <p>Beardfuel Labs targets initial acknowledgement of vulnerability reports within <strong>1 business day (24 hours)</strong> and coordinates remediation transparently before any public disclosure.</p>
+              <div class="faq-answer-meta"><span><strong>Status:</strong> Documented Target</span><span><strong>Evidence:</strong> <a href="./security.html">Trust Center &sect;5</a></span></div>
+            </div>
+          </details>
+
+          <details class="faq-item" data-qa-id="VUL-03" data-category="Vulnerability Disclosure" data-answer="Seamless Forge Deploy" data-reference="https://beardfuellabs.com/sla.html">
+            <summary class="faq-summary">
+              <span class="faq-summary-main">
+                <span class="faq-meta"><span class="faq-id">VUL-03</span><span>Vulnerability Disclosure</span><span class="badge badge-green">Zero Downtime</span></span>
+                <span class="faq-question">How are security patches and updates delivered to customers?</span>
+              </span>
+              <span class="faq-chevron" aria-hidden="true">+</span>
+            </summary>
+            <div class="faq-answer">
+              <p>Patches and releases are deployed through Atlassian Forge with zero planned customer downtime. Any future major update introducing new Forge scopes triggers Atlassian&rsquo;s standard administrator consent workflow before taking effect.</p>
+              <div class="faq-answer-meta"><span><strong>Status:</strong> Compliant</span><span><strong>Evidence:</strong> <a href="./sla.html">Support &amp; SLA &sect;4</a></span></div>
+            </div>
+          </details>
+
+          <!-- SLA & Support -->
+          <details class="faq-item" data-qa-id="SLA-01" data-category="SLA & Support" data-answer="Email + GitHub" data-reference="https://beardfuellabs.com/sla.html">
+            <summary class="faq-summary">
+              <span class="faq-summary-main">
+                <span class="faq-meta"><span class="faq-id">SLA-01</span><span>SLA &amp; Support</span><span class="badge badge-brand">Direct Engineering</span></span>
+                <span class="faq-question">What are Beardfuel Labs&rsquo; support channels and business hours?</span>
+              </span>
+              <span class="faq-chevron" aria-hidden="true">+</span>
+            </summary>
+            <div class="faq-answer">
+              <p>Licensed Marketplace customers contact <a href="mailto:support@beardfuellabs.com">support@beardfuellabs.com</a> directly. Open-source CLI users can also file issues on GitHub at <a href="https://github.com/flg8tr/sentinel-jira-check/issues" target="_blank" rel="noopener noreferrer">github.com/flg8tr/sentinel-jira-check/issues</a>. Standard business hours are Monday&ndash;Friday, 9:00 AM&ndash;5:00 PM US Pacific Time (PT), excluding US federal holidays.</p>
+              <div class="faq-answer-meta"><span><strong>Status:</strong> Active</span><span><strong>Contact:</strong> <a href="mailto:support@beardfuellabs.com">support@beardfuellabs.com</a></span></div>
+            </div>
+          </details>
+
+          <details class="faq-item" data-qa-id="SLA-02" data-category="SLA & Support" data-answer="< 24h Initial Response" data-reference="https://beardfuellabs.com/sla.html">
+            <summary class="faq-summary">
+              <span class="faq-summary-main">
+                <span class="faq-meta"><span class="faq-id">SLA-02</span><span>SLA &amp; Support</span><span class="badge badge-green">&lt; 24h Target</span></span>
+                <span class="faq-question">What are the target initial response SLAs by severity?</span>
+              </span>
+              <span class="faq-chevron" aria-hidden="true">+</span>
+            </summary>
+            <div class="faq-answer">
+              <p>Severity 1 (Critical) targets under 24 hours (1 business day). Severity 2 (Major) targets under 24 hours (max 2 business days). Severity 3 (Standard) targets under 24 hours (max 3 business days). Full details are published at <a href="./sla.html"><code>https://beardfuellabs.com/sla.html</code></a>.</p>
+              <div class="faq-answer-meta"><span><strong>Status:</strong> Published SLA</span><span><strong>Evidence:</strong> <a href="./sla.html">Support &amp; SLA &sect;3</a></span></div>
+            </div>
+          </details>
+
+          <details class="faq-item" data-qa-id="SLA-03" data-category="SLA & Support" data-answer="Inherits Atlassian Cloud" data-reference="https://beardfuellabs.com/sla.html">
+            <summary class="faq-summary">
+              <span class="faq-summary-main">
+                <span class="faq-meta"><span class="faq-id">SLA-03</span><span>SLA &amp; Support</span><span class="badge badge-green">Atlassian Platform</span></span>
+                <span class="faq-question">What uptime SLA applies to Sentinel Governance &amp; Hygiene Auditor?</span>
+              </span>
+              <span class="faq-chevron" aria-hidden="true">+</span>
+            </summary>
+            <div class="faq-answer">
+              <p>Because Sentinel runs natively inside Atlassian Forge with zero external servers or databases, runtime availability and uptime directly inherit Atlassian Cloud&rsquo;s platform SLA.</p>
+              <div class="faq-answer-meta"><span><strong>Status:</strong> Inherited Platform SLA</span><span><strong>Evidence:</strong> <a href="./sla.html">Support &amp; SLA &sect;1</a></span></div>
+            </div>
+          </details>
+        </div>
+
+        <div class="faq-empty mt-2" id="qaEmptyState" hidden>
+          <p><strong>No matching controls found.</strong></p>
+          <p class="text-sm text-secondary mt-1">Try clearing your search keyword or switching back to <strong>All Domains</strong>.</p>
+          <button type="button" class="btn btn-secondary btn-sm mt-2" id="clearFiltersBtn">Reset Filters</button>
+        </div>
+
+        <div class="callout mt-3">
+          <strong>Need custom sign-off or a bespoke spreadsheet filled out?</strong>
+          Email your procurement packet to <a href="mailto:security@beardfuellabs.com"><strong>security@beardfuellabs.com</strong></a> (initial response target &lt; 1 business day). Also see our <a href="./dc-to-cloud-checklist.html">DC-to-Cloud Pre-Migration Governance Checklist</a> and <a href="./field-cleanup-guide.html">Custom Field Cleanup Playbook</a>.
+        </div>
+
+        <div class="btn-group mt-3">
+          <a class="btn btn-primary btn-sm" href="./calculator.html">Risk Calculator</a>
+          <a class="btn btn-secondary btn-sm" href="./security.html">Security &amp; Data Residency</a>
+          <a class="btn btn-secondary btn-sm" href="./privacy.html">Privacy Policy</a>
+          <a class="btn btn-secondary btn-sm" href="./sla.html">Support &amp; SLA</a>
+          <a class="btn btn-secondary btn-sm" href="./partners.html">Solution Partner Kit</a>
+          <a class="btn btn-subtle btn-sm" href="./index.html">&larr; Back to Overview</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-heading">Beardfuel Labs</div>
+          <p class="text-sm text-secondary" style="max-width:340px;">
+            Autonomous Cloud Governance &amp; Security Software Studio. Publisher of <strong>Sentinel Governance &amp; Hygiene Auditor</strong> for Jira Cloud &mdash; built natively on Atlassian Forge with zero external egress.
+          </p>
+          <p class="text-sm text-secondary mt-1">
+            Security: <a href="mailto:security@beardfuellabs.com">security@beardfuellabs.com</a>
+          </p>
+        </div>
+        <div>
+          <div class="footer-heading">Tools &amp; Guides</div>
+          <ul class="footer-links">
+            <li><a href="./index.html">Homepage &amp; Overview</a></li>
+            <li><a href="./limits-2026.html">2026 Enforced Limits Guide</a></li>
+            <li><a href="./rovo-readiness.html">Rovo AI Readiness Guide</a></li>
+            <li><a href="./field-cleanup-guide.html">Custom Field Cleanup Playbook</a></li>
+            <li><a href="./dc-to-cloud-checklist.html">DC-to-Cloud Migration Checklist</a></li>
+            <li><a href="./compare.html">Governance Comparison</a></li>
+            <li><a href="./calculator.html">2026 Limits &amp; Rovo Risk Calculator</a></li>
+            <li><a href="./cli.html">Open-Source <code>sentinel-jira-check</code> CLI</a></li>
+            <li><a href="./partners.html">Solution Partner Co-Sell &amp; NFR Kit</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-heading">Trust &amp; Legal</div>
+          <ul class="footer-links">
+            <li><a href="./security-questionnaire.html">CISO Security Questionnaire (CAIQ-Lite)</a></li>
+            <li><a href="./privacy.html">Privacy Policy</a></li>
+            <li><a href="./terms.html">Terms of Service (EULA)</a></li>
+            <li><a href="./security.html">Security &amp; Data Residency</a></li>
+            <li><a href="./sla.html">Support &amp; SLA Statement</a></li>
+            <li><a href="./.well-known/security.txt">RFC 9116 <code>security.txt</code></a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Beardfuel Labs &middot; Zero cookies, zero analytics, zero external CDNs.</span>
+        <span>Last updated: December 19, 2026</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var qaList = document.getElementById('qaList');
+      if (!qaList) return;
+
+      var items = Array.prototype.slice.call(qaList.querySelectorAll('.faq-item'));
+      var searchInput = document.getElementById('qaSearch');
+      var pillButtons = Array.prototype.slice.call(document.querySelectorAll('#categoryPills .filter-pill'));
+      var resultCountEl = document.getElementById('qaResultCount');
+      var emptyStateEl = document.getElementById('qaEmptyState');
+      var actionStatusEl = document.getElementById('qaActionStatus');
+      var expandAllBtn = document.getElementById('expandAllBtn');
+      var collapseAllBtn = document.getElementById('collapseAllBtn');
+      var clearFiltersBtn = document.getElementById('clearFiltersBtn');
+
+      var activeCategory = 'all';
+
+      function normalizeText(str) {
+        return (str || '').replace(/\s+/g, ' ').trim();
+      }
+
+      var records = items.map(function (el) {
+        var qEl = el.querySelector('.faq-question');
+        var aEl = el.querySelector('.faq-answer p');
+        var id = el.getAttribute('data-qa-id') || '';
+        var category = el.getAttribute('data-category') || '';
+        var status = el.getAttribute('data-answer') || '';
+        var reference = el.getAttribute('data-reference') || 'https://beardfuellabs.com/security.html';
+        var question = normalizeText(qEl ? qEl.textContent : '');
+        var answer = normalizeText(aEl ? aEl.textContent : '');
+        var haystack = (id + ' ' + category + ' ' + status + ' ' + question + ' ' + answer).toLowerCase();
+        return {
+          el: el,
+          id: id,
+          category: category,
+          status: status,
+          reference: reference,
+          question: question,
+          answer: answer,
+          haystack: haystack
+        };
+      });
+
+      function showStatus(msg) {
+        if (!actionStatusEl) return;
+        actionStatusEl.textContent = msg;
+        window.setTimeout(function () {
+          if (actionStatusEl.textContent === msg) actionStatusEl.textContent = '';
+        }, 3200);
+      }
+
+      function applyFilters() {
+        var query = normalizeText(searchInput ? searchInput.value : '').toLowerCase();
+        var terms = query ? query.split(' ') : [];
+        var visibleCount = 0;
+
+        records.forEach(function (rec) {
+          var matchesCat = activeCategory === 'all' || rec.category === activeCategory;
+          var matchesQuery = terms.every(function (t) { return rec.haystack.indexOf(t) !== -1; });
+          var show = matchesCat && matchesQuery;
+          rec.el.hidden = !show;
+          if (show) visibleCount += 1;
+        });
+
+        if (resultCountEl) {
+          resultCountEl.textContent = 'Showing ' + visibleCount + ' of ' + records.length + ' controls';
+        }
+        if (emptyStateEl) {
+          emptyStateEl.hidden = visibleCount > 0;
+        }
+      }
+
+      function setActiveCategory(cat) {
+        activeCategory = cat;
+        pillButtons.forEach(function (btn) {
+          var isMatch = (btn.getAttribute('data-category') || 'all') === cat;
+          btn.classList.toggle('is-active', isMatch);
+          btn.setAttribute('aria-pressed', isMatch ? 'true' : 'false');
+        });
+        applyFilters();
+      }
+
+      function buildMarkdown() {
+        var lines = [
+          '# Beardfuel Labs — Enterprise CISO & Procurement Security Questionnaire (CAIQ-Lite)',
+          '',
+          '- **Product:** Sentinel Governance & Hygiene Auditor (Jira Cloud / Atlassian Forge)',
+          '- **Source:** https://beardfuellabs.com/security-questionnaire.html',
+          '- **Security Contact:** security@beardfuellabs.com (RFC 9116: https://beardfuellabs.com/.well-known/security.txt)',
+          '- **Support Contact:** support@beardfuellabs.com',
+          '- **Total Controls:** ' + records.length,
+          ''
+        ];
+
+        var lastCategory = '';
+        records.forEach(function (rec) {
+          if (rec.category !== lastCategory) {
+            lastCategory = rec.category;
+            lines.push('## ' + lastCategory);
+            lines.push('');
+          }
+          lines.push('### ' + rec.id + ' — ' + rec.question);
+          lines.push('- **Status:** ' + rec.status);
+          lines.push('- **Answer:** ' + rec.answer);
+          lines.push('- **Reference:** ' + rec.reference);
+          lines.push('');
+        });
+
+        return lines.join('\n').trim() + '\n';
+      }
+
+      function csvCell(value) {
+        var s = String(value == null ? '' : value);
+        if (/^[=+\-@\t\r]/.test(s)) {
+          s = "'" + s;
+        }
+        return '"' + s.replace(/"/g, '""') + '"';
+      }
+
+      function buildCsv() {
+        var header = ['Control ID', 'Category', 'Question', 'Status', 'Answer', 'Reference'];
+        var rows = [header.map(csvCell).join(',')];
+        records.forEach(function (rec) {
+          rows.push([
+            rec.id,
+            rec.category,
+            rec.question,
+            rec.status,
+            rec.answer,
+            rec.reference
+          ].map(csvCell).join(','));
+        });
+        return rows.join('\r\n') + '\r\n';
+      }
+
+      function fallbackCopy(text) {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.top = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        var ok = false;
+        try {
+          ok = document.execCommand('copy');
+        } catch (err) {
+          ok = false;
+        }
+        document.body.removeChild(ta);
+        return ok;
+      }
+
+      function copyFullMarkdown() {
+        var md = buildMarkdown();
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+          navigator.clipboard.writeText(md).then(function () {
+            showStatus('Full 24-question Markdown copied!');
+          }).catch(function () {
+            showStatus(fallbackCopy(md) ? 'Full 24-question Markdown copied!' : 'Copy blocked by browser permissions.');
+          });
+        } else {
+          showStatus(fallbackCopy(md) ? 'Full 24-question Markdown copied!' : 'Copy blocked by browser permissions.');
+        }
+      }
+
+      function downloadCsv() {
+        var csv = buildCsv();
+        var blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+        var url = URL.createObjectURL(blob);
+        var link = document.createElement('a');
+        link.href = url;
+        link.download = 'beardfuellabs-security-questionnaire-caiq-lite.csv';
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        window.setTimeout(function () {
+          URL.revokeObjectURL(url);
+        }, 1000);
+        showStatus('Downloaded CSV (24 controls).');
+      }
+
+      if (searchInput) {
+        searchInput.addEventListener('input', applyFilters);
+      }
+
+      pillButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          setActiveCategory(btn.getAttribute('data-category') || 'all');
+        });
+      });
+
+      if (expandAllBtn) {
+        expandAllBtn.addEventListener('click', function () {
+          records.forEach(function (rec) {
+            if (!rec.el.hidden) rec.el.open = true;
+          });
+        });
+      }
+
+      if (collapseAllBtn) {
+        collapseAllBtn.addEventListener('click', function () {
+          records.forEach(function (rec) {
+            rec.el.open = false;
+          });
+        });
+      }
+
+      if (clearFiltersBtn) {
+        clearFiltersBtn.addEventListener('click', function () {
+          if (searchInput) searchInput.value = '';
+          setActiveCategory('all');
+        });
+      }
+
+      ['copyMdBtn', 'heroCopyMdBtn'].forEach(function (id) {
+        var el = document.getElementById(id);
+        if (el) el.addEventListener('click', copyFullMarkdown);
+      });
+
+      ['downloadCsvBtn', 'heroDownloadCsvBtn'].forEach(function (id) {
+        var el = document.getElementById(id);
+        if (el) el.addEventListener('click', downloadCsv);
+      });
+
+      setActiveCategory('all');
+    })();
+  </script>
+</body>
+</html>
