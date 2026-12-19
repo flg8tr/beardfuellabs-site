@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Jira Cloud Governance Comparison: Site Optimizer vs. External SaaS vs. Sentinel — Beardfuel Labs</title>
+  <meta name="description" content="Factual comparison of Jira Cloud governance approaches: native Atlassian Site Optimizer, external SaaS auditors, and Sentinel Governance Auditor across plan availability, external egress, read-only scopes, 2026 limits, Rovo readiness, drift tracking, and pricing." />
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+  <link rel="canonical" href="https://beardfuellabs.com/compare.html" />
+  <meta property="og:title" content="Jira Cloud Governance Comparison: Site Optimizer vs. External SaaS vs. Sentinel" />
+  <meta property="og:description" content="Compare native Atlassian Site Optimizer, external SaaS auditors, and Sentinel Governance Auditor on egress, scopes, 2026 enforced limits, Rovo AI exposure, audit packs, drift snapshots, and transparent pricing." />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Beardfuel Labs" />
+  <meta property="og:url" content="https://beardfuellabs.com/compare.html" />
+  <link rel="stylesheet" href="./styles.css" />
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "TechArticle",
+      "headline": "Jira Cloud Governance Comparison: Native Site Optimizer vs. External SaaS Auditors vs. Sentinel Governance Auditor",
+      "description": "A factual, trade-off-first technical comparison of Jira Cloud governance tooling across plan availability, external data egress, write/admin scopes, 2026 enforced limits coverage, Rovo AI exposure checks, Executive CISO Markdown audit packs, weekly drift snapshots, and pricing.",
+      "url": "https://beardfuellabs.com/compare.html",
+      "mainEntityOfPage": "https://beardfuellabs.com/compare.html",
+      "datePublished": "2026-12-19",
+      "dateModified": "2026-12-19",
+      "proficiencyLevel": "Intermediate",
+      "author": {
+        "@type": "Organization",
+        "name": "Beardfuel Labs",
+        "url": "https://beardfuellabs.com/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Beardfuel Labs",
+        "url": "https://beardfuellabs.com/"
+      },
+      "about": [
+        "Jira Cloud governance comparison",
+        "Atlassian Site Optimizer alternatives",
+        "Runs on Atlassian Forge read-only auditing",
+        "Jira Cloud 2026 enforced limits",
+        "Atlassian Rovo AI exposure auditing"
+      ]
+    }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="./index.html" aria-label="Beardfuel Labs Home">
+        <span class="brand-mark brand-mark-studio" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 64 64" fill="none">
+            <path d="M32 6L12 14v15.2c0 12.7 8.4 24.3 20 27.3 11.6-3 20-14.6 20-27.3V14L32 6z" fill="#0052CC" />
+            <path d="M21 25h22l4 0c-0.9 3.6-3.7 5.8-7.4 6.2L37.5 34v5.5H42v3.5H22v-3.5h4.5V34l-2.1-2.8C20.7 30.8 18 28.6 17 25h4z" fill="#FFFFFF" />
+            <rect x="27" y="21" width="10" height="2.6" rx="1.3" fill="#CCE0FF" />
+          </svg>
+        </span>
+        <span>Beardfuel Labs</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a class="nav-link" href="./index.html">Overview</a>
+        <a class="nav-link" href="./limits-2026.html">Limits Guide</a>
+        <a class="nav-link" href="./rovo-readiness.html">Rovo Readiness</a>
+        <a class="nav-link active" href="./compare.html" aria-current="page">Compare</a>
+        <a class="nav-link" href="./calculator.html">Risk Calculator</a>
+        <a class="nav-link" href="./cli.html">CLI</a>
+        <a class="nav-link" href="./partners.html">Partners</a>
+        <a class="nav-link" href="./index.html#trust-center">Trust Center</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero hero-compact">
+      <div class="container">
+        <div class="hero-eyebrow">
+          <span class="badge badge-brand">Technical Comparison &middot; Factual &amp; Trade-Off Transparent</span>
+        </div>
+        <h1>Jira Cloud Governance Comparison: Native Site Optimizer vs. External SaaS Auditors vs. Sentinel Governance Auditor</h1>
+        <p class="hero-lead">
+          Each governance model optimizes for a different constraint: native first-party remediation, centralized multi-app SaaS reporting, or strictly read-only, zero-egress auditing inside Atlassian Forge. Compare capabilities and explicit trade-offs side by side.
+        </p>
+        <div class="btn-group">
+          <a class="btn btn-primary" href="./calculator.html">Estimate Risk &amp; Cost &rarr;</a>
+          <a class="btn btn-secondary" href="./limits-2026.html">2026 Limits Guide</a>
+          <a class="btn btn-secondary" href="./rovo-readiness.html">Rovo Readiness Guide</a>
+          <a class="btn btn-subtle" href="https://github.com/flg8tr/sentinel-jira-check" target="_blank" rel="noopener noreferrer">Open-Source CLI Repo &nearr;</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top: 28px;">
+      <div class="container">
+        <nav class="article-toc mb-3" aria-label="On this page">
+          <span class="article-toc-label">On this page</span>
+          <a href="#comparison-matrix">Side-by-Side Matrix</a>
+          <a href="#scope-tradeoff">Read-Only Scope Trade-Off</a>
+          <a href="#when-to-choose">When to Choose Each Option</a>
+          <a href="#next-steps">Evaluate Your Site</a>
+        </nav>
+
+        <section id="comparison-matrix" class="mb-3">
+          <h2>Side-by-Side Architecture, Scope &amp; Pricing Matrix</h2>
+          <p class="text-secondary text-sm mt-1 mb-2">
+            Capabilities reflect general architectural characteristics of each category as of December 2026. External SaaS auditor capabilities and pricing vary by vendor and contract tier; Sentinel values reflect Sentinel Governance Auditor v1.3/v1.4.
+          </p>
+
+          <div class="table-wrap">
+            <table class="compare-table">
+              <thead>
+                <tr>
+                  <th style="width: 21%;">Evaluation Criterion</th>
+                  <th style="width: 25%;">Native Atlassian<br />Site Optimizer</th>
+                  <th style="width: 25%;">External SaaS<br />Auditors (General)</th>
+                  <th class="compare-col-sentinel" style="width: 29%;">Sentinel Governance<br />Auditor (Forge)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>
+                    <span class="compare-criterion">Jira Plan Availability</span>
+                    <span class="compare-sub">Standard, Premium, Enterprise</span>
+                  </td>
+                  <td>
+                    <span class="badge badge-amber">Premium &amp; Enterprise</span>
+                    <span class="compare-cell-note">Not included on Jira Cloud Standard plans; requires upgrading tiers for built-in optimizer access.</span>
+                  </td>
+                  <td>
+                    <span class="badge badge-green">Standard, Premium, Enterprise</span>
+                    <span class="compare-cell-note">Connects externally via REST API tokens or OAuth; some vendors restrict features to enterprise tiers.</span>
+                  </td>
+                  <td class="compare-col-sentinel">
+                    <span class="badge badge-green">Standard, Premium, Enterprise</span>
+                    <span class="compare-cell-note">Installs natively inside Jira Cloud on all paid plans, including Standard sites without Site Optimizer.</span>
+                  </td>
+                </tr>
+
+                <tr>
+                  <td>
+                    <span class="compare-criterion">External Data Egress &amp; Data Residency</span>
+                    <span class="compare-sub">Where metadata is processed</span>
+                  </td>
+                  <td>
+                    <span class="badge badge-green">Zero Third-Party Egress</span>
+                    <span class="compare-cell-note">First-party Atlassian Cloud service; inherits your existing Atlassian Data Residency region.</span>
+                  </td>
+                  <td>
+                    <span class="badge badge-red">External SaaS Egress</span>
+                    <span class="compare-cell-note">Exports Jira metadata (and sometimes issue/user context) to vendor cloud infrastructure. Requires DPA, subprocessor, and residency review.</span>
+                  </td>
+                  <td class="compare-col-sentinel">
+                    <span class="badge badge-green">Zero External Egress</span>
+                    <span class="compare-cell-note">0 external domains in <code>manifest.yml</code>. Runs on Forge <code>nodejs24.x</code> with site-isolated <code>@forge/kvs</code> and automatic Data Residency alignment.</span>
+                  </td>
+                </tr>
+
+                <tr>
+                  <td>
+                    <span class="compare-criterion">Write / Admin Scopes</span>
+                    <span class="compare-sub">Least-privilege review profile</span>
+                  </td>
+                  <td>
+                    <span class="badge badge-brand">First-Party Admin Access</span>
+                    <span class="compare-cell-note">Built-in admin privileges support direct configuration cleanup and remediation actions inside Jira.</span>
+                  </td>
+                  <td>
+                    <span class="badge badge-amber">Often Elevated / Write</span>
+                    <span class="compare-cell-note">Frequently requests broad admin API tokens or scopes such as <code>manage:jira-configuration</code> to inspect options or run automated changes.</span>
+                  </td>
+                  <td class="compare-col-sentinel">
+                    <span class="badge badge-green">Strictly Read-Only (8 Scopes)</span>
+                    <span class="compare-cell-note">Zero write scopes. Intentionally avoids <code>manage:jira-configuration</code> and therefore <strong>defers live 20,000 field-options endpoint checks</strong> to stay read-only.</span>
+                  </td>
+                </tr>
+
+                <tr>
+                  <td>
+                    <span class="compare-criterion">2026 Enforced Limits Coverage</span>
+                    <span class="compare-sub">March &amp; September 2026 caps</span>
+                  </td>
+                  <td>
+                    <span class="badge badge-green">First-Party Coverage</span>
+                    <span class="compare-cell-note">Provides native Atlassian visibility into supported instance limits and cleanup targets on Premium/Enterprise plans.</span>
+                  </td>
+                  <td>
+                    <span class="badge badge-neutral">Varies by Vendor</span>
+                    <span class="compare-cell-note">Many tools focus on legacy field sprawl rather than unified March &amp; September 2026 hard-cap proximity tracking.</span>
+                  </td>
+                  <td class="compare-col-sentinel">
+                    <span class="badge badge-green">6 of 7 Live Read-Only Checks</span>
+                    <span class="compare-cell-note">Covers 700 fields, 150 work types, 50 permission grants, 15,000 releases, 10,000 components, and 100 site priorities. Defers 20,000 field options/context (see note below).</span>
+                  </td>
+                </tr>
+
+                <tr>
+                  <td>
+                    <span class="compare-criterion">Rovo AI Public Exposure Shield</span>
+                    <span class="compare-sub">Anonymous &amp; shared filter risk</span>
+                  </td>
+                  <td>
+                    <span class="badge badge-neutral">Separate Admin Views</span>
+                    <span class="compare-cell-note">Permissions and filters are inspected individually across Jira admin screens rather than scored in a single pre-Rovo view.</span>
+                  </td>
+                  <td>
+                    <span class="badge badge-neutral">Varies by Vendor</span>
+                    <span class="compare-cell-note">Dedicated AI posture platforms may inspect broad access graphs, usually requiring external ingestion and separate licensing.</span>
+                  </td>
+                  <td class="compare-col-sentinel">
+                    <span class="badge badge-green">Included</span>
+                    <span class="compare-cell-note">Flags anonymous <code>Anyone</code> permission schemes, globally public JQL filters, and org-wide shared filters plus filter-protected field checks.</span>
+                  </td>
+                </tr>
+
+                <tr>
+                  <td>
+                    <span class="compare-criterion">Executive CISO Markdown Audit Pack</span>
+                    <span class="compare-sub">Shareable review &amp; sign-off brief</span>
+                  </td>
+                  <td>
+                    <span class="badge badge-neutral">UI-Only Views</span>
+                    <span class="compare-cell-note">Designed around in-product admin screens rather than a paste-ready Markdown brief for CAB, CISO, or partner SOW reviews.</span>
+                  </td>
+                  <td>
+                    <span class="badge badge-neutral">Portal / PDF (Tier-Dependent)</span>
+                    <span class="compare-cell-note">Executive reporting typically lives in the vendor&rsquo;s external portal or scheduled PDF/CSV exports on higher-priced plans.</span>
+                  </td>
+                  <td class="compare-col-sentinel">
+                    <span class="badge badge-green">Included</span>
+                    <span class="compare-cell-note">Exports a structured Markdown readiness brief (health score, Rovo verdict, cleanup table) plus RFC-4180 CSV exports in Advanced Edition.</span>
+                  </td>
+                </tr>
+
+                <tr>
+                  <td>
+                    <span class="compare-criterion">Weekly Drift Snapshot</span>
+                    <span class="compare-sub">Trend &amp; regression tracking</span>
+                  </td>
+                  <td>
+                    <span class="badge badge-neutral">Point-in-Time View</span>
+                    <span class="compare-cell-note">Primarily reflects current site state for active cleanup rather than compact weekly baseline-vs-current drift logs.</span>
+                  </td>
+                  <td>
+                    <span class="badge badge-brand">External History DB</span>
+                    <span class="compare-cell-note">Usually offers long-term historical dashboards stored in the vendor&rsquo;s external cloud database.</span>
+                  </td>
+                  <td class="compare-col-sentinel">
+                    <span class="badge badge-green">Included (Advanced)</span>
+                    <span class="compare-cell-note">Compact weekly snapshots (<code>&lt; 180 KiB</code>) stored natively inside site-isolated Forge KVS for 12-week trend and drift monitoring.</span>
+                  </td>
+                </tr>
+
+                <tr>
+                  <td>
+                    <span class="compare-criterion">Transparent Pricing</span>
+                    <span class="compare-sub">Published list licensing</span>
+                  </td>
+                  <td>
+                    <span class="badge badge-neutral">Bundled in Premium / Enterprise</span>
+                    <span class="compare-cell-note">No separate app fee on Premium/Enterprise; requires full Jira tier upgrade for sites currently on Standard.</span>
+                  </td>
+                  <td>
+                    <span class="badge badge-neutral">Custom / Per-Seat SaaS</span>
+                    <span class="compare-cell-note">Commonly uses annual contracts, minimum seat commits, or quote-based enterprise pricing outside Atlassian billing.</span>
+                  </td>
+                  <td class="compare-col-sentinel">
+                    <span class="badge badge-green">Free 0&ndash;10 &middot; Published Rates</span>
+                    <span class="compare-cell-note"><strong>Standard:</strong> Free (0&ndash;10 users), <strong>$0.75/u/mo</strong> base (11+).<br /><strong>Advanced:</strong> <strong>$1.05/u/mo</strong> from user 1.<br />Billed directly on Atlassian Marketplace.</span>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="text-muted text-sm mt-1">
+            Need to verify the pricing math for your exact seat count? Model Standard vs. Advanced estimates locally in the <a href="./calculator.html"><strong>2026 Limits &amp; Rovo Risk Calculator</strong></a>.
+          </p>
+        </section>
+
+        <section id="scope-tradeoff" class="mb-3">
+          <div class="callout callout-amber">
+            <strong>Explicit Trade-Off &mdash; Why Sentinel Defers the 20,000 Field-Options Endpoint:</strong>
+            To keep installation strictly read-only with zero write privileges, Sentinel Governance Auditor intentionally omits Jira&rsquo;s <code>manage:jira-configuration</code> scope. Reading the REST endpoint for custom field options (the <strong>20,000 options per context</strong> September 2026 limit) currently requires that elevated scope, so Sentinel audits the other <strong>6 of 7 limits live</strong> and defers automated field-option counting until Atlassian exposes a dedicated read-only endpoint. You can still model peak field options manually inside the <a href="./calculator.html">Risk Calculator</a> and track remediation in the <a href="./limits-2026.html">2026 Limits Guide</a>.
+          </div>
+        </section>
+
+        <section id="when-to-choose" class="mb-3">
+          <h2>When to Choose Each Approach</h2>
+          <p class="text-secondary text-sm mt-1 mb-2">
+            No single tool fits every organization. Use this quick rubric to match governance tooling to your Jira tier, security policy, and cleanup workflow.
+          </p>
+
+          <div class="compare-summary-grid">
+            <article class="card">
+              <span class="badge badge-neutral mb-1">First-Party Native</span>
+              <h3>Choose Native Site Optimizer When&hellip;</h3>
+              <ul class="check-list mt-2">
+                <li>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+                  <span>You are already licensed on Jira Cloud <strong>Premium or Enterprise</strong>.</span>
+                </li>
+                <li>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+                  <span>You want Atlassian-native bulk cleanup and remediation actions inside the admin console.</span>
+                </li>
+                <li>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+                  <span>You do not need a consolidated Rovo exposure scorecard or CISO Markdown export.</span>
+                </li>
+              </ul>
+            </article>
+
+            <article class="card">
+              <span class="badge badge-neutral mb-1">Third-Party SaaS</span>
+              <h3>Choose an External SaaS Auditor When&hellip;</h3>
+              <ul class="check-list mt-2">
+                <li>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+                  <span>Your security team approves outbound metadata sync, subprocessor DPAs, and external storage.</span>
+                </li>
+                <li>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+                  <span>You need cross-vendor governance dashboards spanning non-Atlassian apps in one external portal.</span>
+                </li>
+                <li>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+                  <span>You specifically want automated write-based remediation and accept elevated scopes.</span>
+                </li>
+              </ul>
+            </article>
+
+            <article class="card card-highlight">
+              <span class="badge badge-brand mb-1">Runs on Atlassian &middot; Read-Only</span>
+              <h3>Choose Sentinel Governance Auditor When&hellip;</h3>
+              <ul class="check-list mt-2">
+                <li>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+                  <span>InfoSec mandates <strong>zero external egress</strong>, automatic Data Residency, and zero write scopes.</span>
+                </li>
+                <li>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+                  <span>You run <strong>Jira Cloud Standard</strong> (or manage client sites across mixed tiers) and need 2026 cap visibility.</span>
+                </li>
+                <li>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+                  <span>You need a fast pre-Rovo exposure audit, Executive CISO Markdown pack, and lightweight weekly KVS drift tracking.</span>
+                </li>
+              </ul>
+            </article>
+          </div>
+        </section>
+
+        <section id="next-steps">
+          <div class="card card-muted">
+            <h3>Run a zero-egress baseline in under 5 minutes</h3>
+            <p class="text-secondary text-sm mt-1">
+              Start in your browser with zero credentials, inspect the open-source CLI before running against any Jira Cloud site, or review our checklists and Solution Partner migration kit.
+            </p>
+            <div class="btn-group mt-2">
+              <a class="btn btn-primary btn-sm" href="./calculator.html">Risk Calculator</a>
+              <a class="btn btn-secondary btn-sm" href="./limits-2026.html">2026 Limits Guide</a>
+              <a class="btn btn-secondary btn-sm" href="./rovo-readiness.html">Rovo Readiness Guide</a>
+              <a class="btn btn-secondary btn-sm" href="./cli.html">Open-Source CLI Docs</a>
+              <a class="btn btn-secondary btn-sm" href="./partners.html">Partner Migration Kit</a>
+              <a class="btn btn-subtle btn-sm" href="https://github.com/flg8tr/sentinel-jira-check" target="_blank" rel="noopener noreferrer">GitHub: sentinel-jira-check &nearr;</a>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-heading">Beardfuel Labs</div>
+          <p class="text-sm text-secondary" style="max-width:340px;">
+            Autonomous Cloud Governance &amp; Security Software Studio. Publisher of <strong>Sentinel Governance &amp; Hygiene Auditor</strong> for Jira Cloud &mdash; built natively on Atlassian Forge with zero external egress.
+          </p>
+          <p class="text-sm text-secondary mt-1">
+            General: <a href="mailto:hello@beardfuellabs.com">hello@beardfuellabs.com</a>
+          </p>
+        </div>
+        <div>
+          <div class="footer-heading">Tools &amp; Guides</div>
+          <ul class="footer-links">
+            <li><a href="./index.html">Homepage &amp; Overview</a></li>
+            <li><a href="./limits-2026.html">2026 Enforced Limits Guide</a></li>
+            <li><a href="./rovo-readiness.html">Rovo AI Readiness Guide</a></li>
+            <li><a href="./compare.html">Governance Comparison</a></li>
+            <li><a href="./calculator.html">2026 Limits &amp; Rovo Risk Calculator</a></li>
+            <li><a href="./cli.html">Open-Source <code>sentinel-jira-check</code> CLI</a></li>
+            <li><a href="./partners.html">Solution Partner Co-Sell &amp; NFR Kit</a></li>
+            <li><a href="https://github.com/flg8tr/sentinel-jira-check" target="_blank" rel="noopener noreferrer">GitHub: sentinel-jira-check</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-heading">Trust &amp; Legal</div>
+          <ul class="footer-links">
+            <li><a href="./privacy.html">Privacy Policy</a></li>
+            <li><a href="./terms.html">Terms of Service (EULA)</a></li>
+            <li><a href="./security.html">Security &amp; Data Residency</a></li>
+            <li><a href="./sla.html">Support &amp; SLA Statement</a></li>
+            <li><a href="./.well-known/security.txt">RFC 9116 <code>security.txt</code></a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Beardfuel Labs &middot; Zero cookies, zero analytics, zero external CDNs.</span>
+        <span>Last updated: December 19, 2026</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Security &amp; Data Residency Trust Center — Beardfuel Labs</title>
+  <meta name="description" content="Official Security and Data Residency Trust Center for Beardfuel Labs and Sentinel Governance &amp; Hygiene Auditor. Runs on Atlassian Forge, zero external egress, automatic Data Residency, and RFC 9116 vulnerability disclosure." />
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+  <link rel="canonical" href="https://beardfuellabs.com/security.html" />
+  <meta property="og:title" content="Security &amp; Data Residency Trust Center — Beardfuel Labs" />
+  <meta property="og:description" content="Runs on Atlassian Forge architecture, zero external egress, @forge/kvs Data Residency, 8 least-privilege scopes, and RFC 9116 vulnerability disclosure." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Beardfuel Labs" />
+  <meta property="og:url" content="https://beardfuellabs.com/security.html" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="./index.html" aria-label="Beardfuel Labs Home">
+        <span class="brand-mark brand-mark-studio" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 64 64" fill="none">
+            <path d="M32 6L12 14v15.2c0 12.7 8.4 24.3 20 27.3 11.6-3 20-14.6 20-27.3V14L32 6z" fill="#0052CC" />
+            <path d="M21 25h22l4 0c-0.9 3.6-3.7 5.8-7.4 6.2L37.5 34v5.5H42v3.5H22v-3.5h4.5V34l-2.1-2.8C20.7 30.8 18 28.6 17 25h4z" fill="#FFFFFF" />
+            <rect x="27" y="21" width="10" height="2.6" rx="1.3" fill="#CCE0FF" />
+          </svg>
+        </span>
+        <span>Beardfuel Labs</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a class="nav-link" href="./index.html">Overview</a>
+        <a class="nav-link" href="./limits-2026.html">Limits Guide</a>
+        <a class="nav-link" href="./rovo-readiness.html">Rovo Readiness</a>
+        <a class="nav-link" href="./compare.html">Compare</a>
+        <a class="nav-link" href="./calculator.html">Risk Calculator</a>
+        <a class="nav-link" href="./cli.html">CLI</a>
+        <a class="nav-link" href="./partners.html">Partners</a>
+        <a class="nav-link active" href="./index.html#trust-center" aria-current="page">Trust Center</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero hero-compact">
+      <div class="container container-narrow">
+        <div class="hero-eyebrow">
+          <span class="badge badge-green">Runs on Atlassian &middot; Zero External Egress &middot; RFC 9116</span>
+        </div>
+        <h1>Security &amp; Data Residency Trust Center</h1>
+        <p class="hero-lead" style="margin-bottom:0;">
+          Security architecture, Data Residency guarantees, least-privilege Forge scopes, and responsible disclosure policy for <strong>Beardfuel Labs</strong> and <strong>Sentinel Governance &amp; Hygiene Auditor</strong>.
+        </p>
+        <div class="doc-meta-grid">
+          <div class="doc-meta-item">
+            <span class="doc-meta-label">Security Contact</span>
+            <a href="mailto:security@beardfuellabs.com">security@beardfuellabs.com</a>
+          </div>
+          <div class="doc-meta-item">
+            <span class="doc-meta-label">RFC 9116 File</span>
+            <a href="./.well-known/security.txt"><code>/.well-known/security.txt</code></a>
+          </div>
+          <div class="doc-meta-item">
+            <span class="doc-meta-label">Last Reviewed</span>
+            December 19, 2026
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top: 28px;">
+      <div class="container container-narrow">
+        <div class="grid-4 mb-3">
+          <div class="stat-tile">
+            <div class="stat-label">Runtime</div>
+            <div class="stat-value" style="font-size:1.15rem;">Forge <code>nodejs24.x</code></div>
+            <div class="stat-note">Atlassian-managed compute</div>
+          </div>
+          <div class="stat-tile">
+            <div class="stat-label">Storage</div>
+            <div class="stat-value" style="font-size:1.15rem;"><code>@forge/kvs</code></div>
+            <div class="stat-note">Site-isolated &amp; encrypted</div>
+          </div>
+          <div class="stat-tile">
+            <div class="stat-label">External Egress</div>
+            <div class="stat-value" style="font-size:1.15rem;">0 Domains</div>
+            <div class="stat-note">Enforced by Forge manifest</div>
+          </div>
+          <div class="stat-tile">
+            <div class="stat-label">Write Scopes</div>
+            <div class="stat-value" style="font-size:1.15rem;">None</div>
+            <div class="stat-note">Read-only Jira API v3 GETs</div>
+          </div>
+        </div>
+
+        <article class="doc-card">
+          <h2>1. Runs on Atlassian Architecture</h2>
+          <p><strong>Sentinel Governance &amp; Hygiene Auditor</strong> is built natively on Atlassian Forge (<strong>Runs on Atlassian</strong>). There are no Beardfuel Labs-hosted backend servers, external databases, webhook receivers, or third-party AI inference endpoints involved in processing your Jira Cloud configuration data.</p>
+          <ul>
+            <li><strong>Compute:</strong> Atlassian Forge serverless runtime (<code>nodejs24.x</code>).</li>
+            <li><strong>Storage:</strong> Site-isolated Atlassian Forge Hosted Storage (<code>@forge/kvs</code>) encrypted at rest and in transit by Atlassian.</li>
+            <li><strong>Network Egress:</strong> Strictly zero. Zero external domains are declared in <code>manifest.yml</code>; Forge&rsquo;s platform sandbox blocks outbound requests outside declared permissions.</li>
+            <li><strong>Authentication:</strong> Managed automatically by Atlassian Forge via scoped app tokens; zero static API tokens or credentials stored.</li>
+          </ul>
+
+          <h2>2. Automatic Data Residency</h2>
+          <p>Because all persistent audit snapshots live exclusively inside Atlassian Forge Hosted Storage (<code>@forge/kvs</code>), customer data automatically inherits your Jira Cloud site&rsquo;s configured Atlassian Data Residency pinning region (US, EU, Australia, Germany, Singapore, Canada, UK, etc., as supported by Atlassian Forge). Uninstalling the app immediately revokes access and purges storage under Atlassian Forge&rsquo;s lifecycle policy.</p>
+
+          <h2>3. Least-Privilege Read-Only Scopes (8 Total)</h2>
+          <p>Beardfuel Labs intentionally excludes elevated write scopes such as <code>manage:jira-configuration</code> to preserve zero-write trust during InfoSec reviews:</p>
+          <ul>
+            <li><code>read:jira-work</code></li>
+            <li><code>read:project:jira</code></li>
+            <li><code>read:field:jira</code></li>
+            <li><code>read:field-configuration:jira</code></li>
+            <li><code>read:custom-field-contextual-configuration:jira</code></li>
+            <li><code>read:filter:jira</code></li>
+            <li><code>read:permission-scheme:jira</code></li>
+            <li><code>storage:app</code></li>
+          </ul>
+
+          <h2>4. Website Hardening (<code>beardfuellabs.com</code>)</h2>
+          <p>This static marketing and Trust Center site is served with strict security headers including HSTS preload, a self-contained Content Security Policy (<code>default-src 'self'</code>), <code>X-Frame-Options: DENY</code>, <code>X-Content-Type-Options: nosniff</code>, <code>Referrer-Policy: strict-origin-when-cross-origin</code>, and a locked-down <code>Permissions-Policy</code>. Zero external CDNs, fonts, trackers, or cookies are used.</p>
+
+          <h2>5. Responsible Vulnerability Disclosure (RFC 9116)</h2>
+          <p>Beardfuel Labs welcomes security reports from researchers, customers, and Atlassian Solution Partners. Please report potential vulnerabilities privately to <a href="mailto:security@beardfuellabs.com">security@beardfuellabs.com</a>.</p>
+          <p>Machine-readable contact metadata following RFC 9116 is hosted at <a href="./.well-known/security.txt"><code>https://beardfuellabs.com/.well-known/security.txt</code></a>. We target initial acknowledgement within <strong>1 business day (24 hours)</strong> and coordinate remediation transparently before public disclosure.</p>
+
+          <div class="callout callout-green mt-2">
+            <strong>Security Questionnaire Shortcut:</strong> Need written confirmation of zero subprocessors, zero external egress, or Forge scope coverage for vendor onboarding? Email <a href="mailto:security@beardfuellabs.com">security@beardfuellabs.com</a> with your questionnaire or ticket link.
+          </div>
+
+          <div class="btn-group mt-3">
+            <a class="btn btn-secondary btn-sm" href="./privacy.html">Privacy Policy</a>
+            <a class="btn btn-secondary btn-sm" href="./terms.html">Terms of Service</a>
+            <a class="btn btn-secondary btn-sm" href="./sla.html">Support &amp; SLA</a>
+            <a class="btn btn-secondary btn-sm" href="./.well-known/security.txt">View security.txt</a>
+            <a class="btn btn-subtle btn-sm" href="./index.html">&larr; Back to Overview</a>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-heading">Beardfuel Labs</div>
+          <p class="text-sm text-secondary" style="max-width:340px;">
+            Autonomous Cloud Governance &amp; Security Software Studio. Publisher of <strong>Sentinel Governance &amp; Hygiene Auditor</strong> for Jira Cloud.
+          </p>
+          <p class="text-sm text-secondary mt-1">
+            General: <a href="mailto:hello@beardfuellabs.com">hello@beardfuellabs.com</a>
+          </p>
+        </div>
+        <div>
+          <div class="footer-heading">Tools &amp; Guides</div>
+          <ul class="footer-links">
+            <li><a href="./index.html">Homepage &amp; Overview</a></li>
+            <li><a href="./limits-2026.html">2026 Enforced Limits Guide</a></li>
+            <li><a href="./rovo-readiness.html">Rovo AI Readiness Guide</a></li>
+            <li><a href="./compare.html">Governance Comparison</a></li>
+            <li><a href="./calculator.html">2026 Limits &amp; Rovo Risk Calculator</a></li>
+            <li><a href="./cli.html">Open-Source <code>sentinel-jira-check</code> CLI</a></li>
+            <li><a href="./partners.html">Solution Partner Co-Sell &amp; NFR Kit</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-heading">Trust &amp; Legal</div>
+          <ul class="footer-links">
+            <li><a href="./privacy.html">Privacy Policy</a></li>
+            <li><a href="./terms.html">Terms of Service (EULA)</a></li>
+            <li><a href="./security.html">Security &amp; Data Residency</a></li>
+            <li><a href="./sla.html">Support &amp; SLA Statement</a></li>
+            <li><a href="./.well-known/security.txt">RFC 9116 <code>security.txt</code></a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Beardfuel Labs &middot; Zero cookies, zero analytics, zero external CDNs.</span>
+        <span>Last updated: December 19, 2026</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,769 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>2026 Jira Cloud Limits &amp; Rovo AI Exposure Risk Calculator — Beardfuel Labs</title>
+  <meta name="description" content="100% browser-local calculator to assess Jira Cloud 2026 enforced configuration caps, Rovo AI public exposure risk, manual audit hours saved, and Sentinel pricing." />
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+  <link rel="canonical" href="https://beardfuellabs.com/calculator.html" />
+  <meta property="og:title" content="2026 Jira Cloud Limits &amp; Rovo AI Exposure Risk Calculator" />
+  <meta property="og:description" content="100% browser-local calculator for March &amp; September 2026 Jira Cloud caps, Rovo AI public exposure risk, audit hours saved, and Sentinel pricing." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Beardfuel Labs" />
+  <meta property="og:url" content="https://beardfuellabs.com/calculator.html" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="./index.html" aria-label="Beardfuel Labs Home">
+        <span class="brand-mark brand-mark-studio" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 64 64" fill="none">
+            <path d="M32 6L12 14v15.2c0 12.7 8.4 24.3 20 27.3 11.6-3 20-14.6 20-27.3V14L32 6z" fill="#0052CC" />
+            <path d="M21 25h22l4 0c-0.9 3.6-3.7 5.8-7.4 6.2L37.5 34v5.5H42v3.5H22v-3.5h4.5V34l-2.1-2.8C20.7 30.8 18 28.6 17 25h4z" fill="#FFFFFF" />
+            <rect x="27" y="21" width="10" height="2.6" rx="1.3" fill="#CCE0FF" />
+          </svg>
+        </span>
+        <span>Beardfuel Labs</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a class="nav-link" href="./index.html">Overview</a>
+        <a class="nav-link" href="./limits-2026.html">Limits Guide</a>
+        <a class="nav-link" href="./rovo-readiness.html">Rovo Readiness</a>
+        <a class="nav-link" href="./compare.html">Compare</a>
+        <a class="nav-link active" href="./calculator.html" aria-current="page">Risk Calculator</a>
+        <a class="nav-link" href="./cli.html">CLI</a>
+        <a class="nav-link" href="./partners.html">Partners</a>
+        <a class="nav-link" href="./index.html#trust-center">Trust Center</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero hero-compact">
+      <div class="container">
+        <div class="hero-eyebrow">
+          <span class="badge badge-green">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+              <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+            </svg>
+            100% Browser-Local &middot; Zero Network Requests
+          </span>
+        </div>
+        <h1>2026 Jira Cloud Limits &amp; Rovo AI Exposure Risk Calculator</h1>
+        <p class="hero-lead" style="margin-bottom: 0;">
+          Enter your Jira Cloud configuration counts below to calculate your 0&ndash;100 Governance Health Score, Rovo AI readiness verdict, utilization against March &amp; September 2026 caps, estimated manual audit hours saved, and monthly Sentinel cost. Every calculation runs locally in your browser.
+        </p>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top: 28px;">
+      <div class="container">
+        <div class="preset-bar" role="group" aria-label="Load example scenario">
+          <span class="preset-label">Quick scenarios:</span>
+          <button type="button" class="btn btn-subtle btn-sm" data-preset="healthy">Healthy Startup (READY)</button>
+          <button type="button" class="btn btn-subtle btn-sm" data-preset="midmarket">Mid-Market Pre-Rovo (REVIEW_NEEDED)</button>
+          <button type="button" class="btn btn-subtle btn-sm" data-preset="highrisk">Migration High Risk (HIGH_RISK)</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="resetBtn">Reset Defaults</button>
+        </div>
+
+        <div class="calc-layout">
+          <!-- Inputs Column -->
+          <div class="card">
+            <form id="riskForm" novalidate>
+              <div class="input-section-title">1. 2026 Enforced Configuration Limits</div>
+
+              <div class="field-row">
+                <div class="field-head">
+                  <label for="customFields">Active Custom Fields</label>
+                  <span class="field-cap">Cap: 700 / space (Mar 2026)</span>
+                </div>
+                <div class="field-controls">
+                  <input type="range" id="customFieldsRange" min="0" max="900" step="5" value="495" aria-label="Active Custom Fields slider" />
+                  <input type="number" id="customFields" min="0" max="5000" step="1" value="495" />
+                </div>
+              </div>
+
+              <div class="field-row">
+                <div class="field-head">
+                  <label for="workTypes">Peak Work Types in a Space</label>
+                  <span class="field-cap">Cap: 150 / space (Mar 2026)</span>
+                </div>
+                <div class="field-controls">
+                  <input type="range" id="workTypesRange" min="0" max="200" step="1" value="96" aria-label="Peak Work Types slider" />
+                  <input type="number" id="workTypes" min="0" max="2000" step="1" value="96" />
+                </div>
+              </div>
+
+              <div class="field-row">
+                <div class="field-head">
+                  <label for="permissionGrants">Peak Grants on a Single Permission</label>
+                  <span class="field-cap">Cap: 50 / permission (Sep 2026)</span>
+                </div>
+                <div class="field-controls">
+                  <input type="range" id="permissionGrantsRange" min="0" max="75" step="1" value="36" aria-label="Peak Permission Grants slider" />
+                  <input type="number" id="permissionGrants" min="0" max="500" step="1" value="36" />
+                </div>
+              </div>
+
+              <div class="field-row">
+                <div class="field-head">
+                  <label for="fieldOptions">Peak Field Options in a Custom Field</label>
+                  <span class="field-cap">Cap: 20,000 / field (Sep 2026)</span>
+                </div>
+                <div class="field-controls">
+                  <input type="range" id="fieldOptionsRange" min="0" max="24000" step="100" value="6400" aria-label="Peak Field Options slider" />
+                  <input type="number" id="fieldOptions" min="0" max="100000" step="1" value="6400" />
+                </div>
+              </div>
+
+              <div class="field-row">
+                <div class="field-head">
+                  <label for="releases">Peak Releases / Versions in a Space</label>
+                  <span class="field-cap">Cap: 15,000 / space (Sep 2026)</span>
+                </div>
+                <div class="field-controls">
+                  <input type="range" id="releasesRange" min="0" max="18000" step="100" value="2100" aria-label="Peak Releases slider" />
+                  <input type="number" id="releases" min="0" max="100000" step="1" value="2100" />
+                </div>
+              </div>
+
+              <div class="field-row">
+                <div class="field-head">
+                  <label for="components">Peak Components in a Space</label>
+                  <span class="field-cap">Cap: 10,000 / space (Sep 2026)</span>
+                </div>
+                <div class="field-controls">
+                  <input type="range" id="componentsRange" min="0" max="12500" step="50" value="840" aria-label="Peak Components slider" />
+                  <input type="number" id="components" min="0" max="100000" step="1" value="840" />
+                </div>
+              </div>
+
+              <div class="input-section-title">2. Rovo AI Exposure &amp; Sharing Scope</div>
+
+              <div class="field-row">
+                <div class="field-head">
+                  <label for="anonymousSchemes">Anonymous Permission Schemes</label>
+                  <span class="field-cap">Target: 0 (Publicly exposed)</span>
+                </div>
+                <div class="field-controls">
+                  <input type="range" id="anonymousSchemesRange" min="0" max="10" step="1" value="0" aria-label="Anonymous Permission Schemes slider" />
+                  <input type="number" id="anonymousSchemes" min="0" max="200" step="1" value="0" />
+                </div>
+                <div class="field-hint">Schemes granting <code>Anyone</code> browse or access permissions. Any non-zero count triggers <code>HIGH_RISK</code>.</div>
+              </div>
+
+              <div class="field-row">
+                <div class="field-head">
+                  <label for="publicFilters">Public (Global) Saved JQL Filters</label>
+                  <span class="field-cap">Target: 0 (Unrestricted share)</span>
+                </div>
+                <div class="field-controls">
+                  <input type="range" id="publicFiltersRange" min="0" max="25" step="1" value="3" aria-label="Public Global Filters slider" />
+                  <input type="number" id="publicFilters" min="0" max="500" step="1" value="3" />
+                </div>
+                <div class="field-hint">Saved filters shared globally across the entire web or anonymous users.</div>
+              </div>
+
+              <div class="field-row">
+                <div class="field-head">
+                  <label for="orgFilters">Org-Wide (<code>authenticated</code>) Saved JQL Filters</label>
+                  <span class="field-cap">Review threshold: &ge; 10</span>
+                </div>
+                <div class="field-controls">
+                  <input type="range" id="orgFiltersRange" min="0" max="60" step="1" value="16" aria-label="Org-Wide Filters slider" />
+                  <input type="number" id="orgFilters" min="0" max="1000" step="1" value="16" />
+                </div>
+                <div class="field-hint">Saved filters visible to every signed-in account in your Jira Cloud organization.</div>
+              </div>
+
+              <div class="input-section-title">3. Jira Cloud Site Size</div>
+
+              <div class="field-row">
+                <div class="field-head">
+                  <label for="seatCount">Jira Seat Count</label>
+                  <span class="field-cap">For audit &amp; pricing estimates</span>
+                </div>
+                <div class="field-controls single">
+                  <select id="seatCount">
+                    <option value="10">10 users (Free tier sandbox / small team)</option>
+                    <option value="50">50 users</option>
+                    <option value="150" selected>150 users</option>
+                    <option value="500">500 users</option>
+                    <option value="1000">1000+ users</option>
+                  </select>
+                </div>
+              </div>
+            </form>
+          </div>
+
+          <!-- Results Column -->
+          <div class="calc-results-sticky">
+            <div class="card">
+              <div class="score-hero">
+                <div class="score-ring-wrap" aria-label="Governance Health Score">
+                  <svg class="score-ring-svg" viewBox="0 0 120 120" aria-hidden="true">
+                    <circle class="score-ring-track" cx="60" cy="60" r="50" />
+                    <circle class="score-ring-fill" id="scoreRingFill" cx="60" cy="60" r="50" stroke-dasharray="314.16" stroke-dashoffset="62" />
+                  </svg>
+                  <div class="score-ring-center">
+                    <span class="score-number" id="scoreNumber">--</span>
+                    <span class="score-denom">/ 100</span>
+                  </div>
+                </div>
+                <div class="score-summary">
+                  <h2>Governance Health Score</h2>
+                  <div id="verdictPill" class="verdict-pill verdict-review">REVIEW_NEEDED</div>
+                  <p class="verdict-desc" id="verdictDesc">Calculating readiness posture&hellip;</p>
+                </div>
+              </div>
+
+              <div style="display:flex; justify-content:space-between; align-items:baseline; gap:8px;">
+                <h3 style="font-size: 1rem;">2026 Enforced Cap Utilization</h3>
+                <span class="text-muted" style="font-size:12px;">Green &lt;70% &middot; Amber 70&ndash;89% &middot; Red &ge;90%</span>
+              </div>
+              <div class="util-list" id="utilBars" aria-live="polite"></div>
+
+              <h3 style="font-size: 1rem; margin-bottom: 6px;">Rovo AI Exposure &amp; Flagged Risks</h3>
+              <ul class="risk-flags" id="riskFlags"></ul>
+
+              <div class="metric-pair">
+                <div class="metric-box">
+                  <div class="metric-box-label">Manual Audit Hours Saved</div>
+                  <div class="metric-box-value" id="hoursSavedCycle">-- hrs</div>
+                  <div class="metric-box-sub" id="hoursSavedAnnual">-- hrs / year (4 quarterly audits)</div>
+                </div>
+                <div class="metric-box">
+                  <div class="metric-box-label">Rovo Exposure Points</div>
+                  <div class="metric-box-value" id="rovoSummary">--</div>
+                  <div class="metric-box-sub" id="rovoSummarySub">Anonymous &amp; shared filter count</div>
+                </div>
+              </div>
+
+              <div class="cost-box">
+                <h3>Estimated Monthly Sentinel Cost</h3>
+                <div class="cost-rows">
+                  <div class="cost-row">
+                    <span><strong>Standard</strong> <span class="text-secondary text-sm">(Free 0&ndash;10 users)</span></span>
+                    <strong id="stdCost">--</strong>
+                  </div>
+                  <div class="cost-row">
+                    <span class="text-secondary text-sm" id="stdDetail">Illustrative effective rate</span>
+                    <span class="text-secondary text-sm" id="stdRate">--</span>
+                  </div>
+                  <div class="cost-row" style="padding-top:6px; border-top:1px solid var(--brand-100);">
+                    <span><strong>Advanced</strong> <span class="text-secondary text-sm">($1.05/u/mo from user 1)</span></span>
+                    <strong id="advCost">--</strong>
+                  </div>
+                  <div class="cost-row">
+                    <span class="text-secondary text-sm">Continuous drift + RFC-4180 CSV</span>
+                    <span class="text-secondary text-sm" id="advRate">--</span>
+                  </div>
+                </div>
+                <p class="cost-note">
+                  Standard base rate is <strong>$0.75/user/mo</strong> (Free for 0&ndash;10 users). Above 100 seats displays illustrative volume-step estimates (101&ndash;250: $0.65, 251&ndash;500: $0.55, 501+: $0.45). Confirm exact seat billing on Atlassian Marketplace.
+                </p>
+              </div>
+
+              <div class="btn-group">
+                <button type="button" class="btn btn-primary" id="copyMdBtn">Copy Markdown Readiness Summary</button>
+                <span class="copy-status" id="copyStatus" role="status" aria-live="polite"></span>
+              </div>
+
+              <details class="md-preview">
+                <summary>Preview generated Markdown summary</summary>
+                <pre><code id="mdPreview"></code></pre>
+              </details>
+            </div>
+
+            <div class="card card-muted mt-2">
+              <h3 style="font-size: 1rem;">Ready to verify against your live Jira Cloud site?</h3>
+              <p class="text-secondary text-sm mt-1">
+                Replace manual estimates with an automated 10-second read-only audit using our open-source CLI, or share the Solution Partner migration workflow with your consulting team.
+              </p>
+              <div class="btn-group mt-2">
+                <a class="btn btn-secondary btn-sm" href="./limits-2026.html">2026 Limits Guide</a>
+                <a class="btn btn-secondary btn-sm" href="./rovo-readiness.html">Rovo Readiness Guide</a>
+                <a class="btn btn-secondary btn-sm" href="./compare.html">Compare Options</a>
+                <a class="btn btn-secondary btn-sm" href="./cli.html">Run <code>sentinel-jira-check</code> CLI</a>
+                <a class="btn btn-subtle btn-sm" href="https://github.com/flg8tr/sentinel-jira-check" target="_blank" rel="noopener noreferrer">GitHub Repo &nearr;</a>
+                <a class="btn btn-secondary btn-sm" href="./partners.html">Solution Partner Kit &rarr;</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-heading">Beardfuel Labs</div>
+          <p class="text-sm text-secondary" style="max-width:340px;">
+            Autonomous Cloud Governance &amp; Security Software Studio. Publisher of <strong>Sentinel Governance &amp; Hygiene Auditor</strong> for Jira Cloud &mdash; built natively on Atlassian Forge with zero external egress.
+          </p>
+          <p class="text-sm text-secondary mt-1">
+            General: <a href="mailto:hello@beardfuellabs.com">hello@beardfuellabs.com</a>
+          </p>
+        </div>
+        <div>
+          <div class="footer-heading">Tools &amp; Guides</div>
+          <ul class="footer-links">
+            <li><a href="./index.html">Homepage &amp; Overview</a></li>
+            <li><a href="./limits-2026.html">2026 Enforced Limits Guide</a></li>
+            <li><a href="./rovo-readiness.html">Rovo AI Readiness Guide</a></li>
+            <li><a href="./compare.html">Governance Comparison</a></li>
+            <li><a href="./calculator.html">2026 Limits &amp; Rovo Risk Calculator</a></li>
+            <li><a href="./cli.html">Open-Source <code>sentinel-jira-check</code> CLI</a></li>
+            <li><a href="./partners.html">Solution Partner Co-Sell &amp; NFR Kit</a></li>
+            <li><a href="https://github.com/flg8tr/sentinel-jira-check" target="_blank" rel="noopener noreferrer">GitHub: sentinel-jira-check</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-heading">Trust &amp; Legal</div>
+          <ul class="footer-links">
+            <li><a href="./privacy.html">Privacy Policy</a></li>
+            <li><a href="./terms.html">Terms of Service (EULA)</a></li>
+            <li><a href="./security.html">Security &amp; Data Residency</a></li>
+            <li><a href="./sla.html">Support &amp; SLA Statement</a></li>
+            <li><a href="./.well-known/security.txt">RFC 9116 <code>security.txt</code></a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Beardfuel Labs &middot; Zero cookies, zero analytics, zero external CDNs.</span>
+        <span>Last updated: December 19, 2026</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var LIMITS = [
+        { key: 'customFields', label: 'Active Custom Fields', cap: 700, scope: 'per space', wave: 'Mar 2026', weight: 18 },
+        { key: 'workTypes', label: 'Peak Work Types in a Space', cap: 150, scope: 'per space', wave: 'Mar 2026', weight: 14 },
+        { key: 'permissionGrants', label: 'Peak Grants on a Single Permission', cap: 50, scope: 'per permission', wave: 'Sep 2026', weight: 12 },
+        { key: 'fieldOptions', label: 'Peak Field Options in a Custom Field', cap: 20000, scope: 'per field', wave: 'Sep 2026', weight: 10 },
+        { key: 'releases', label: 'Peak Releases / Versions in a Space', cap: 15000, scope: 'per space', wave: 'Sep 2026', weight: 8 },
+        { key: 'components', label: 'Peak Components in a Space', cap: 10000, scope: 'per space', wave: 'Sep 2026', weight: 8 }
+      ];
+
+      var NUMERIC_KEYS = [
+        'customFields', 'workTypes', 'permissionGrants', 'fieldOptions',
+        'releases', 'components', 'anonymousSchemes', 'publicFilters', 'orgFilters'
+      ];
+
+      var PRESETS = {
+        healthy: {
+          customFields: 180, workTypes: 32, permissionGrants: 14, fieldOptions: 850,
+          releases: 240, components: 120, anonymousSchemes: 0, publicFilters: 0,
+          orgFilters: 4, seatCount: 50
+        },
+        midmarket: {
+          customFields: 495, workTypes: 96, permissionGrants: 36, fieldOptions: 6400,
+          releases: 2100, components: 840, anonymousSchemes: 0, publicFilters: 3,
+          orgFilters: 16, seatCount: 150
+        },
+        highrisk: {
+          customFields: 665, workTypes: 162, permissionGrants: 48, fieldOptions: 19200,
+          releases: 11400, components: 7800, anonymousSchemes: 2, publicFilters: 11,
+          orgFilters: 42, seatCount: 500
+        }
+      };
+
+      var RING_CIRCUMFERENCE = 2 * Math.PI * 50;
+
+      function clamp(val, min, max) {
+        return Math.min(Math.max(val, min), max);
+      }
+
+      function numVal(id) {
+        var el = document.getElementById(id);
+        var parsed = parseFloat(el ? el.value : '0');
+        if (!isFinite(parsed) || parsed < 0) return 0;
+        return Math.floor(parsed);
+      }
+
+      function fmtInt(n) {
+        return Math.round(n).toLocaleString('en-US');
+      }
+
+      function fmtMoney(n) {
+        var fixed = n % 1 === 0 ? 0 : 2;
+        return '$' + n.toLocaleString('en-US', { minimumFractionDigits: fixed, maximumFractionDigits: 2 });
+      }
+
+      function capDeduction(ratio, weight) {
+        if (ratio <= 0.5) return 0;
+        if (ratio <= 0.7) return ((ratio - 0.5) / 0.2) * (weight * 0.2);
+        if (ratio <= 0.9) return (weight * 0.2) + ((ratio - 0.7) / 0.2) * (weight * 0.4);
+        if (ratio <= 1.0) return (weight * 0.6) + ((ratio - 0.9) / 0.1) * (weight * 0.25);
+        return weight;
+      }
+
+      function statusForPct(pct) {
+        if (pct >= 90) return { key: 'red', label: pct > 100 ? 'EXCEEDED' : 'CRITICAL' };
+        if (pct >= 70) return { key: 'amber', label: 'WATCH' };
+        return { key: 'green', label: 'HEALTHY' };
+      }
+
+      function calcStandardMonthly(seats) {
+        if (seats <= 10) return { total: 0, eff: 0, label: 'Free (0–10 users)' };
+        var total = 0;
+        if (seats <= 100) {
+          total = seats * 0.75;
+        } else if (seats <= 250) {
+          total = 100 * 0.75 + (seats - 100) * 0.65;
+        } else if (seats <= 500) {
+          total = 100 * 0.75 + 150 * 0.65 + (seats - 250) * 0.55;
+        } else {
+          total = 100 * 0.75 + 150 * 0.65 + 250 * 0.55 + (seats - 500) * 0.45;
+        }
+        return { total: total, eff: total / seats, label: 'Illustrative volume steps' };
+      }
+
+      function readState() {
+        return {
+          customFields: numVal('customFields'),
+          workTypes: numVal('workTypes'),
+          permissionGrants: numVal('permissionGrants'),
+          fieldOptions: numVal('fieldOptions'),
+          releases: numVal('releases'),
+          components: numVal('components'),
+          anonymousSchemes: numVal('anonymousSchemes'),
+          publicFilters: numVal('publicFilters'),
+          orgFilters: numVal('orgFilters'),
+          seatCount: parseInt(document.getElementById('seatCount').value, 10) || 150
+        };
+      }
+
+      function compute(state) {
+        var limitResults = LIMITS.map(function (def) {
+          var value = state[def.key];
+          var ratio = value / def.cap;
+          var pct = ratio * 100;
+          var status = statusForPct(pct);
+          return {
+            key: def.key,
+            label: def.label,
+            cap: def.cap,
+            scope: def.scope,
+            wave: def.wave,
+            value: value,
+            ratio: ratio,
+            pct: pct,
+            status: status,
+            deduction: capDeduction(ratio, def.weight)
+          };
+        });
+
+        var capPenalty = limitResults.reduce(function (sum, item) { return sum + item.deduction; }, 0);
+        var anonPenalty = state.anonymousSchemes === 0 ? 0 : Math.min(20, 14 + (state.anonymousSchemes - 1) * 4);
+        var publicPenalty = Math.min(16, state.publicFilters * 2.5);
+        var orgPenalty = Math.min(10, Math.max(0, state.orgFilters - 5) * 0.4);
+        var score = clamp(Math.round(100 - capPenalty - anonPenalty - publicPenalty - orgPenalty), 0, 100);
+
+        var anyExceeded = limitResults.some(function (r) { return r.pct >= 100; });
+        var anyCritical = limitResults.some(function (r) { return r.pct >= 90; });
+        var anyWatch = limitResults.some(function (r) { return r.pct >= 70; });
+
+        var verdict = 'READY';
+        var verdictClass = 'verdict-ready';
+        var verdictDesc = 'Low 2026 limit pressure and clean sharing posture. Safe baseline to proceed with Rovo AI governance monitoring.';
+
+        if (state.anonymousSchemes >= 1 || state.publicFilters >= 5 || anyExceeded || score < 55) {
+          verdict = 'HIGH_RISK';
+          verdictClass = 'verdict-high';
+          verdictDesc = 'Remediate anonymous access, broad public filters, or exceeded 2026 limits before enabling Rovo AI org-wide.';
+        } else if (state.publicFilters >= 1 || state.orgFilters >= 10 || anyWatch || anyCritical || score < 82) {
+          verdict = 'REVIEW_NEEDED';
+          verdictClass = 'verdict-review';
+          verdictDesc = 'Targeted cleanup recommended on amber/red caps or shared filters prior to Rovo AI rollout or migration sign-off.';
+        }
+
+        var flags = [];
+        if (state.anonymousSchemes > 0) {
+          flags.push({ level: 'red', text: fmtInt(state.anonymousSchemes) + ' anonymous permission scheme(s) expose Jira data to Anyone.' });
+        }
+        if (state.publicFilters >= 5) {
+          flags.push({ level: 'red', text: fmtInt(state.publicFilters) + ' public (global) JQL filters create broad Rovo AI exposure.' });
+        } else if (state.publicFilters > 0) {
+          flags.push({ level: 'amber', text: fmtInt(state.publicFilters) + ' public (global) JQL filter(s) should be reviewed and restricted.' });
+        }
+        if (state.orgFilters >= 10) {
+          flags.push({ level: 'amber', text: fmtInt(state.orgFilters) + ' org-wide (authenticated) filters increase search surface area.' });
+        }
+        limitResults.forEach(function (r) {
+          if (r.pct >= 100) {
+            flags.push({ level: 'red', text: r.label + ' exceeds the 2026 cap (' + fmtInt(r.value) + ' / ' + fmtInt(r.cap) + ', ' + Math.round(r.pct) + '%).' });
+          } else if (r.pct >= 90) {
+            flags.push({ level: 'red', text: r.label + ' is in critical proximity (' + Math.round(r.pct) + '% of ' + fmtInt(r.cap) + ' cap).' });
+          } else if (r.pct >= 70) {
+            flags.push({ level: 'amber', text: r.label + ' is approaching cap threshold (' + Math.round(r.pct) + '% of ' + fmtInt(r.cap) + ').' });
+          }
+        });
+        if (flags.length === 0) {
+          flags.push({ level: 'green', text: 'Zero anonymous schemes, zero public global filters, and all 6 monitored 2026 caps remain below 70%.' });
+        }
+
+        var seatMult = state.seatCount <= 10 ? 1.0 : state.seatCount <= 50 ? 1.1 : state.seatCount <= 150 ? 1.2 : state.seatCount <= 500 ? 1.35 : 1.5;
+        var capAuditBonus = limitResults.filter(function (r) { return r.pct >= 50; }).length * 0.4;
+        var rawHours = (2.5 + (state.customFields / 75) + 1.5 + capAuditBonus + (state.anonymousSchemes * 1.5) + (state.publicFilters * 0.4) + (state.orgFilters * 0.15)) * seatMult;
+        var hoursCycle = Math.round(rawHours * 2) / 2;
+        var hoursAnnual = Math.round(hoursCycle * 4 * 2) / 2;
+
+        var isThousandPlus = state.seatCount >= 1000;
+        var std = calcStandardMonthly(state.seatCount);
+        var advTotal = state.seatCount * 1.05;
+
+        return {
+          state: state,
+          score: score,
+          verdict: verdict,
+          verdictClass: verdictClass,
+          verdictDesc: verdictDesc,
+          limitResults: limitResults,
+          flags: flags,
+          hoursCycle: hoursCycle,
+          hoursAnnual: hoursAnnual,
+          isThousandPlus: isThousandPlus,
+          std: std,
+          advTotal: advTotal
+        };
+      }
+
+      function buildMarkdown(res) {
+        var s = res.state;
+        var seatLabel = res.isThousandPlus ? '1,000+ seats' : fmtInt(s.seatCount) + ' seats';
+        var lines = [
+          '## Jira Cloud 2026 Limits & Rovo AI Readiness Summary',
+          '',
+          '- **Assessment Mode:** 100% browser-local estimate (Beardfuel Labs)',
+          '- **Governance Health Score:** **' + res.score + ' / 100**',
+          '- **Rovo AI Readiness Verdict:** `' + res.verdict + '`',
+          '- **Jira Cloud Size:** ' + seatLabel,
+          '- **Estimated Manual Audit Hours Saved:** ' + res.hoursCycle + ' hrs / cycle (' + res.hoursAnnual + ' hrs / year)',
+          '',
+          '### 2026 Enforced Configuration Caps',
+          '| Limit | Current | Hard Cap | Utilization | Wave | Status |',
+          '|---|---:|---:|---:|---|---|'
+        ];
+        res.limitResults.forEach(function (r) {
+          lines.push('| ' + r.label + ' | ' + fmtInt(r.value) + ' | ' + fmtInt(r.cap) + ' | ' + r.pct.toFixed(1) + '% | ' + r.wave + ' | ' + r.status.label + ' |');
+        });
+        lines.push('');
+        lines.push('### Rovo AI Exposure');
+        lines.push('- Anonymous Permission Schemes: **' + fmtInt(s.anonymousSchemes) + '**');
+        lines.push('- Public (Global) Saved JQL Filters: **' + fmtInt(s.publicFilters) + '**');
+        lines.push('- Org-Wide (`authenticated`) Saved JQL Filters: **' + fmtInt(s.orgFilters) + '**');
+        lines.push('');
+        lines.push('### Estimated Monthly Sentinel Cost (' + seatLabel + ')');
+        if (s.seatCount <= 10) {
+          lines.push('- **Standard Edition:** Free ($0/mo for 0–10 users)');
+        } else {
+          lines.push('- **Standard Edition:** ' + (res.isThousandPlus ? 'Starting at ' : '') + fmtMoney(res.std.total) + '/mo (base $0.75/u/mo; illustrative volume steps ~' + fmtMoney(res.std.eff) + '/u/mo)');
+        }
+        lines.push('- **Advanced Edition:** ' + (res.isThousandPlus ? 'Starting at ' : '') + fmtMoney(res.advTotal) + '/mo ($1.05/u/mo from user 1)');
+        lines.push('');
+        lines.push('### Next Steps');
+        lines.push('- Verify against live Jira Cloud metadata (read-only, zero telemetry): `npx sentinel-jira-check --markdown`');
+        lines.push('- Open-Source CLI: https://github.com/flg8tr/sentinel-jira-check');
+        lines.push('- Solution Partner Migration Kit: `./partners.html`');
+        return lines.join('\n');
+      }
+
+      var latestMarkdown = '';
+
+      function render() {
+        var state = readState();
+        var res = compute(state);
+        latestMarkdown = buildMarkdown(res);
+
+        // Score ring
+        var ring = document.getElementById('scoreRingFill');
+        var offset = RING_CIRCUMFERENCE * (1 - res.score / 100);
+        ring.style.strokeDashoffset = offset.toFixed(2);
+        ring.style.stroke = res.score >= 82 && res.verdict === 'READY'
+          ? 'var(--status-green-bar)'
+          : res.verdict === 'HIGH_RISK'
+            ? 'var(--status-red-bar)'
+            : 'var(--status-amber-bar)';
+
+        document.getElementById('scoreNumber').textContent = String(res.score);
+
+        var pill = document.getElementById('verdictPill');
+        pill.className = 'verdict-pill ' + res.verdictClass;
+        pill.textContent = res.verdict;
+        document.getElementById('verdictDesc').textContent = res.verdictDesc;
+
+        // Utilization progress bars
+        var utilContainer = document.getElementById('utilBars');
+        utilContainer.innerHTML = '';
+        res.limitResults.forEach(function (r) {
+          var wrap = document.createElement('div');
+          var head = document.createElement('div');
+          head.className = 'util-item-head';
+
+          var name = document.createElement('span');
+          name.className = 'util-name';
+          name.textContent = r.label;
+
+          var stats = document.createElement('span');
+          stats.className = 'util-stats status-' + r.status.key;
+          stats.textContent = fmtInt(r.value) + ' / ' + fmtInt(r.cap) + ' (' + r.pct.toFixed(1) + '% · ' + r.status.label + ')';
+
+          head.appendChild(name);
+          head.appendChild(stats);
+
+          var track = document.createElement('div');
+          track.className = 'progress-track';
+          track.setAttribute('role', 'progressbar');
+          track.setAttribute('aria-label', r.label + ' utilization');
+          track.setAttribute('aria-valuemin', '0');
+          track.setAttribute('aria-valuemax', '100');
+          track.setAttribute('aria-valuenow', String(Math.round(Math.min(100, r.pct))));
+
+          var fill = document.createElement('div');
+          fill.className = 'progress-fill fill-' + r.status.key;
+          fill.style.width = clamp(r.pct, 0, 100).toFixed(1) + '%';
+
+          track.appendChild(fill);
+          wrap.appendChild(head);
+          wrap.appendChild(track);
+          utilContainer.appendChild(wrap);
+        });
+
+        // Risk flags
+        var flagList = document.getElementById('riskFlags');
+        flagList.innerHTML = '';
+        res.flags.slice(0, 6).forEach(function (f) {
+          var li = document.createElement('li');
+          li.className = 'flag-' + f.level;
+          li.textContent = f.text;
+          flagList.appendChild(li);
+        });
+
+        // Hours & Rovo exposure count
+        document.getElementById('hoursSavedCycle').textContent = res.hoursCycle + ' hrs';
+        document.getElementById('hoursSavedAnnual').textContent = res.hoursAnnual + ' hrs / year (4 quarterly audits)';
+
+        var exposureTotal = state.anonymousSchemes + state.publicFilters + state.orgFilters;
+        document.getElementById('rovoSummary').textContent = fmtInt(exposureTotal) + ' items';
+        document.getElementById('rovoSummarySub').textContent =
+          fmtInt(state.anonymousSchemes) + ' anon · ' + fmtInt(state.publicFilters) + ' global · ' + fmtInt(state.orgFilters) + ' org-wide';
+
+        // Cost display
+        var prefix = res.isThousandPlus ? 'From ' : '';
+        if (state.seatCount <= 10) {
+          document.getElementById('stdCost').textContent = '$0 / mo (Free)';
+          document.getElementById('stdDetail').textContent = 'Free for 0–10 Jira Cloud users';
+          document.getElementById('stdRate').textContent = '$0.00 / user';
+        } else {
+          document.getElementById('stdCost').textContent = prefix + fmtMoney(res.std.total) + ' / mo';
+          document.getElementById('stdDetail').textContent = res.std.label;
+          document.getElementById('stdRate').textContent = '~' + fmtMoney(res.std.eff) + ' / user';
+        }
+        document.getElementById('advCost').textContent = prefix + fmtMoney(res.advTotal) + ' / mo';
+        document.getElementById('advRate').textContent = '$1.05 / user';
+
+        // Markdown preview
+        document.getElementById('mdPreview').textContent = latestMarkdown;
+      }
+
+      function applyPreset(name) {
+        var preset = PRESETS[name];
+        if (!preset) return;
+        NUMERIC_KEYS.forEach(function (key) {
+          var numEl = document.getElementById(key);
+          var rngEl = document.getElementById(key + 'Range');
+          if (numEl) numEl.value = String(preset[key]);
+          if (rngEl) rngEl.value = String(Math.min(Number(rngEl.max), preset[key]));
+        });
+        document.getElementById('seatCount').value = String(preset.seatCount);
+        render();
+      }
+
+      function fallbackCopy(text) {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.top = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        var ok = false;
+        try {
+          ok = document.execCommand('copy');
+        } catch (err) {
+          ok = false;
+        }
+        document.body.removeChild(ta);
+        return ok;
+      }
+
+      function showCopyFeedback(ok) {
+        var el = document.getElementById('copyStatus');
+        el.textContent = ok ? 'Copied Markdown summary!' : 'Preview below to copy manually.';
+        el.style.color = ok ? 'var(--status-green-fg)' : 'var(--status-amber-fg)';
+        window.clearTimeout(showCopyFeedback._t);
+        showCopyFeedback._t = window.setTimeout(function () {
+          el.textContent = '';
+        }, 3200);
+      }
+
+      // Wire synced range + number inputs
+      NUMERIC_KEYS.forEach(function (key) {
+        var numEl = document.getElementById(key);
+        var rngEl = document.getElementById(key + 'Range');
+        if (rngEl && numEl) {
+          rngEl.addEventListener('input', function () {
+            numEl.value = rngEl.value;
+            render();
+          });
+          numEl.addEventListener('input', function () {
+            var v = parseFloat(numEl.value);
+            if (isFinite(v) && v >= 0) {
+              rngEl.value = String(Math.min(Number(rngEl.max), v));
+            }
+            render();
+          });
+        }
+      });
+
+      document.getElementById('seatCount').addEventListener('change', render);
+
+      Array.prototype.forEach.call(document.querySelectorAll('[data-preset]'), function (btn) {
+        btn.addEventListener('click', function () {
+          applyPreset(btn.getAttribute('data-preset'));
+        });
+      });
+
+      document.getElementById('resetBtn').addEventListener('click', function () {
+        applyPreset('midmarket');
+      });
+
+      document.getElementById('copyMdBtn').addEventListener('click', function () {
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+          navigator.clipboard.writeText(latestMarkdown).then(function () {
+            showCopyFeedback(true);
+          }).catch(function () {
+            showCopyFeedback(fallbackCopy(latestMarkdown));
+          });
+        } else {
+          showCopyFeedback(fallbackCopy(latestMarkdown));
+        }
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>

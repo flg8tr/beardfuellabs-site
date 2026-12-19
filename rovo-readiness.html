@@ -1,0 +1,566 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Atlassian Rovo AI Permission &amp; JQL Exposure Readiness Guide — Beardfuel Labs</title>
+  <meta name="description" content="Eliminate Atlassian Rovo AI data-leak vectors before rollout. Understand anonymous permission schemes, global public JQL filters, and org-wide shared filters, with an interactive pre-Rovo sign-off checklist." />
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+  <link rel="canonical" href="https://beardfuellabs.com/rovo-readiness.html" />
+  <meta property="og:title" content="Atlassian Rovo AI Permission &amp; JQL Exposure Readiness Guide" />
+  <meta property="og:description" content="Why Anyone permission grants, globally public JQL filters, and org-wide shared filters expose data to Rovo AI — plus an interactive browser-local sign-off checklist." />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Beardfuel Labs" />
+  <meta property="og:url" content="https://beardfuellabs.com/rovo-readiness.html" />
+  <link rel="stylesheet" href="./styles.css" />
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "TechArticle",
+      "headline": "Atlassian Rovo AI Permission & JQL Exposure Readiness Guide",
+      "description": "Technical security guide explaining how anonymous Jira permission schemes, globally public JQL filters, and org-wide shared JQL filters create Rovo AI data exposure vectors, with an interactive pre-Rovo sign-off checklist.",
+      "url": "https://beardfuellabs.com/rovo-readiness.html",
+      "mainEntityOfPage": "https://beardfuellabs.com/rovo-readiness.html",
+      "datePublished": "2026-12-19",
+      "dateModified": "2026-12-19",
+      "proficiencyLevel": "Intermediate",
+      "author": {
+        "@type": "Organization",
+        "name": "Beardfuel Labs",
+        "url": "https://beardfuellabs.com/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Beardfuel Labs",
+        "url": "https://beardfuellabs.com/"
+      },
+      "about": [
+        "Atlassian Rovo AI readiness",
+        "Jira Cloud anonymous permission schemes",
+        "JQL filter sharing exposure"
+      ]
+    }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="./index.html" aria-label="Beardfuel Labs Home">
+        <span class="brand-mark brand-mark-studio" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 64 64" fill="none">
+            <path d="M32 6L12 14v15.2c0 12.7 8.4 24.3 20 27.3 11.6-3 20-14.6 20-27.3V14L32 6z" fill="#0052CC" />
+            <path d="M21 25h22l4 0c-0.9 3.6-3.7 5.8-7.4 6.2L37.5 34v5.5H42v3.5H22v-3.5h4.5V34l-2.1-2.8C20.7 30.8 18 28.6 17 25h4z" fill="#FFFFFF" />
+            <rect x="27" y="21" width="10" height="2.6" rx="1.3" fill="#CCE0FF" />
+          </svg>
+        </span>
+        <span>Beardfuel Labs</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a class="nav-link" href="./index.html">Overview</a>
+        <a class="nav-link" href="./limits-2026.html">Limits Guide</a>
+        <a class="nav-link active" href="./rovo-readiness.html" aria-current="page">Rovo Readiness</a>
+        <a class="nav-link" href="./compare.html">Compare</a>
+        <a class="nav-link" href="./calculator.html">Risk Calculator</a>
+        <a class="nav-link" href="./cli.html">CLI</a>
+        <a class="nav-link" href="./partners.html">Partners</a>
+        <a class="nav-link" href="./index.html#trust-center">Trust Center</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero hero-compact">
+      <div class="container">
+        <div class="hero-eyebrow">
+          <span class="badge badge-red">Rovo AI Security &middot; Permission &amp; JQL Exposure &middot; Pre-Rollout Checklist</span>
+        </div>
+        <h1>Atlassian Rovo AI Permission &amp; JQL Exposure Readiness Guide</h1>
+        <p class="hero-lead">
+          Atlassian Rovo respects Jira Cloud&rsquo;s existing access controls &mdash; which means <strong>every over-shared permission scheme and JQL filter you forgot about immediately becomes AI-searchable</strong>. Close anonymous grants and broad filter shares before flipping the Rovo switch.
+        </p>
+        <div class="btn-group">
+          <a class="btn btn-primary" href="./calculator.html">Score Your Rovo Exposure &rarr;</a>
+          <a class="btn btn-secondary" href="./limits-2026.html">2026 Limits Guide</a>
+          <a class="btn btn-secondary" href="./cli.html">Run Open-Source CLI</a>
+          <a class="btn btn-subtle" href="https://github.com/flg8tr/sentinel-jira-check" target="_blank" rel="noopener noreferrer">GitHub Repo &nearr;</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top: 28px;">
+      <div class="container container-narrow">
+        <nav class="article-toc mb-3" aria-label="On this page">
+          <span class="article-toc-label">On this page</span>
+          <a href="#why-vectors">3 Data-Leak Vectors</a>
+          <a href="#matrix">Exposure Matrix</a>
+          <a href="#how-to-audit">How to Audit Read-Only</a>
+          <a href="#signoff-checklist">Pre-Rovo Sign-Off Checklist</a>
+          <a href="#next-steps">Tools &amp; Next Steps</a>
+        </nav>
+
+        <section id="why-vectors" class="mb-3">
+          <h2>Why Permission Debt Turns Into Instant Rovo AI Data Leaks</h2>
+          <p class="text-secondary text-sm mt-1">
+            Before generative search, &ldquo;security through obscurity&rdquo; hid messy Jira permissions: nobody stumbled across an unlinked space or an old saved filter unless someone pasted the URL. Rovo AI removes obscurity completely by indexing, summarizing, and synthesizing every issue, comment, and metadata field the requesting identity is technically allowed to read.
+          </p>
+
+          <div class="callout callout-red mt-2 mb-3">
+            <strong>Core Principle:</strong> Rovo does not bypass Jira permissions &mdash; it <em>amplifies</em> them. If an HR, incident, legal, or executive project has an anonymous <code>Anyone</code> grant or overly broad JQL filter sharing, Rovo makes that oversharing discoverable in a single natural-language prompt.
+          </div>
+
+          <div class="grid-3">
+            <article class="card">
+              <span class="badge badge-red mb-1">Critical Vector 1</span>
+              <h3>Anonymous Permission Schemes (<code>Anyone</code>)</h3>
+              <p class="text-secondary text-sm">
+                Schemes granting <strong>Browse Projects</strong> or <strong>Create Issues</strong> to <code>Anyone</code> (unauthenticated users) expose space keys, summaries, and ticket intake queues outside your organization and to every user context queried by Rovo.
+              </p>
+            </article>
+
+            <article class="card">
+              <span class="badge badge-amber mb-1">High Vector 2</span>
+              <h3>Globally Public JQL Filters</h3>
+              <p class="text-secondary text-sm">
+                Saved JQL filters shared with <strong>Public (global)</strong> broadcast query logic, sensitive field names, customer project keys, and status workflows &mdash; revealing metadata and internal taxonomy even when unauthenticated users cannot open every ticket.
+              </p>
+            </article>
+
+            <article class="card">
+              <span class="badge badge-brand mb-1">Elevated Vector 3</span>
+              <h3>Org-Wide Shared JQL Filters</h3>
+              <p class="text-secondary text-sm">
+                Filters shared with <strong>Any logged-in user (organization-wide)</strong> widen the discovery surface for contractors, cross-department users, and AI agents assembling context from dashboards, boards, and saved searches.
+              </p>
+            </article>
+          </div>
+        </section>
+
+        <section id="matrix" class="mb-3">
+          <h2>Rovo AI Exposure &amp; Remediation Matrix</h2>
+          <div class="table-wrap mt-2">
+            <table>
+              <thead>
+                <tr>
+                  <th>Exposure Vector</th>
+                  <th>Risk Severity</th>
+                  <th>What Leaks via Rovo / Search</th>
+                  <th>Target Remediation</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>Anyone</code> on <strong>Browse Projects</strong></td>
+                  <td><span class="badge badge-red">Critical</span></td>
+                  <td>Public indexing and AI summarization of work items, comments, and attachments in that space.</td>
+                  <td>Remove <code>Anyone</code> immediately; restrict to explicit roles/groups or move public intake to JSM Portal.</td>
+                </tr>
+                <tr>
+                  <td><code>Anyone</code> on <strong>Create Issues</strong></td>
+                  <td><span class="badge badge-red">Critical</span></td>
+                  <td>Open external submission endpoint prone to spam, PII ingestion, and unintended triage exposure.</td>
+                  <td>Replace with authenticated user groups or authenticated JSM customer channels.</td>
+                </tr>
+                <tr>
+                  <td><strong>Public (Global)</strong> JQL Filters</td>
+                  <td><span class="badge badge-amber">High</span></td>
+                  <td>Filter titles, JQL clauses, custom field names, labels, customer codes, and project keys visible globally.</td>
+                  <td>Downgrade share permission to owning team group or project role; delete abandoned filters.</td>
+                </tr>
+                <tr>
+                  <td><strong>Org-Wide</strong> JQL Filters (Any Logged-In User)</td>
+                  <td><span class="badge badge-brand">Review</span></td>
+                  <td>Broad internal surface across employees and contractors; compounds misconfigured browse grants.</td>
+                  <td>Scope filters to specific project roles/groups rather than all authenticated accounts.</td>
+                </tr>
+                <tr>
+                  <td><strong>Over-broad <code>Browse Projects</code> Groups</strong></td>
+                  <td><span class="badge badge-amber">High</span></td>
+                  <td>Classic &ldquo;jira-software-users&rdquo; default scheme lets every seat query M&amp;A, HR, Security, or Legal tickets via Rovo.</td>
+                  <td>Audit restricted spaces and assign least-privilege role-based permission schemes.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="how-to-audit" class="mb-3">
+          <h2>How to Audit Exposure Without Granting Write Scopes</h2>
+          <ol class="step-list mt-2">
+            <li>
+              <div>
+                <strong>Model your exposure immediately (zero credentials):</strong>
+                <p class="text-secondary text-sm mt-1">Enter your anonymous scheme count, global public filters, and org-wide filters in the <a href="./calculator.html"><strong>2026 Limits &amp; Rovo Risk Calculator</strong></a> to get a <code>READY</code>, <code>REVIEW_NEEDED</code>, or <code>HIGH_RISK</code> verdict and paste-ready Markdown brief.</p>
+              </div>
+            </li>
+            <li>
+              <div>
+                <strong>Run a 10-second read-only local check with <code>sentinel-jira-check</code>:</strong>
+                <p class="text-secondary text-sm mt-1">Use our open-source CLI (<a href="./cli.html">CLI quickstart</a> &middot; <a href="https://github.com/flg8tr/sentinel-jira-check" target="_blank" rel="noopener noreferrer">GitHub</a>) to scan permission schemes and shared JQL filters directly from your machine with zero external telemetry.</p>
+              </div>
+            </li>
+            <li>
+              <div>
+                <strong>Lock in continuous weekly drift monitoring inside Atlassian Forge:</strong>
+                <p class="text-secondary text-sm mt-1">Install <strong>Sentinel Governance &amp; Hygiene Auditor</strong> (Runs on Atlassian, zero external egress, 8 strictly read-only scopes including <code>read:permission-scheme:jira</code> and <code>read:filter:jira</code>) to catch newly shared filters and anonymous regressions automatically.</p>
+              </div>
+            </li>
+          </ol>
+        </section>
+
+        <section id="signoff-checklist" class="mb-3">
+          <h2>Interactive Pre-Rovo AI Sign-Off Checklist</h2>
+          <p class="text-secondary text-sm mt-1 mb-2">
+            Complete each gate before enabling Rovo AI org-wide. State is stored only in your browser via <code>localStorage</code> with zero external calls. Export the signed Markdown summary into your InfoSec approval ticket.
+          </p>
+
+          <div class="checklist-card" id="rovoChecklist">
+            <div class="checklist-header">
+              <strong>Sign-Off Readiness</strong>
+              <span class="checklist-counter" id="rovoChecklistCounter" aria-live="polite">0 / 10 completed (0%)</span>
+            </div>
+            <div class="checklist-progress" role="progressbar" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0" id="rovoChecklistProgressBar" aria-label="Pre-Rovo sign-off checklist progress">
+              <div class="checklist-progress-fill" id="rovoChecklistProgressFill"></div>
+            </div>
+
+            <div class="checklist-toolbar">
+              <button type="button" class="btn btn-primary btn-sm" id="copyRovoMdBtn">Copy Sign-Off Markdown</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="resetRovoBtn">Reset Checklist</button>
+              <span class="copy-status" id="rovoCopyStatus" role="status" aria-live="polite"></span>
+            </div>
+
+            <div class="checklist-group" data-group="Permission Schemes &amp; Anonymous Access">
+              <div class="checklist-group-title">1. Permission Schemes &amp; Anonymous Access</div>
+              <div class="checklist-items">
+                <label class="checklist-item">
+                  <input type="checkbox" data-check-id="rovo-anon-browse" />
+                  <span class="checklist-item-body">
+                    <span class="checklist-item-title">Zero <code>Anyone</code> grants on Browse Projects</span>
+                    <span class="checklist-item-desc">Confirm no Jira Cloud permission scheme exposes project items, comments, or attachments to unauthenticated users.</span>
+                  </span>
+                </label>
+                <label class="checklist-item">
+                  <input type="checkbox" data-check-id="rovo-anon-create" />
+                  <span class="checklist-item-body">
+                    <span class="checklist-item-title">Zero <code>Anyone</code> grants on Create Issues</span>
+                    <span class="checklist-item-desc">Verify all public intake uses properly gated JSM portals or authenticated groups rather than anonymous Jira issue creation.</span>
+                  </span>
+                </label>
+                <label class="checklist-item">
+                  <input type="checkbox" data-check-id="rovo-sensitive-spaces" />
+                  <span class="checklist-item-body">
+                    <span class="checklist-item-title">Isolate HR, Legal, Security, Finance &amp; M&amp;A spaces from default user groups</span>
+                    <span class="checklist-item-desc">Replace broad <code>jira-software-users</code> / <code>Any logged-in user</code> browse rules with dedicated project roles and least-privilege groups.</span>
+                  </span>
+                </label>
+              </div>
+            </div>
+
+            <div class="checklist-group" data-group="JQL Filter &amp; Metadata Exposure">
+              <div class="checklist-group-title">2. JQL Filter &amp; Metadata Exposure</div>
+              <div class="checklist-items">
+                <label class="checklist-item">
+                  <input type="checkbox" data-check-id="rovo-public-filters" />
+                  <span class="checklist-item-body">
+                    <span class="checklist-item-title">Remediate all Public (global) shared JQL filters</span>
+                    <span class="checklist-item-desc">Downgrade global shares to explicit groups/roles so filter titles, JQL clauses, field names, and customer keys cannot leak publicly.</span>
+                  </span>
+                </label>
+                <label class="checklist-item">
+                  <input type="checkbox" data-check-id="rovo-org-filters" />
+                  <span class="checklist-item-body">
+                    <span class="checklist-item-title">Review and narrow org-wide (authenticated) JQL filters</span>
+                    <span class="checklist-item-desc">Restrict team dashboards and saved filters containing sensitive project keys, internal SLAs, or contractor-sensitive criteria.</span>
+                  </span>
+                </label>
+                <label class="checklist-item">
+                  <input type="checkbox" data-check-id="rovo-orphaned-filters" />
+                  <span class="checklist-item-body">
+                    <span class="checklist-item-title">Delete or reassign orphaned filters owned by deactivated accounts</span>
+                    <span class="checklist-item-desc">Eliminate legacy shared filters left behind by former employees that remain broadly accessible with no active owner.</span>
+                  </span>
+                </label>
+              </div>
+            </div>
+
+            <div class="checklist-group" data-group="Governance, Limits &amp; Sign-Off">
+              <div class="checklist-group-title">3. Governance, Limits &amp; Sign-Off</div>
+              <div class="checklist-items">
+                <label class="checklist-item">
+                  <input type="checkbox" data-check-id="rovo-perm-cap" />
+                  <span class="checklist-item-body">
+                    <span class="checklist-item-title">Verify permission grants stay under the Sept 2026 cap (50 / permission)</span>
+                    <span class="checklist-item-desc">Consolidate per-user exceptions into role/group grants; cross-check remaining caps in the <a href="./limits-2026.html">2026 Limits Guide</a>.</span>
+                  </span>
+                </label>
+                <label class="checklist-item">
+                  <input type="checkbox" data-check-id="rovo-pilot-scope" />
+                  <span class="checklist-item-body">
+                    <span class="checklist-item-title">Run a scoped Rovo pilot with adversarial prompt testing</span>
+                    <span class="checklist-item-desc">Ask a standard-privilege test account to query for restricted salaries, incident postmortems, legal holds, and customer credentials before org-wide enablement.</span>
+                  </span>
+                </label>
+                <label class="checklist-item">
+                  <input type="checkbox" data-check-id="rovo-infosec-evidence" />
+                  <span class="checklist-item-body">
+                    <span class="checklist-item-title">Archive read-only audit evidence for InfoSec &amp; leadership sign-off</span>
+                    <span class="checklist-item-desc">Attach the Risk Calculator brief, CLI Markdown report, or RFC-4180 CSV export to your change-control ticket.</span>
+                  </span>
+                </label>
+                <label class="checklist-item">
+                  <input type="checkbox" data-check-id="rovo-drift-monitoring" />
+                  <span class="checklist-item-body">
+                    <span class="checklist-item-title">Enable recurring weekly drift checks for new anonymous/filter regressions</span>
+                    <span class="checklist-item-desc">Prevent permission creep post-launch so newly created spaces or global filters cannot quietly reopen Rovo exposure.</span>
+                  </span>
+                </label>
+              </div>
+            </div>
+
+            <details class="md-preview">
+              <summary>Preview Sign-Off Markdown export</summary>
+              <pre><code id="rovoMdPreview"></code></pre>
+            </details>
+          </div>
+        </section>
+
+        <section id="next-steps">
+          <div class="card card-muted">
+            <h3>Ready to verify your Jira Cloud site before enabling Rovo?</h3>
+            <p class="text-secondary text-sm mt-1">
+              Combine this pre-Rovo checklist with our 2026 enforced limits guide, browser-local Risk Calculator, open-source CLI, or Solution Partner migration kit.
+            </p>
+            <div class="btn-group mt-2">
+              <a class="btn btn-primary btn-sm" href="./calculator.html">Launch Risk Calculator</a>
+              <a class="btn btn-secondary btn-sm" href="./limits-2026.html">2026 Limits Guide &rarr;</a>
+              <a class="btn btn-secondary btn-sm" href="./compare.html">Compare Options</a>
+              <a class="btn btn-secondary btn-sm" href="./cli.html">Open-Source CLI Docs</a>
+              <a class="btn btn-secondary btn-sm" href="./partners.html">Partner Migration Kit</a>
+              <a class="btn btn-subtle btn-sm" href="https://github.com/flg8tr/sentinel-jira-check" target="_blank" rel="noopener noreferrer">GitHub: sentinel-jira-check &nearr;</a>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-heading">Beardfuel Labs</div>
+          <p class="text-sm text-secondary" style="max-width:340px;">
+            Autonomous Cloud Governance &amp; Security Software Studio. Publisher of <strong>Sentinel Governance &amp; Hygiene Auditor</strong> for Jira Cloud &mdash; built natively on Atlassian Forge with zero external egress.
+          </p>
+          <p class="text-sm text-secondary mt-1">
+            General: <a href="mailto:hello@beardfuellabs.com">hello@beardfuellabs.com</a>
+          </p>
+        </div>
+        <div>
+          <div class="footer-heading">Tools &amp; Guides</div>
+          <ul class="footer-links">
+            <li><a href="./index.html">Homepage &amp; Overview</a></li>
+            <li><a href="./limits-2026.html">2026 Enforced Limits Guide</a></li>
+            <li><a href="./rovo-readiness.html">Rovo AI Readiness Guide</a></li>
+            <li><a href="./compare.html">Governance Comparison</a></li>
+            <li><a href="./calculator.html">2026 Limits &amp; Rovo Risk Calculator</a></li>
+            <li><a href="./cli.html">Open-Source <code>sentinel-jira-check</code> CLI</a></li>
+            <li><a href="./partners.html">Solution Partner Co-Sell &amp; NFR Kit</a></li>
+            <li><a href="https://github.com/flg8tr/sentinel-jira-check" target="_blank" rel="noopener noreferrer">GitHub: sentinel-jira-check</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-heading">Trust &amp; Legal</div>
+          <ul class="footer-links">
+            <li><a href="./privacy.html">Privacy Policy</a></li>
+            <li><a href="./terms.html">Terms of Service (EULA)</a></li>
+            <li><a href="./security.html">Security &amp; Data Residency</a></li>
+            <li><a href="./sla.html">Support &amp; SLA Statement</a></li>
+            <li><a href="./.well-known/security.txt">RFC 9116 <code>security.txt</code></a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Beardfuel Labs &middot; Zero cookies, zero analytics, zero external CDNs.</span>
+        <span>Last updated: December 19, 2026</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var STORAGE_KEY = 'sfl_rovo_readiness_checklist_v1';
+      var root = document.getElementById('rovoChecklist');
+      if (!root) return;
+
+      var checkboxes = Array.prototype.slice.call(root.querySelectorAll('input[type="checkbox"][data-check-id]'));
+      var counterEl = document.getElementById('rovoChecklistCounter');
+      var barEl = document.getElementById('rovoChecklistProgressBar');
+      var fillEl = document.getElementById('rovoChecklistProgressFill');
+      var previewEl = document.getElementById('rovoMdPreview');
+      var statusEl = document.getElementById('rovoCopyStatus');
+      var copyBtn = document.getElementById('copyRovoMdBtn');
+      var resetBtn = document.getElementById('resetRovoBtn');
+
+      function loadState() {
+        try {
+          var raw = window.localStorage.getItem(STORAGE_KEY);
+          if (!raw) return {};
+          var parsed = JSON.parse(raw);
+          return parsed && typeof parsed === 'object' ? parsed : {};
+        } catch (err) {
+          return {};
+        }
+      }
+
+      function saveState(state) {
+        try {
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (err) {
+          // Ignore storage restrictions in private browsing / sandboxed contexts.
+        }
+      }
+
+      function currentState() {
+        var state = {};
+        checkboxes.forEach(function (cb) {
+          var id = cb.getAttribute('data-check-id');
+          if (id && cb.checked) state[id] = true;
+        });
+        return state;
+      }
+
+      function buildMarkdown() {
+        var total = checkboxes.length;
+        var done = checkboxes.filter(function (cb) { return cb.checked; }).length;
+        var pct = total > 0 ? Math.round((done / total) * 100) : 0;
+        var verdict = done === total ? 'READY FOR ROVO PILOT SIGN-OFF' : 'IN PROGRESS — HOLD ORG-WIDE ROLLOUT';
+        var lines = [
+          '# Atlassian Rovo AI — Pre-Rollout Sign-Off Checklist',
+          '',
+          '- **Status:** ' + verdict,
+          '- **Progress:** ' + done + ' / ' + total + ' completed (' + pct + '%)',
+          '- **Source Guide:** https://beardfuellabs.com/rovo-readiness.html',
+          ''
+        ];
+
+        var groups = Array.prototype.slice.call(root.querySelectorAll('.checklist-group'));
+        groups.forEach(function (group) {
+          var title = group.getAttribute('data-group') || 'Checklist';
+          lines.push('## ' + title);
+          var items = Array.prototype.slice.call(group.querySelectorAll('.checklist-item'));
+          items.forEach(function (item) {
+            var cb = item.querySelector('input[type="checkbox"]');
+            var labelEl = item.querySelector('.checklist-item-title');
+            if (!cb || !labelEl) return;
+            var mark = cb.checked ? 'x' : ' ';
+            lines.push('- [' + mark + '] ' + (labelEl.textContent || '').trim());
+          });
+          lines.push('');
+        });
+
+        lines.push('**Reviewer:** ____________________  **Date:** ______________');
+        return lines.join('\n').trim() + '\n';
+      }
+
+      function updateUI() {
+        var total = checkboxes.length;
+        var done = 0;
+        checkboxes.forEach(function (cb) {
+          var item = cb.closest('.checklist-item');
+          if (cb.checked) {
+            done += 1;
+            if (item) item.classList.add('is-checked');
+          } else {
+            if (item) item.classList.remove('is-checked');
+          }
+        });
+
+        var pct = total > 0 ? Math.round((done / total) * 100) : 0;
+        var complete = total > 0 && done === total;
+
+        if (counterEl) {
+          counterEl.textContent = done + ' / ' + total + ' completed (' + pct + '%)';
+          counterEl.classList.toggle('is-complete', complete);
+        }
+        if (barEl) {
+          barEl.setAttribute('aria-valuenow', String(done));
+          barEl.setAttribute('aria-valuemax', String(total));
+        }
+        if (fillEl) {
+          fillEl.style.width = pct + '%';
+          fillEl.classList.toggle('is-complete', complete);
+        }
+        if (previewEl) {
+          previewEl.textContent = buildMarkdown();
+        }
+      }
+
+      function fallbackCopy(text) {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.top = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        var ok = false;
+        try {
+          ok = document.execCommand('copy');
+        } catch (err) {
+          ok = false;
+        }
+        document.body.removeChild(ta);
+        return ok;
+      }
+
+      function showStatus(msg) {
+        if (!statusEl) return;
+        statusEl.textContent = msg;
+        window.setTimeout(function () {
+          if (statusEl.textContent === msg) statusEl.textContent = '';
+        }, 2800);
+      }
+
+      var saved = loadState();
+      checkboxes.forEach(function (cb) {
+        var id = cb.getAttribute('data-check-id');
+        if (id && saved[id]) cb.checked = true;
+        cb.addEventListener('change', function () {
+          saveState(currentState());
+          updateUI();
+        });
+      });
+
+      if (resetBtn) {
+        resetBtn.addEventListener('click', function () {
+          checkboxes.forEach(function (cb) { cb.checked = false; });
+          saveState({});
+          updateUI();
+          showStatus('Checklist reset.');
+        });
+      }
+
+      if (copyBtn) {
+        copyBtn.addEventListener('click', function () {
+          var md = buildMarkdown();
+          if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+            navigator.clipboard.writeText(md).then(function () {
+              showStatus('Sign-off Markdown copied!');
+            }).catch(function () {
+              showStatus(fallbackCopy(md) ? 'Sign-off Markdown copied!' : 'Open preview below to copy.');
+            });
+          } else {
+            showStatus(fallbackCopy(md) ? 'Sign-off Markdown copied!' : 'Open preview below to copy.');
+          }
+        });
+      }
+
+      updateUI();
+    })();
+  </script>
+</body>
+</html>

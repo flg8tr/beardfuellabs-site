@@ -1,0 +1,581 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>2026 Jira Cloud Enforced Limits Guide &amp; Remediation Checklist — Beardfuel Labs</title>
+  <meta name="description" content="Complete reference for Jira Cloud March and September 2026 enforced configuration caps: 700 fields, 150 work types, 50 permission grants, 15,000 releases, 10,000 components, 20,000 field options, and 100 priorities. Includes an interactive browser-local remediation checklist." />
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+  <link rel="canonical" href="https://beardfuellabs.com/limits-2026.html" />
+  <meta property="og:title" content="2026 Jira Cloud Enforced Limits Guide &amp; Interactive Remediation Checklist" />
+  <meta property="og:description" content="Reference every March &amp; September 2026 Jira Cloud hard configuration cap and track remediation locally with zero external egress." />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Beardfuel Labs" />
+  <meta property="og:url" content="https://beardfuellabs.com/limits-2026.html" />
+  <link rel="stylesheet" href="./styles.css" />
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "TechArticle",
+      "headline": "2026 Jira Cloud Enforced Limits Guide & Interactive Remediation Checklist",
+      "description": "Technical guide covering all March and September 2026 Jira Cloud enforced configuration limits, read-only audit scope coverage, and an interactive browser-local remediation checklist.",
+      "url": "https://beardfuellabs.com/limits-2026.html",
+      "mainEntityOfPage": "https://beardfuellabs.com/limits-2026.html",
+      "datePublished": "2026-12-19",
+      "dateModified": "2026-12-19",
+      "proficiencyLevel": "Intermediate",
+      "author": {
+        "@type": "Organization",
+        "name": "Beardfuel Labs",
+        "url": "https://beardfuellabs.com/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Beardfuel Labs",
+        "url": "https://beardfuellabs.com/"
+      },
+      "about": [
+        "Jira Cloud 2026 enforced limits",
+        "Atlassian Forge read-only governance",
+        "Jira Cloud configuration hygiene"
+      ]
+    }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="./index.html" aria-label="Beardfuel Labs Home">
+        <span class="brand-mark brand-mark-studio" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 64 64" fill="none">
+            <path d="M32 6L12 14v15.2c0 12.7 8.4 24.3 20 27.3 11.6-3 20-14.6 20-27.3V14L32 6z" fill="#0052CC" />
+            <path d="M21 25h22l4 0c-0.9 3.6-3.7 5.8-7.4 6.2L37.5 34v5.5H42v3.5H22v-3.5h4.5V34l-2.1-2.8C20.7 30.8 18 28.6 17 25h4z" fill="#FFFFFF" />
+            <rect x="27" y="21" width="10" height="2.6" rx="1.3" fill="#CCE0FF" />
+          </svg>
+        </span>
+        <span>Beardfuel Labs</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a class="nav-link" href="./index.html">Overview</a>
+        <a class="nav-link active" href="./limits-2026.html" aria-current="page">Limits Guide</a>
+        <a class="nav-link" href="./rovo-readiness.html">Rovo Readiness</a>
+        <a class="nav-link" href="./compare.html">Compare</a>
+        <a class="nav-link" href="./calculator.html">Risk Calculator</a>
+        <a class="nav-link" href="./cli.html">CLI</a>
+        <a class="nav-link" href="./partners.html">Partners</a>
+        <a class="nav-link" href="./index.html#trust-center">Trust Center</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero hero-compact">
+      <div class="container">
+        <div class="hero-eyebrow">
+          <span class="badge badge-brand">2026 Limits Reference &middot; Interactive Checklist &middot; 100% Browser-Local</span>
+        </div>
+        <h1>2026 Jira Cloud Enforced Limits Guide &amp; Interactive Remediation Checklist</h1>
+        <p class="hero-lead">
+          Atlassian introduced two waves of hard configuration limits across Jira Cloud in <strong>March 2026</strong> and <strong>September 2026</strong>. Use this guide to audit every enforced cap, understand why strict read-only auditing covers 6 of 7 limits live in Sentinel Governance Auditor v1.3, and work through a local remediation checklist persisted only in your browser.
+        </p>
+        <div class="btn-group">
+          <a class="btn btn-primary" href="./calculator.html">Model Your Limits in Calculator &rarr;</a>
+          <a class="btn btn-secondary" href="./rovo-readiness.html">Rovo AI Readiness Guide</a>
+          <a class="btn btn-secondary" href="./cli.html">Open-Source CLI</a>
+          <a class="btn btn-subtle" href="https://github.com/flg8tr/sentinel-jira-check" target="_blank" rel="noopener noreferrer">GitHub Repo &nearr;</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top: 28px;">
+      <div class="container container-narrow">
+        <nav class="article-toc mb-3" aria-label="On this page">
+          <span class="article-toc-label">On this page</span>
+          <a href="#caps-table">7 Enforced 2026 Caps</a>
+          <a href="#read-only-coverage">Why v1.3 Audits 6 of 7 Live</a>
+          <a href="#wave-breakdown">March vs. September Waves</a>
+          <a href="#checklist">Interactive Checklist</a>
+          <a href="#next-steps">Audit Tools &amp; Next Steps</a>
+        </nav>
+
+        <section id="caps-table" class="mb-3">
+          <h2>March &amp; September 2026 Jira Cloud Enforced Limits Table</h2>
+          <p class="text-secondary text-sm mt-1 mb-2">
+            These hard configuration ceilings apply across Jira Cloud spaces, permission schemes, contexts, and sites. Sites exceeding a cap lose the ability to create new entities of that type until usage is brought back beneath the threshold, and Jira Cloud Standard plans do not include Atlassian Site Optimizer for proximity tracking.
+          </p>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Configuration Entity</th>
+                  <th>Hard Limit</th>
+                  <th>Scope</th>
+                  <th>Enforcement Wave</th>
+                  <th>Sentinel v1.3 Live Audit</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Fields</strong> (custom &amp; system context)</td>
+                  <td class="num">700</td>
+                  <td>Per space</td>
+                  <td><span class="badge badge-amber">March 2026</span></td>
+                  <td><span class="badge badge-green">Audited Live</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Work Types</strong></td>
+                  <td class="num">150</td>
+                  <td>Per space</td>
+                  <td><span class="badge badge-amber">March 2026</span></td>
+                  <td><span class="badge badge-green">Audited Live</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Permission Grants</strong></td>
+                  <td class="num">50</td>
+                  <td>Per permission</td>
+                  <td><span class="badge badge-brand">September 2026</span></td>
+                  <td><span class="badge badge-green">Audited Live</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Releases / Versions</strong></td>
+                  <td class="num">15,000</td>
+                  <td>Per space</td>
+                  <td><span class="badge badge-brand">September 2026</span></td>
+                  <td><span class="badge badge-green">Audited Live</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Components</strong></td>
+                  <td class="num">10,000</td>
+                  <td>Per space</td>
+                  <td><span class="badge badge-brand">September 2026</span></td>
+                  <td><span class="badge badge-green">Audited Live</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Priorities</strong></td>
+                  <td class="num">100</td>
+                  <td>Per site</td>
+                  <td><span class="badge badge-brand">September 2026</span></td>
+                  <td><span class="badge badge-green">Audited Live</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Field Options</strong></td>
+                  <td class="num">20,000</td>
+                  <td>Per context</td>
+                  <td><span class="badge badge-brand">September 2026</span></td>
+                  <td><span class="badge badge-neutral">Deferred (see below)</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="read-only-coverage" class="mb-3">
+          <div class="callout callout-amber">
+            <strong>Important Scope Note &mdash; Sentinel Governance Auditor v1.3 audits 6 of these 7 limits live:</strong>
+            To maintain zero write privileges and clear enterprise security review on the first pass, v1.3 uses strictly read-only Jira Cloud scopes. Auditing <strong>20,000 field options per context</strong> live through the Jira Cloud REST API currently requires the elevated <code>manage:jira-configuration</code> scope. Rather than introducing an admin-write scope that weakens read-only trust, live field-option counting is intentionally deferred. You can still model peak field options manually inside the <a href="./calculator.html"><strong>2026 Limits &amp; Rovo Risk Calculator</strong></a> and track cleanup in the checklist below.
+          </div>
+        </section>
+
+        <section id="wave-breakdown" class="mb-3">
+          <h2>What Breaks When Teams Hit Each Wave</h2>
+          <div class="grid-2 mt-2">
+            <article class="card">
+              <span class="badge badge-amber mb-1">Wave 1 &middot; March 2026</span>
+              <h3>Space-Level Schema Sprawl</h3>
+              <p class="text-secondary text-sm">
+                <strong>700 fields per space</strong> and <strong>150 work types per space</strong> block self-service teams and Data Center migrations first. Migrated spaces often inherit global field contexts where unused custom fields quietly push every space over the 700-field ceiling.
+              </p>
+              <p class="text-secondary text-sm">
+                <em>First fix:</em> Replace global field contexts with explicit space/project contexts, trash legacy fields, and consolidate duplicate work types into shared schemes before adding new templates.
+              </p>
+            </article>
+
+            <article class="card">
+              <span class="badge badge-brand mb-1">Wave 2 &middot; September 2026</span>
+              <h3>Grants, Lists &amp; Site-Wide Priorities</h3>
+              <p class="text-secondary text-sm">
+                <strong>50 grants per permission</strong> trips permission schemes stuffed with individual user accounts instead of groups or project roles. Meanwhile, automated release pipelines and legacy imports drive <strong>15,000 releases</strong>, <strong>10,000 components</strong>, <strong>20,000 field options per context</strong>, and <strong>100 site priorities</strong>.
+              </p>
+              <p class="text-secondary text-sm">
+                <em>First fix:</em> Swap individual-user grants for role/group grants, archive stale versions and components, and merge redundant priority names across teams.
+              </p>
+            </article>
+          </div>
+        </section>
+
+        <section id="checklist" class="mb-3">
+          <h2>Interactive 2026 Limits Remediation Checklist</h2>
+          <p class="text-secondary text-sm mt-1 mb-2">
+            Progress is saved automatically in your browser via <code>localStorage</code> with zero network calls and zero analytics. Copy a clean Markdown version anytime for Jira tickets, change-control records, or migration statements of work.
+          </p>
+
+          <div class="checklist-card" id="limitsChecklist">
+            <div class="checklist-header">
+              <strong>Remediation Progress</strong>
+              <span class="checklist-counter" id="checklistCounter" aria-live="polite">0 / 12 completed (0%)</span>
+            </div>
+            <div class="checklist-progress" role="progressbar" aria-valuemin="0" aria-valuemax="12" aria-valuenow="0" id="checklistProgressBar" aria-label="2026 limits remediation progress">
+              <div class="checklist-progress-fill" id="checklistProgressFill"></div>
+            </div>
+
+            <div class="checklist-toolbar">
+              <button type="button" class="btn btn-primary btn-sm" id="copyChecklistMdBtn">Copy Markdown Checklist</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="resetChecklistBtn">Reset Checklist</button>
+              <span class="copy-status" id="checklistCopyStatus" role="status" aria-live="polite"></span>
+            </div>
+
+            <div class="checklist-group" data-group="Baseline &amp; Discovery">
+              <div class="checklist-group-title">1. Baseline &amp; Discovery</div>
+              <div class="checklist-items">
+                <label class="checklist-item">
+                  <input type="checkbox" data-check-id="lim-baseline-cli" />
+                  <span class="checklist-item-body">
+                    <span class="checklist-item-title">Export a read-only baseline of current configuration counts</span>
+                    <span class="checklist-item-desc">Run <code>npx sentinel-jira-check --markdown</code> or inspect Sentinel Governance Auditor v1.3 results across all spaces before making schema changes.</span>
+                  </span>
+                </label>
+                <label class="checklist-item">
+                  <input type="checkbox" data-check-id="lim-baseline-calc" />
+                  <span class="checklist-item-body">
+                    <span class="checklist-item-title">Flag every space or scheme at 70%+ (Amber) or 90%+ (Critical) utilization</span>
+                    <span class="checklist-item-desc">Enter peak counts into the Risk Calculator to prioritize the March 2026 and September 2026 caps closest to enforcement.</span>
+                  </span>
+                </label>
+              </div>
+            </div>
+
+            <div class="checklist-group" data-group="March 2026 Enforced Caps">
+              <div class="checklist-group-title">2. March 2026 Enforced Caps</div>
+              <div class="checklist-items">
+                <label class="checklist-item">
+                  <input type="checkbox" data-check-id="lim-fields-contexts" />
+                  <span class="checklist-item-body">
+                    <span class="checklist-item-title">Scope global custom fields down to active spaces (Cap: 700 fields / space)</span>
+                    <span class="checklist-item-desc">Audit fields with global contexts that appear in spaces where they are never populated; restrict contexts or move unused fields to Trash.</span>
+                  </span>
+                </label>
+                <label class="checklist-item">
+                  <input type="checkbox" data-check-id="lim-fields-dupes" />
+                  <span class="checklist-item-body">
+                    <span class="checklist-item-title">Consolidate duplicate custom fields (e.g., &ldquo;Team&rdquo;, &ldquo;Story Points v2&rdquo;, &ldquo;Legacy ID&rdquo;)</span>
+                    <span class="checklist-item-desc">Backfill values into one canonical field, update JQL filters/automation rules, and schedule redundant definitions for deletion after a soak window.</span>
+                  </span>
+                </label>
+                <label class="checklist-item">
+                  <input type="checkbox" data-check-id="lim-work-types" />
+                  <span class="checklist-item-body">
+                    <span class="checklist-item-title">Trim unused work types from schemes (Cap: 150 work types / space)</span>
+                    <span class="checklist-item-desc">Identify work types with zero items created in the past 12 months, remap any remaining items, and remove retired types from space schemes.</span>
+                  </span>
+                </label>
+              </div>
+            </div>
+
+            <div class="checklist-group" data-group="September 2026 Enforced Caps">
+              <div class="checklist-group-title">3. September 2026 Enforced Caps</div>
+              <div class="checklist-items">
+                <label class="checklist-item">
+                  <input type="checkbox" data-check-id="lim-perm-grants" />
+                  <span class="checklist-item-body">
+                    <span class="checklist-item-title">Replace individual-user grants with roles or groups (Cap: 50 grants / permission)</span>
+                    <span class="checklist-item-desc">Audit every permission scheme where <code>Browse Projects</code>, <code>Create Issues</code>, or <code>Edit Issues</code> approaches 50 distinct grant entries.</span>
+                  </span>
+                </label>
+                <label class="checklist-item">
+                  <input type="checkbox" data-check-id="lim-releases" />
+                  <span class="checklist-item-body">
+                    <span class="checklist-item-title">Archive and merge legacy CI/CD releases (Cap: 15,000 releases / space)</span>
+                    <span class="checklist-item-desc">Stop creating per-commit versions in Jira; merge obsolete build versions or move old release artifacts outside Jira versions.</span>
+                  </span>
+                </label>
+                <label class="checklist-item">
+                  <input type="checkbox" data-check-id="lim-components" />
+                  <span class="checklist-item-body">
+                    <span class="checklist-item-title">Prune abandoned or one-off components (Cap: 10,000 components / space)</span>
+                    <span class="checklist-item-desc">Retire components with zero open issues, fold microservice sub-components into higher-level ownership tags, and document component owners.</span>
+                  </span>
+                </label>
+                <label class="checklist-item">
+                  <input type="checkbox" data-check-id="lim-priorities" />
+                  <span class="checklist-item-body">
+                    <span class="checklist-item-title">Standardize site-wide priorities (Cap: 100 priorities / site)</span>
+                    <span class="checklist-item-desc">Eliminate project-specific priority aliases (e.g., &ldquo;P0-TeamA&rdquo;, &ldquo;Sev1-Legacy&rdquo;) using priority schemes mapped to a clean global taxonomy.</span>
+                  </span>
+                </label>
+                <label class="checklist-item">
+                  <input type="checkbox" data-check-id="lim-field-options" />
+                  <span class="checklist-item-body">
+                    <span class="checklist-item-title">Manually verify peak select-list field options (Cap: 20,000 options / context)</span>
+                    <span class="checklist-item-desc">Because live reading requires elevated <code>manage:jira-configuration</code> scope (deferred in v1.3), spot-check large customer/asset dropdowns in Jira Admin UI and disable stale options.</span>
+                  </span>
+                </label>
+              </div>
+            </div>
+
+            <div class="checklist-group" data-group="Verification &amp; Ongoing Guardrails">
+              <div class="checklist-group-title">4. Verification &amp; Ongoing Guardrails</div>
+              <div class="checklist-items">
+                <label class="checklist-item">
+                  <input type="checkbox" data-check-id="lim-verify-rerun" />
+                  <span class="checklist-item-body">
+                    <span class="checklist-item-title">Re-run read-only audit &amp; archive change-control evidence</span>
+                    <span class="checklist-item-desc">Save a post-cleanup Markdown or RFC-4180 CSV snapshot proving all monitored caps sit safely below 70% ahead of migration or audit sign-off.</span>
+                  </span>
+                </label>
+                <label class="checklist-item">
+                  <input type="checkbox" data-check-id="lim-verify-policy" />
+                  <span class="checklist-item-body">
+                    <span class="checklist-item-title">Establish weekly drift review &amp; intake approval for new fields/schemes</span>
+                    <span class="checklist-item-desc">Require admin approval before adding global custom field contexts, new priorities, or per-user permission grants; pair with the <a href="./rovo-readiness.html">Rovo AI Readiness Checklist</a>.</span>
+                  </span>
+                </label>
+              </div>
+            </div>
+
+            <details class="md-preview">
+              <summary>Preview Markdown export</summary>
+              <pre><code id="checklistMdPreview"></code></pre>
+            </details>
+          </div>
+        </section>
+
+        <section id="next-steps">
+          <div class="card card-muted">
+            <h3>Turn this checklist into continuous, read-only visibility</h3>
+            <p class="text-secondary text-sm mt-1">
+              Model remediation impact in our browser-local Risk Calculator, double-check anonymous schemes and shared JQL filters before enabling Atlassian Rovo AI, or run our open-source CLI against any Jira Cloud site.
+            </p>
+            <div class="btn-group mt-2">
+              <a class="btn btn-primary btn-sm" href="./calculator.html">Launch Risk Calculator</a>
+              <a class="btn btn-secondary btn-sm" href="./rovo-readiness.html">Rovo AI Readiness Guide &rarr;</a>
+              <a class="btn btn-secondary btn-sm" href="./compare.html">Compare Options</a>
+              <a class="btn btn-secondary btn-sm" href="./cli.html">Open-Source CLI Docs</a>
+              <a class="btn btn-secondary btn-sm" href="./partners.html">Partner Migration Kit</a>
+              <a class="btn btn-subtle btn-sm" href="https://github.com/flg8tr/sentinel-jira-check" target="_blank" rel="noopener noreferrer">GitHub: sentinel-jira-check &nearr;</a>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-heading">Beardfuel Labs</div>
+          <p class="text-sm text-secondary" style="max-width:340px;">
+            Autonomous Cloud Governance &amp; Security Software Studio. Publisher of <strong>Sentinel Governance &amp; Hygiene Auditor</strong> for Jira Cloud &mdash; built natively on Atlassian Forge with zero external egress.
+          </p>
+          <p class="text-sm text-secondary mt-1">
+            General: <a href="mailto:hello@beardfuellabs.com">hello@beardfuellabs.com</a>
+          </p>
+        </div>
+        <div>
+          <div class="footer-heading">Tools &amp; Guides</div>
+          <ul class="footer-links">
+            <li><a href="./index.html">Homepage &amp; Overview</a></li>
+            <li><a href="./limits-2026.html">2026 Enforced Limits Guide</a></li>
+            <li><a href="./rovo-readiness.html">Rovo AI Readiness Guide</a></li>
+            <li><a href="./compare.html">Governance Comparison</a></li>
+            <li><a href="./calculator.html">2026 Limits &amp; Rovo Risk Calculator</a></li>
+            <li><a href="./cli.html">Open-Source <code>sentinel-jira-check</code> CLI</a></li>
+            <li><a href="./partners.html">Solution Partner Co-Sell &amp; NFR Kit</a></li>
+            <li><a href="https://github.com/flg8tr/sentinel-jira-check" target="_blank" rel="noopener noreferrer">GitHub: sentinel-jira-check</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-heading">Trust &amp; Legal</div>
+          <ul class="footer-links">
+            <li><a href="./privacy.html">Privacy Policy</a></li>
+            <li><a href="./terms.html">Terms of Service (EULA)</a></li>
+            <li><a href="./security.html">Security &amp; Data Residency</a></li>
+            <li><a href="./sla.html">Support &amp; SLA Statement</a></li>
+            <li><a href="./.well-known/security.txt">RFC 9116 <code>security.txt</code></a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Beardfuel Labs &middot; Zero cookies, zero analytics, zero external CDNs.</span>
+        <span>Last updated: December 19, 2026</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var STORAGE_KEY = 'sfl_limits_2026_checklist_v1';
+      var root = document.getElementById('limitsChecklist');
+      if (!root) return;
+
+      var checkboxes = Array.prototype.slice.call(root.querySelectorAll('input[type="checkbox"][data-check-id]'));
+      var counterEl = document.getElementById('checklistCounter');
+      var barEl = document.getElementById('checklistProgressBar');
+      var fillEl = document.getElementById('checklistProgressFill');
+      var previewEl = document.getElementById('checklistMdPreview');
+      var statusEl = document.getElementById('checklistCopyStatus');
+      var copyBtn = document.getElementById('copyChecklistMdBtn');
+      var resetBtn = document.getElementById('resetChecklistBtn');
+
+      function loadState() {
+        try {
+          var raw = window.localStorage.getItem(STORAGE_KEY);
+          if (!raw) return {};
+          var parsed = JSON.parse(raw);
+          return parsed && typeof parsed === 'object' ? parsed : {};
+        } catch (err) {
+          return {};
+        }
+      }
+
+      function saveState(state) {
+        try {
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (err) {
+          // Ignore storage restrictions in private browsing / sandboxed contexts.
+        }
+      }
+
+      function currentState() {
+        var state = {};
+        checkboxes.forEach(function (cb) {
+          var id = cb.getAttribute('data-check-id');
+          if (id && cb.checked) state[id] = true;
+        });
+        return state;
+      }
+
+      function buildMarkdown() {
+        var total = checkboxes.length;
+        var done = checkboxes.filter(function (cb) { return cb.checked; }).length;
+        var pct = total > 0 ? Math.round((done / total) * 100) : 0;
+        var lines = [
+          '# 2026 Jira Cloud Enforced Limits — Remediation Checklist',
+          '',
+          '- **Progress:** ' + done + ' / ' + total + ' completed (' + pct + '%)',
+          '- **Source Guide:** https://beardfuellabs.com/limits-2026.html',
+          '- **Note:** Sentinel Governance Auditor v1.3 audits 6 of 7 caps live using strictly read-only scopes; field options (20,000/context) requires `manage:jira-configuration` and is verified manually.',
+          ''
+        ];
+
+        var groups = Array.prototype.slice.call(root.querySelectorAll('.checklist-group'));
+        groups.forEach(function (group) {
+          var title = group.getAttribute('data-group') || 'Checklist';
+          lines.push('## ' + title);
+          var items = Array.prototype.slice.call(group.querySelectorAll('.checklist-item'));
+          items.forEach(function (item) {
+            var cb = item.querySelector('input[type="checkbox"]');
+            var labelEl = item.querySelector('.checklist-item-title');
+            if (!cb || !labelEl) return;
+            var mark = cb.checked ? 'x' : ' ';
+            lines.push('- [' + mark + '] ' + (labelEl.textContent || '').trim());
+          });
+          lines.push('');
+        });
+
+        return lines.join('\n').trim() + '\n';
+      }
+
+      function updateUI() {
+        var total = checkboxes.length;
+        var done = 0;
+        checkboxes.forEach(function (cb) {
+          var item = cb.closest('.checklist-item');
+          if (cb.checked) {
+            done += 1;
+            if (item) item.classList.add('is-checked');
+          } else {
+            if (item) item.classList.remove('is-checked');
+          }
+        });
+
+        var pct = total > 0 ? Math.round((done / total) * 100) : 0;
+        var complete = total > 0 && done === total;
+
+        if (counterEl) {
+          counterEl.textContent = done + ' / ' + total + ' completed (' + pct + '%)';
+          counterEl.classList.toggle('is-complete', complete);
+        }
+        if (barEl) {
+          barEl.setAttribute('aria-valuenow', String(done));
+          barEl.setAttribute('aria-valuemax', String(total));
+        }
+        if (fillEl) {
+          fillEl.style.width = pct + '%';
+          fillEl.classList.toggle('is-complete', complete);
+        }
+        if (previewEl) {
+          previewEl.textContent = buildMarkdown();
+        }
+      }
+
+      function fallbackCopy(text) {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.top = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        var ok = false;
+        try {
+          ok = document.execCommand('copy');
+        } catch (err) {
+          ok = false;
+        }
+        document.body.removeChild(ta);
+        return ok;
+      }
+
+      function showStatus(msg) {
+        if (!statusEl) return;
+        statusEl.textContent = msg;
+        window.setTimeout(function () {
+          if (statusEl.textContent === msg) statusEl.textContent = '';
+        }, 2800);
+      }
+
+      var saved = loadState();
+      checkboxes.forEach(function (cb) {
+        var id = cb.getAttribute('data-check-id');
+        if (id && saved[id]) cb.checked = true;
+        cb.addEventListener('change', function () {
+          saveState(currentState());
+          updateUI();
+        });
+      });
+
+      if (resetBtn) {
+        resetBtn.addEventListener('click', function () {
+          checkboxes.forEach(function (cb) { cb.checked = false; });
+          saveState({});
+          updateUI();
+          showStatus('Checklist reset.');
+        });
+      }
+
+      if (copyBtn) {
+        copyBtn.addEventListener('click', function () {
+          var md = buildMarkdown();
+          if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+            navigator.clipboard.writeText(md).then(function () {
+              showStatus('Markdown checklist copied!');
+            }).catch(function () {
+              showStatus(fallbackCopy(md) ? 'Markdown checklist copied!' : 'Open preview below to copy.');
+            });
+          } else {
+            showStatus(fallbackCopy(md) ? 'Markdown checklist copied!' : 'Open preview below to copy.');
+          }
+        });
+      }
+
+      updateUI();
+    })();
+  </script>
+</body>
+</html>
