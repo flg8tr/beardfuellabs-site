@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>sentinel-jira-check CLI v0.2.0 &amp; CI Gate Guide — Beardfuel Labs</title>
-  <meta name="description" content="Run sentinel-jira-check v0.2.0 locally or in GitHub Actions CI gates (--fail-on-critical --github-summary) to audit Jira Cloud 2026 enforced configuration caps and Rovo AI exposure with zero telemetry." />
+  <title>sentinel-jira-check CLI v0.3.0 &amp; CI Gate Guide — Beardfuel Labs</title>
+  <meta name="description" content="Run sentinel-jira-check v0.3.0 locally or in GitHub Actions CI gates (--fail-on-critical --github-summary) to audit Jira Cloud 2026 enforced configuration caps and Rovo AI exposure with zero telemetry." />
   <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
   <link rel="canonical" href="https://beardfuellabs.com/cli.html" />
-  <meta property="og:title" content="sentinel-jira-check v0.2.0 Open-Source CLI &amp; CI Gate Guide — Beardfuel Labs" />
-  <meta property="og:description" content="Run sentinel-jira-check v0.2.0 locally or in GitHub Actions CI gates with --fail-on-critical and --github-summary. Zero telemetry." />
+  <meta property="og:title" content="sentinel-jira-check v0.3.0 Open-Source CLI &amp; CI Gate Guide — Beardfuel Labs" />
+  <meta property="og:description" content="Run sentinel-jira-check v0.3.0 locally or in GitHub Actions CI gates with --fail-on-critical and --github-summary. Zero telemetry." />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Beardfuel Labs" />
   <meta property="og:url" content="https://beardfuellabs.com/cli.html" />
@@ -46,9 +46,9 @@
     <section class="hero hero-compact">
       <div class="container">
         <div class="hero-eyebrow">
-          <span class="badge badge-green">Open Source &middot; v0.2.0 &middot; 100% Local Read-Only Audit &middot; Zero Telemetry</span>
+          <span class="badge badge-green">Open Source &middot; v0.3.0 &middot; 100% Local Read-Only Audit &middot; Zero Telemetry</span>
         </div>
-        <h1>Free Open-Source CLI: <code>sentinel-jira-check</code> v0.2.0</h1>
+        <h1>Free Open-Source CLI: <code>sentinel-jira-check</code> v0.3.0</h1>
         <p class="hero-lead">
           Published by <strong>Beardfuel Labs</strong>. Run a 10-second, 100% local read-only health check on your Jira Cloud instance for <strong>Rovo AI public exposure</strong>, <strong>2026 enforced configuration caps</strong>, and unused custom fields &mdash; or enforce automated CI governance gates with <code>--fail-on-critical</code> and <code>--github-summary</code>.
         </p>
@@ -67,7 +67,7 @@
 
         <div class="code-block">
           <div class="code-header">
-            <span>bash &middot; npx (v0.2.0)</span>
+            <span>bash &middot; npx (v0.3.0)</span>
             <button type="button" class="copy-btn" data-copy-target="cmdNpx">Copy</button>
           </div>
           <pre><code id="cmdNpx"># Instant offline demo report (no Jira credentials required)
@@ -79,14 +79,14 @@ JIRA_EMAIL="you@company.com" \
 JIRA_API_TOKEN="&lt;api-token&gt;" \
 npx sentinel-jira-check --markdown &gt; jira-readiness-report.md
 
-# v0.2.0 CI gate mode: fail non-zero on critical findings
+# v0.3.0 CI gate mode: fail non-zero on critical findings
 JIRA_SITE="your-site.atlassian.net" \
 JIRA_EMAIL="you@company.com" \
 JIRA_API_TOKEN="&lt;api-token&gt;" \
 npx sentinel-jira-check --fail-on-critical</code></pre>
         </div>
 
-        <h2 class="mt-3">Automated GitHub Actions CI Gate (v0.2.0)</h2>
+        <h2 class="mt-3">Automated GitHub Actions CI Gate (v0.3.0)</h2>
         <p class="text-secondary text-sm mt-1">Schedule a weekly read-only Jira Cloud governance check directly in GitHub Actions. Combine <code>--fail-on-critical</code> and <code>--github-summary</code> to fail the run on critical Rovo exposures or 2026 limit breaches and publish a Markdown report straight to the GitHub Job Summary tab.</p>
 
         <div class="code-block">
@@ -113,19 +113,60 @@ jobs:
         with:
           node-version: 22
 
-      - name: Run sentinel-jira-check v0.2.0 CI Gate
+      - name: Run sentinel-jira-check v0.3.0 CI Gate
         env:
           JIRA_SITE: ${{ secrets.JIRA_SITE }}
           JIRA_EMAIL: ${{ secrets.JIRA_EMAIL }}
           JIRA_API_TOKEN: ${{ secrets.JIRA_API_TOKEN }}
         run: |
-          npx sentinel-jira-check@0.2.0 \
+          npx sentinel-jira-check@0.3.0 \
             --fail-on-critical \
             --github-summary</code></pre>
         </div>
 
         <div class="callout mt-2 mb-3">
-          <strong>Key v0.2.0 Flags:</strong> <code>--fail-on-critical</code> exits non-zero when critical exposures (such as anonymous <code>Anyone</code> permission schemes or breached hard limits) are detected. <code>--github-summary</code> writes the formatted Markdown readiness table directly to <code>$GITHUB_STEP_SUMMARY</code> with zero external uploads.
+          <strong>Key v0.3.0 Flags:</strong> <code>--fail-on-critical</code> exits non-zero when critical exposures (such as anonymous <code>Anyone</code> permission schemes or breached hard limits) are detected. <code>--github-summary</code> writes the formatted Markdown readiness table directly to <code>$GITHUB_STEP_SUMMARY</code> with zero external uploads. <code>--sarif</code> prints valid SARIF v2.1.0 JSON to stdout for GitHub Code Scanning (actionable findings only; <code>OK</code> limit checks are omitted).
+        </div>
+
+        <h2 class="mt-3">GitHub Code Scanning via SARIF v2.1.0 (v0.3.0)</h2>
+        <p class="text-secondary text-sm mt-1">Pipe <code>--sarif</code> output into GitHub Code Scanning so Rovo exposures and 2026 limit breaches appear as alerts in your repository's <strong>Security &rarr; Code scanning</strong> tab. The report is uploaded only to your own GitHub repository &mdash; never to Beardfuel Labs.</p>
+
+        <div class="code-block">
+          <div class="code-header">
+            <span>.github/workflows/jira-code-scanning.yml</span>
+            <button type="button" class="copy-btn" data-copy-target="cmdSarifYaml">Copy</button>
+          </div>
+          <pre><code id="cmdSarifYaml">name: Jira Cloud Code Scanning
+
+on:
+  schedule:
+    - cron: '0 13 * * 1' # Mondays 13:00 UTC
+  workflow_dispatch:
+
+permissions:
+  security-events: write
+
+jobs:
+  jira-sarif:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Generate SARIF report
+        env:
+          JIRA_SITE: ${{ secrets.JIRA_SITE }}
+          JIRA_EMAIL: ${{ secrets.JIRA_EMAIL }}
+          JIRA_API_TOKEN: ${{ secrets.JIRA_API_TOKEN }}
+        run: npx --yes sentinel-jira-check@0.3.0 --sarif --github-summary &gt; sentinel-jira-check.sarif
+
+      - name: Upload SARIF to GitHub Code Scanning
+        uses: github/codeql-action/upload-sarif@v3
+        with:
+          sarif_file: sentinel-jira-check.sarif
+          category: sentinel-jira-check</code></pre>
         </div>
 
         <h2 class="mt-3">Run Directly from the Public GitHub Repository</h2>
@@ -139,15 +180,17 @@ jobs:
           <pre><code id="cmdClone"># Clone the public repo and inspect the source
 git clone https://github.com/flg8tr/sentinel-jira-check.git
 cd sentinel-jira-check
+npm install
+npm run build
 
 # Run the offline demo locally
-node bin/sentinel-jira-check.js --demo
+node dist/cli.js --demo
 
 # Run a live read-only audit and save a Markdown report
 JIRA_SITE="your-site.atlassian.net" \
 JIRA_EMAIL="you@company.com" \
 JIRA_API_TOKEN="&lt;api-token&gt;" \
-node bin/sentinel-jira-check.js --markdown &gt; jira-readiness-report.md</code></pre>
+node dist/cli.js --markdown &gt; jira-readiness-report.md</code></pre>
         </div>
 
         <div class="callout callout-green mt-2 mb-3">

@@ -128,51 +128,208 @@
   <main id="main-content">
     <section class="hero">
       <div class="container">
-        <div class="hero-eyebrow">
-          <span class="badge badge-brand">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
-              <path d="M7 11V7a5 5 0 0 1 10 0v4" />
-            </svg>
-            Beardfuel Labs &middot; Autonomous Cloud Governance &amp; Security Software Studio
-          </span>
-        </div>
+        <div class="hero-split">
+          <div>
+            <div class="hero-eyebrow">
+              <span class="badge badge-brand">
+                <span class="status-dot-live" aria-hidden="true"></span>
+                Beardfuel Labs &middot; Zero-Egress Cloud Governance Studio
+              </span>
+            </div>
 
-        <h1>Zero-Egress Cloud Governance &amp; Security Software</h1>
-        <p class="hero-lead">
-          <strong>Beardfuel Labs</strong> engineers least-privilege, read-only governance software for modern cloud platforms. Our flagship Atlassian Marketplace application &mdash; <strong>Sentinel Governance &amp; Hygiene Auditor</strong> &mdash; tracks 2026 Jira Cloud enforced limits, audits Rovo AI permission and JQL filter exposure, and monitors drift natively inside Atlassian Forge with zero external data egress.
-        </p>
+            <h1>
+              Zero-Egress Cloud Governance<br />
+              <span class="hero-gradient-text">Built for 2026 Jira &amp; Rovo AI</span>
+            </h1>
+            <p class="hero-lead">
+              <strong>Beardfuel Labs</strong> ships least-privilege, read-only security software for modern cloud platforms. Our flagship Atlassian Forge app &mdash; <strong>Sentinel Governance &amp; Hygiene Auditor</strong> &mdash; monitors 2026 enforced limits, catches Rovo AI leaks, and generates CISO-ready remediation playbooks with zero data leaving Atlassian.
+            </p>
 
-        <div class="btn-group">
-          <a class="btn btn-primary" href="./calculator.html">
-            Launch 2026 Limits &amp; Rovo Risk Calculator
-            <span aria-hidden="true">&rarr;</span>
-          </a>
-          <a class="btn btn-secondary" href="./cli.html">Open-Source CLI v0.2.0</a>
-          <a class="btn btn-secondary" href="./partners.html">Solution Partner Kit</a>
-          <a class="btn btn-subtle" href="#contact">Contact Studio</a>
-        </div>
+            <div class="btn-group">
+              <a class="btn btn-primary" href="./calculator.html">
+                Launch Risk Calculator
+                <span aria-hidden="true">&rarr;</span>
+              </a>
+              <a class="btn btn-secondary" href="./cli.html">CLI v0.3.0 (SARIF)</a>
+              <a class="btn btn-secondary" href="./security-questionnaire.html">CISO Questionnaire</a>
+              <a class="btn btn-subtle" href="#contact">Contact</a>
+            </div>
 
-        <div class="hero-meta">
-          <span class="hero-meta-item">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-            </svg>
-            Runs on Atlassian &middot; 0 external domains in <code>manifest.yml</code>
-          </span>
-          <span class="hero-meta-item">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <circle cx="12" cy="12" r="10" />
-              <path d="M12 6v6l4 2" />
-            </svg>
-            Works on Jira Cloud Standard, Premium &amp; Enterprise
-          </span>
-          <span class="hero-meta-item">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <polyline points="20 6 9 17 4 12" />
-            </svg>
-            Free for 0&ndash;10 users (Standard Edition)
-          </span>
+            <div class="hero-meta">
+              <span class="hero-meta-item">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                </svg>
+                Runs on Atlassian &middot; 0 external domains
+              </span>
+              <span class="hero-meta-item">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10" />
+                  <path d="M12 6v6l4 2" />
+                </svg>
+                Standard, Premium &amp; Enterprise
+              </span>
+              <span class="hero-meta-item">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+                Free 0&ndash;10 seats (Standard)
+              </span>
+            </div>
+          </div>
+
+          <aside class="console-deck" aria-label="Interactive Sentinel Governance Preview Console">
+            <div class="console-header">
+              <span class="console-dots" aria-hidden="true">
+                <span class="console-dot console-dot-r"></span>
+                <span class="console-dot console-dot-y"></span>
+                <span class="console-dot console-dot-g"></span>
+              </span>
+              <div class="console-tabs" role="tablist" aria-label="Sentinel preview views">
+                <button type="button" class="console-tab active" role="tab" aria-selected="true" aria-controls="panel-limits" id="tab-limits" data-console-tab="limits">2026 Limits</button>
+                <button type="button" class="console-tab" role="tab" aria-selected="false" aria-controls="panel-rovo" id="tab-rovo" data-console-tab="rovo">Rovo Shield</button>
+                <button type="button" class="console-tab" role="tab" aria-selected="false" aria-controls="panel-cli" id="tab-cli" data-console-tab="cli">CLI v0.3.0</button>
+              </div>
+            </div>
+
+            <div class="console-body">
+              <div class="console-panel" id="panel-limits" role="tabpanel" aria-labelledby="tab-limits" data-console-panel="limits">
+                <div class="console-score-bar">
+                  <div>
+                    <div class="console-score-label">Sample Tenant Health Score</div>
+                    <div class="console-score-value">
+                      <span id="consoleScoreNum">62</span>
+                      <span style="font-size:0.9rem; font-weight:600; color:#94A3B8;">/ 100</span>
+                      <span class="console-score-pill" id="consoleScorePill">3 AT RISK</span>
+                    </div>
+                  </div>
+                  <button type="button" class="console-sim-btn" id="btnSimulateFix">Simulate Remediation</button>
+                </div>
+
+                <div class="console-metrics" id="consoleMetrics">
+                  <div class="console-metric-row" data-risk-val="46 / 50" data-risk-pct="92" data-risk-cls="crit" data-risk-chip="CRITICAL" data-fix-val="18 / 50" data-fix-pct="36" data-fix-cls="ok" data-fix-chip="OK">
+                    <div class="console-metric-top">
+                      <span>Permission Grants <span style="color:#64748B;">(Sept 2026)</span></span>
+                      <span class="console-metric-val"><span class="m-num">46 / 50</span><span class="console-chip crit">CRITICAL</span></span>
+                    </div>
+                    <div class="console-bar-track"><div class="console-bar-fill crit" style="width:92%;"></div></div>
+                  </div>
+
+                  <div class="console-metric-row" data-risk-val="128 / 150" data-risk-pct="85" data-risk-cls="warn" data-risk-chip="WARNING" data-fix-val="72 / 150" data-fix-pct="48" data-fix-cls="ok" data-fix-chip="OK">
+                    <div class="console-metric-top">
+                      <span>Work Types / Space <span style="color:#64748B;">(Mar 2026)</span></span>
+                      <span class="console-metric-val"><span class="m-num">128 / 150</span><span class="console-chip warn">WARNING</span></span>
+                    </div>
+                    <div class="console-bar-track"><div class="console-bar-fill warn" style="width:85%;"></div></div>
+                  </div>
+
+                  <div class="console-metric-row" data-risk-val="612 / 700" data-risk-pct="87" data-risk-cls="warn" data-risk-chip="WARNING" data-fix-val="340 / 700" data-fix-pct="49" data-fix-cls="ok" data-fix-chip="OK">
+                    <div class="console-metric-top">
+                      <span>Custom Fields / Space <span style="color:#64748B;">(Mar 2026)</span></span>
+                      <span class="console-metric-val"><span class="m-num">612 / 700</span><span class="console-chip warn">WARNING</span></span>
+                    </div>
+                    <div class="console-bar-track"><div class="console-bar-fill warn" style="width:87%;"></div></div>
+                  </div>
+
+                  <div class="console-metric-row" data-risk-val="4,200 / 15,000" data-risk-pct="28" data-risk-cls="ok" data-risk-chip="OK" data-fix-val="4,200 / 15,000" data-fix-pct="28" data-fix-cls="ok" data-fix-chip="OK">
+                    <div class="console-metric-top">
+                      <span>Releases / Space <span style="color:#64748B;">(Sept 2026)</span></span>
+                      <span class="console-metric-val"><span class="m-num">4,200 / 15,000</span><span class="console-chip ok">OK</span></span>
+                    </div>
+                    <div class="console-bar-track"><div class="console-bar-fill ok" style="width:28%;"></div></div>
+                  </div>
+
+                  <div class="console-metric-row" data-risk-val="1,850 / 10,000" data-risk-pct="19" data-risk-cls="ok" data-risk-chip="OK" data-fix-val="1,850 / 10,000" data-fix-pct="19" data-fix-cls="ok" data-fix-chip="OK">
+                    <div class="console-metric-top">
+                      <span>Components / Space <span style="color:#64748B;">(Sept 2026)</span></span>
+                      <span class="console-metric-val"><span class="m-num">1,850 / 10,000</span><span class="console-chip ok">OK</span></span>
+                    </div>
+                    <div class="console-bar-track"><div class="console-bar-fill ok" style="width:19%;"></div></div>
+                  </div>
+
+                  <div class="console-metric-row" data-risk-val="24 / 100" data-risk-pct="24" data-risk-cls="ok" data-risk-chip="OK" data-fix-val="24 / 100" data-fix-pct="24" data-fix-cls="ok" data-fix-chip="OK">
+                    <div class="console-metric-top">
+                      <span>Site Priorities <span style="color:#64748B;">(Sept 2026)</span></span>
+                      <span class="console-metric-val"><span class="m-num">24 / 100</span><span class="console-chip ok">OK</span></span>
+                    </div>
+                    <div class="console-bar-track"><div class="console-bar-fill ok" style="width:24%;"></div></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="console-panel" id="panel-rovo" role="tabpanel" aria-labelledby="tab-rovo" data-console-panel="rovo" hidden>
+                <div class="console-score-bar">
+                  <div>
+                    <div class="console-score-label">Pre-Rovo Exposure Scan</div>
+                    <div class="console-score-value" style="font-size:1.25rem;">
+                      <span>2 High &middot; 1 Medium</span>
+                      <span class="console-score-pill" style="background:rgba(239,68,68,0.22);color:#FCA5A5;border-color:rgba(239,68,68,0.38);">HIGH RISK</span>
+                    </div>
+                  </div>
+                  <span style="font-size:11.5px; color:#94A3B8;">Click row for P0 path</span>
+                </div>
+
+                <div class="console-rovo-list">
+                  <button type="button" class="console-rovo-item is-selected" data-rovo-path="Settings &gt; Issues &gt; Permission schemes &gt; Legacy Public Portal Scheme" data-rovo-action="Remove the Anyone grant on Browse Projects and Create Issues. Replace with authenticated project roles or a JSM portal.">
+                    <div>
+                      <div class="console-rovo-title">Legacy Public Portal Scheme</div>
+                      <div class="console-rovo-sub">Anonymous permission scheme &middot; Anyone: Browse &amp; Create</div>
+                    </div>
+                    <span class="console-chip crit">HIGH</span>
+                  </button>
+
+                  <button type="button" class="console-rovo-item" data-rovo-path="Filters &gt; View all filters &gt; All Open Escalations &gt; Edit permissions" data-rovo-action="Remove the Public (internet-wide) share permission and scope the filter to internal support groups before Rovo AI indexing.">
+                    <div>
+                      <div class="console-rovo-title">All Open Escalations</div>
+                      <div class="console-rovo-sub">Globally public JQL filter (#10402)</div>
+                    </div>
+                    <span class="console-chip crit">HIGH</span>
+                  </button>
+
+                  <button type="button" class="console-rovo-item" data-rovo-path="Filters &gt; View all filters &gt; Q4 Customer Roadmap &gt; Edit permissions" data-rovo-action="Review contractor and guest membership inside All Logged-In Users. Confirm intentional visibility before enabling Rovo search.">
+                    <div>
+                      <div class="console-rovo-title">Q4 Customer Roadmap</div>
+                      <div class="console-rovo-sub">Org-wide shared JQL filter (#10849)</div>
+                    </div>
+                    <span class="console-chip warn">MEDIUM</span>
+                  </button>
+                </div>
+
+                <div class="console-rovo-detail" id="consoleRovoDetail">
+                  <strong>P0 Jira Path:</strong> Settings &gt; Issues &gt; Permission schemes &gt; Legacy Public Portal Scheme<br />
+                  Remove the Anyone grant on Browse Projects and Create Issues. Replace with authenticated project roles or a JSM portal.
+                </div>
+              </div>
+
+              <div class="console-panel" id="panel-cli" role="tabpanel" aria-labelledby="tab-cli" data-console-panel="cli" hidden>
+                <div class="console-terminal" aria-label="Example sentinel-jira-check v0.3.0 SARIF terminal output">
+                  <div><span class="t-prompt">$</span> npx sentinel-jira-check <span class="t-flag">--demo --sarif --fail-on-critical</span></div>
+                  <div class="t-dim"># Zero runtime deps &middot; Zero telemetry &middot; Read-only GET</div>
+                  <div style="margin-top:8px;">{</div>
+                  <div>&nbsp;&nbsp;"version": <span style="color:#6EE7B7;">"2.1.0"</span>,</div>
+                  <div>&nbsp;&nbsp;"runs": [{</div>
+                  <div>&nbsp;&nbsp;&nbsp;&nbsp;"tool": { "driver": { "name": "sentinel-jira-check", "version": "0.3.0" } },</div>
+                  <div>&nbsp;&nbsp;&nbsp;&nbsp;"results": [</div>
+                  <div>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="t-err">"level": "error"</span> &nbsp;&nbsp;<span class="t-dim">// anonymous_permission_scheme</span></div>
+                  <div>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="t-err">"level": "error"</span> &nbsp;&nbsp;<span class="t-dim">// public_filter (#10402)</span></div>
+                  <div>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="t-warn">"level": "warning"</span> <span class="t-dim">// 3 limit / org-wide alerts</span></div>
+                  <div>&nbsp;&nbsp;&nbsp;&nbsp;]</div>
+                  <div>&nbsp;&nbsp;}]</div>
+                  <div>}</div>
+                  <div style="margin-top:8px;"><span class="t-err">exit code 2</span> <span class="t-dim">&middot; 5 actionable SARIF alerts ready for GitHub Code Scanning</span></div>
+                </div>
+                <div class="console-cli-bar">
+                  <button type="button" class="console-sim-btn" id="btnCopyCli">Copy Command</button>
+                  <a href="./cli.html" style="font-size:12.5px; color:#7CC4FF; font-weight:600;">Full SARIF CI YAML &rarr;</a>
+                </div>
+              </div>
+
+              <div class="console-footer-note">
+                <span>Interactive sample data &middot; 100% browser-local</span>
+                <span>0 external requests</span>
+              </div>
+            </div>
+          </aside>
         </div>
       </div>
     </section>
@@ -186,9 +343,10 @@
         </div>
 
         <div class="gallery-grid">
-          <figure class="gallery-card">
+          <figure class="gallery-card gallery-card-interactive" tabindex="0" role="button" aria-label="Expand 2026 Enforced Limits Radar screenshot" data-lightbox-index="0" data-lightbox-src="./assets/limits-radar.jpg" data-lightbox-title="2026 Enforced Limits Radar" data-lightbox-caption="Real-time proximity tracking for 6 read-only caps: permission grants, work types, custom fields, releases, components, and site priorities.">
             <div class="gallery-media">
               <img src="./assets/limits-radar.jpg" alt="2026 Enforced Jira Cloud Limits Radar showing 6 of 6 live read-only checks including permission grants, work types, custom fields, releases, components, and site priorities" width="1344" height="756" loading="lazy" decoding="async" />
+              <span class="gallery-expand-hint" aria-hidden="true">Expand &nearr;</span>
             </div>
             <figcaption class="gallery-caption">
               <span class="gallery-caption-title">2026 Enforced Limits Radar</span>
@@ -196,9 +354,10 @@
             </figcaption>
           </figure>
 
-          <figure class="gallery-card">
+          <figure class="gallery-card gallery-card-interactive" tabindex="0" role="button" aria-label="Expand Rovo AI Public Exposure Shield screenshot" data-lightbox-index="1" data-lightbox-src="./assets/rovo-shield.jpg" data-lightbox-title="Rovo AI Public Exposure Shield" data-lightbox-caption="Flags anonymous Anyone permission schemes, globally public JQL filters, and org-wide shared filters before Rovo AI indexing starts.">
             <div class="gallery-media">
               <img src="./assets/rovo-shield.jpg" alt="Atlassian Rovo AI Exposure and Hygiene Shield showing health score, public exposures, filter-protected fields, unused candidates, and severity-ranked findings" width="1344" height="756" loading="lazy" decoding="async" />
+              <span class="gallery-expand-hint" aria-hidden="true">Expand &nearr;</span>
             </div>
             <figcaption class="gallery-caption">
               <span class="gallery-caption-title">Rovo AI Public Exposure Shield</span>
@@ -206,9 +365,10 @@
             </figcaption>
           </figure>
 
-          <figure class="gallery-card">
+          <figure class="gallery-card gallery-card-interactive" tabindex="0" role="button" aria-label="Expand Executive CISO Markdown Audit Pack screenshot" data-lightbox-index="2" data-lightbox-src="./assets/executive-pack.jpg" data-lightbox-title="Executive CISO Markdown Audit Pack" data-lightbox-caption="Pair a 12-week health trend with paste-ready Markdown summaries, P0–P3 remediation playbooks, and status-coded field cleanup recommendations.">
             <div class="gallery-media">
               <img src="./assets/executive-pack.jpg" alt="Executive CISO and Partner Audit Pack showing 12-week health score trend, estimated admin time saved, and paste-ready Markdown cleanup recommendations" width="1344" height="756" loading="lazy" decoding="async" />
+              <span class="gallery-expand-hint" aria-hidden="true">Expand &nearr;</span>
             </div>
             <figcaption class="gallery-caption">
               <span class="gallery-caption-title">Executive CISO Markdown Audit Pack</span>
@@ -216,9 +376,10 @@
             </figcaption>
           </figure>
 
-          <figure class="gallery-card">
+          <figure class="gallery-card gallery-card-interactive" tabindex="0" role="button" aria-label="Expand Zero-Egress Runs on Atlassian Architecture diagram" data-lightbox-index="3" data-lightbox-src="./assets/zero-egress-architecture.jpg" data-lightbox-title="Zero-Egress Runs on Atlassian Architecture" data-lightbox-caption="Strictly read-only GET calls run inside Atlassian Forge (nodejs24.x) with encrypted @forge/kvs storage and zero external domains.">
             <div class="gallery-media">
               <img src="./assets/zero-egress-architecture.jpg" alt="Zero-Egress Architecture diagram showing Jira Cloud REST API v3 read-only GET calls into Atlassian Forge Node.js 24 and site-isolated Forge KVS storage with zero external connections" width="1344" height="756" loading="lazy" decoding="async" />
+              <span class="gallery-expand-hint" aria-hidden="true">Expand &nearr;</span>
             </div>
             <figcaption class="gallery-caption">
               <span class="gallery-caption-title">Zero-Egress Runs on Atlassian Architecture</span>
@@ -228,7 +389,7 @@
         </div>
 
         <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px 24px;" class="mt-2">
-          <p class="gallery-note" style="margin:0;">Visuals illustrate Sentinel Governance &amp; Hygiene Auditor v1.3/v1.4 capabilities on sample data.</p>
+          <p class="gallery-note" style="margin:0;">Visuals illustrate Sentinel Governance &amp; Hygiene Auditor v1.3&ndash;v1.5 capabilities on sample data. Click any visual to inspect fullscreen.</p>
           <a class="text-sm" href="./compare.html"><strong>Compare Site Optimizer vs. External SaaS vs. Sentinel &rarr;</strong></a>
         </div>
       </div>
@@ -272,10 +433,10 @@
           </article>
 
           <article class="card card-interactive">
-            <span class="badge badge-green mb-1">Open Source &middot; v0.2.0</span>
+            <span class="badge badge-green mb-1">Open Source &middot; v0.3.0</span>
             <h3><code>sentinel-jira-check</code> CLI</h3>
-            <p class="text-secondary text-sm">Run a 10-second local health check or wire automated CI quality gates using <code>--fail-on-critical --github-summary</code> with zero telemetry sent to Beardfuel Labs.</p>
-            <p class="mt-2"><a href="./cli.html"><strong>CLI Docs &amp; CI Gate YAML &rarr;</strong></a></p>
+            <p class="text-secondary text-sm">Run a 10-second local audit, CI gate (<code>--fail-on-critical</code>), or <strong>SARIF v2.1.0</strong> upload to GitHub Code Scanning with zero telemetry.</p>
+            <p class="mt-2"><a href="./cli.html"><strong>CLI Docs &amp; SARIF YAML &rarr;</strong></a></p>
           </article>
 
           <article class="card card-interactive">
@@ -317,6 +478,28 @@
           <p>Start free in sandboxes and small teams. All editions run natively inside Atlassian Forge with zero external egress and automatic Data Residency alignment.</p>
         </div>
 
+        <div class="pricing-controls" aria-label="Interactive Jira Cloud seat pricing estimator">
+          <div class="pricing-slider-wrap">
+            <div class="pricing-slider-top">
+              <label for="pricingSeatSlider" class="pricing-seats-readout">
+                Jira Cloud Seats: <span id="pricingSeatCount">250</span> users
+              </label>
+              <div class="seat-preset-group" role="group" aria-label="Seat count presets">
+                <button type="button" class="seat-preset" data-seats="10">10</button>
+                <button type="button" class="seat-preset" data-seats="50">50</button>
+                <button type="button" class="seat-preset is-active" data-seats="250">250</button>
+                <button type="button" class="seat-preset" data-seats="1000">1,000</button>
+              </div>
+            </div>
+            <input type="range" id="pricingSeatSlider" class="seat-slider" min="10" max="2000" step="10" value="250" aria-label="Number of Jira Cloud users" />
+          </div>
+
+          <div class="billing-toggle" role="group" aria-label="Billing cycle">
+            <button type="button" class="billing-btn is-active" data-billing="monthly" aria-pressed="true">Monthly</button>
+            <button type="button" class="billing-btn" data-billing="annual" aria-pressed="false">Annual (10&times; &middot; Save 2 mo)</button>
+          </div>
+        </div>
+
         <div class="grid-2">
           <article class="card">
             <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
@@ -328,6 +511,10 @@
               <span class="pricing-unit">/ user / month base</span>
             </div>
             <p class="pricing-sub">Free for 0&ndash;10 Jira Cloud users &middot; Base rate for 11+ seats</p>
+            <div class="pricing-live-total">
+              <span id="stdTotalLabel">Est. for 250 users (monthly)</span>
+              <span class="pricing-live-num" id="stdTotalVal">$187.50/mo</span>
+            </div>
             <ul class="check-list">
               <li>
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
@@ -354,6 +541,10 @@
               <span class="pricing-unit">/ user / month from user 1</span>
             </div>
             <p class="pricing-sub">Built for growing enterprises, audits &amp; post-migration guardrails</p>
+            <div class="pricing-live-total">
+              <span id="advTotalLabel">Est. for 250 users (monthly)</span>
+              <span class="pricing-live-num" id="advTotalVal">$262.50/mo</span>
+            </div>
             <ul class="check-list">
               <li>
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
@@ -361,18 +552,18 @@
               </li>
               <li>
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
-                <span><strong>RFC-4180 CSV Change-Control Exports</strong> for compliance sign-off and post-migration remediation logs.</span>
+                <span><strong>Executive CISO Audit Pack &amp; CSV</strong> with OWASP formula hardening and CAB-ready Markdown exports.</span>
               </li>
               <li>
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
-                <span><strong>Multi-Wave Limit Proximity Monitoring</strong> across custom fields, work types, grants, options, releases, and components.</span>
+                <span><strong>Multi-Wave Limit Proximity Monitoring</strong> across custom fields, work types, grants, releases, components, and priorities.</span>
               </li>
             </ul>
           </article>
         </div>
 
         <p class="text-secondary text-sm mt-2">
-          Estimate your monthly cost and audit hours saved using the <a href="./calculator.html"><strong>2026 Limits &amp; Rovo Risk Calculator</strong></a>, review our <a href="./compare.html"><strong>Jira Cloud governance comparison</strong></a>, or manage billing directly on the <a href="https://marketplace.atlassian.com/" target="_blank" rel="noopener noreferrer">Atlassian Marketplace</a>.
+          Base list-price estimator &mdash; final enterprise volume discounts and billing are managed directly on the <a href="https://marketplace.atlassian.com/" target="_blank" rel="noopener noreferrer">Atlassian Marketplace</a>. Need detailed risk modeling? Open the <a href="./calculator.html"><strong>2026 Limits &amp; Rovo Risk Calculator</strong></a> or <a href="./compare.html"><strong>governance comparison</strong></a>.
         </p>
       </div>
     </section>
@@ -447,7 +638,7 @@
           <div class="contact-card">
             <span class="contact-role">Open-Source CLI &amp; Issues</span>
             <a class="contact-email" href="https://github.com/flg8tr/sentinel-jira-check" target="_blank" rel="noopener noreferrer">github.com/flg8tr/sentinel-jira-check</a>
-            <p class="contact-desc">Source transparency, bug reports, and feature requests for <code>sentinel-jira-check</code> v0.2.0.</p>
+            <p class="contact-desc">Source transparency, bug reports, and feature requests for <code>sentinel-jira-check</code> v0.3.0 (SARIF).</p>
           </div>
         </div>
       </div>
@@ -548,5 +739,252 @@
       </div>
     </div>
   </footer>
+  <div class="lightbox-backdrop" id="galleryLightbox" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle" hidden>
+    <div class="lightbox-dialog">
+      <img class="lightbox-img" id="lightboxImg" src="./assets/limits-radar.jpg" alt="" />
+      <div class="lightbox-bar">
+        <div>
+          <div class="lightbox-title" id="lightboxTitle"></div>
+          <div class="lightbox-sub" id="lightboxCaption"></div>
+        </div>
+        <div class="lightbox-controls">
+          <button type="button" class="lightbox-btn" id="lightboxPrev" aria-label="Previous screenshot">&larr; Prev</button>
+          <button type="button" class="lightbox-btn" id="lightboxNext" aria-label="Next screenshot">Next &rarr;</button>
+          <button type="button" class="lightbox-btn" id="lightboxClose" aria-label="Close fullscreen preview">Close (Esc)</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // 1. Hero Sentinel Command Console Tabs
+      var tabs = document.querySelectorAll('[data-console-tab]');
+      var panels = document.querySelectorAll('[data-console-panel]');
+      Array.prototype.forEach.call(tabs, function (tab) {
+        tab.addEventListener('click', function () {
+          var target = tab.getAttribute('data-console-tab');
+          Array.prototype.forEach.call(tabs, function (t) {
+            var active = t === tab;
+            t.classList.toggle('active', active);
+            t.setAttribute('aria-selected', active ? 'true' : 'false');
+          });
+          Array.prototype.forEach.call(panels, function (p) {
+            p.hidden = p.getAttribute('data-console-panel') !== target;
+          });
+        });
+      });
+
+      // 2. Simulate Remediation toggle on 2026 Limits panel
+      var simBtn = document.getElementById('btnSimulateFix');
+      var scoreNum = document.getElementById('consoleScoreNum');
+      var scorePill = document.getElementById('consoleScorePill');
+      var metricRows = document.querySelectorAll('#consoleMetrics .console-metric-row');
+      var remediated = false;
+
+      if (simBtn && scoreNum && scorePill) {
+        simBtn.addEventListener('click', function () {
+          remediated = !remediated;
+          simBtn.classList.toggle('is-active', remediated);
+          simBtn.textContent = remediated ? 'Reset Sample Scan' : 'Simulate Remediation';
+          scoreNum.textContent = remediated ? '94' : '62';
+          scorePill.textContent = remediated ? 'ALL HEALTHY' : '3 AT RISK';
+          scorePill.classList.toggle('is-healthy', remediated);
+
+          Array.prototype.forEach.call(metricRows, function (row) {
+            var val = row.getAttribute(remediated ? 'data-fix-val' : 'data-risk-val') || '';
+            var pct = row.getAttribute(remediated ? 'data-fix-pct' : 'data-risk-pct') || '0';
+            var cls = row.getAttribute(remediated ? 'data-fix-cls' : 'data-risk-cls') || 'ok';
+            var chipText = row.getAttribute(remediated ? 'data-fix-chip' : 'data-risk-chip') || 'OK';
+
+            var numEl = row.querySelector('.m-num');
+            var chipEl = row.querySelector('.console-chip');
+            var fillEl = row.querySelector('.console-bar-fill');
+            if (numEl) numEl.textContent = val;
+            if (chipEl) {
+              chipEl.textContent = chipText;
+              chipEl.className = 'console-chip ' + cls;
+            }
+            if (fillEl) {
+              fillEl.className = 'console-bar-fill ' + cls;
+              fillEl.style.width = pct + '%';
+            }
+          });
+        });
+      }
+
+      // 3. Rovo Shield clickable P0 Jira click-paths
+      var rovoItems = document.querySelectorAll('.console-rovo-item');
+      var rovoDetail = document.getElementById('consoleRovoDetail');
+      Array.prototype.forEach.call(rovoItems, function (item) {
+        item.addEventListener('click', function () {
+          Array.prototype.forEach.call(rovoItems, function (i) {
+            i.classList.toggle('is-selected', i === item);
+          });
+          if (!rovoDetail) return;
+          var pathText = item.getAttribute('data-rovo-path') || '';
+          var actionText = item.getAttribute('data-rovo-action') || '';
+          while (rovoDetail.firstChild) {
+            rovoDetail.removeChild(rovoDetail.firstChild);
+          }
+          var strong = document.createElement('strong');
+          strong.textContent = 'P0 Jira Path: ';
+          rovoDetail.appendChild(strong);
+          rovoDetail.appendChild(document.createTextNode(pathText));
+          rovoDetail.appendChild(document.createElement('br'));
+          rovoDetail.appendChild(document.createTextNode(actionText));
+        });
+      });
+
+      // 4. One-click Copy CLI command
+      var copyCliBtn = document.getElementById('btnCopyCli');
+      if (copyCliBtn) {
+        copyCliBtn.addEventListener('click', function () {
+          var cmd = 'npx sentinel-jira-check --demo --sarif --fail-on-critical';
+          function finish(ok) {
+            copyCliBtn.textContent = ok ? 'Copied!' : 'Copy Manually';
+            window.setTimeout(function () {
+              copyCliBtn.textContent = 'Copy Command';
+            }, 2000);
+          }
+          if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+            navigator.clipboard.writeText(cmd).then(function () { finish(true); }).catch(function () { finish(false); });
+          } else {
+            finish(false);
+          }
+        });
+      }
+
+      // 5. Cinema Lightbox for 2x2 Visual Showcase
+      var galleryCards = Array.prototype.slice.call(document.querySelectorAll('[data-lightbox-src]'));
+      var lightbox = document.getElementById('galleryLightbox');
+      var lightboxImg = document.getElementById('lightboxImg');
+      var lightboxTitle = document.getElementById('lightboxTitle');
+      var lightboxCaption = document.getElementById('lightboxCaption');
+      var lightboxPrev = document.getElementById('lightboxPrev');
+      var lightboxNext = document.getElementById('lightboxNext');
+      var lightboxClose = document.getElementById('lightboxClose');
+      var activeIdx = 0;
+      var lastTrigger = null;
+
+      function renderSlide(idx) {
+        if (!galleryCards.length || !lightboxImg || !lightboxTitle || !lightboxCaption) return;
+        activeIdx = (idx + galleryCards.length) % galleryCards.length;
+        var card = galleryCards[activeIdx];
+        lightboxImg.setAttribute('src', card.getAttribute('data-lightbox-src') || '');
+        var imgInner = card.querySelector('img');
+        lightboxImg.setAttribute('alt', imgInner ? imgInner.getAttribute('alt') || '' : '');
+        lightboxTitle.textContent = (card.getAttribute('data-lightbox-title') || '') + ' (' + (activeIdx + 1) + '/' + galleryCards.length + ')';
+        lightboxCaption.textContent = card.getAttribute('data-lightbox-caption') || '';
+      }
+
+      function openLightbox(idx, trigger) {
+        if (!lightbox) return;
+        lastTrigger = trigger || null;
+        renderSlide(idx);
+        lightbox.hidden = false;
+        document.body.style.overflow = 'hidden';
+        if (lightboxClose) lightboxClose.focus();
+      }
+
+      function closeLightbox() {
+        if (!lightbox || lightbox.hidden) return;
+        lightbox.hidden = true;
+        document.body.style.overflow = '';
+        if (lastTrigger && typeof lastTrigger.focus === 'function') {
+          lastTrigger.focus();
+        }
+      }
+
+      galleryCards.forEach(function (card, idx) {
+        card.addEventListener('click', function () {
+          openLightbox(idx, card);
+        });
+        card.addEventListener('keydown', function (ev) {
+          if (ev.key === 'Enter' || ev.key === ' ') {
+            ev.preventDefault();
+            openLightbox(idx, card);
+          }
+        });
+      });
+
+      if (lightboxPrev) lightboxPrev.addEventListener('click', function () { renderSlide(activeIdx - 1); });
+      if (lightboxNext) lightboxNext.addEventListener('click', function () { renderSlide(activeIdx + 1); });
+      if (lightboxClose) lightboxClose.addEventListener('click', closeLightbox);
+      if (lightbox) {
+        lightbox.addEventListener('click', function (ev) {
+          if (ev.target === lightbox) closeLightbox();
+        });
+      }
+      document.addEventListener('keydown', function (ev) {
+        if (!lightbox || lightbox.hidden) return;
+        if (ev.key === 'Escape') closeLightbox();
+        if (ev.key === 'ArrowLeft') renderSlide(activeIdx - 1);
+        if (ev.key === 'ArrowRight') renderSlide(activeIdx + 1);
+      });
+
+      // 6. Interactive Dual-Edition Seat Pricing Estimator
+      var slider = document.getElementById('pricingSeatSlider');
+      var seatCountEl = document.getElementById('pricingSeatCount');
+      var presets = document.querySelectorAll('.seat-preset');
+      var billingBtns = document.querySelectorAll('.billing-btn');
+      var stdLabel = document.getElementById('stdTotalLabel');
+      var stdVal = document.getElementById('stdTotalVal');
+      var advLabel = document.getElementById('advTotalLabel');
+      var advVal = document.getElementById('advTotalVal');
+      var billing = 'monthly';
+
+      function fmtUsd(amount) {
+        return '$' + amount.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      }
+
+      function updatePricing() {
+        if (!slider) return;
+        var seats = parseInt(slider.value, 10) || 10;
+        if (seatCountEl) seatCountEl.textContent = seats.toLocaleString('en-US');
+
+        Array.prototype.forEach.call(presets, function (p) {
+          p.classList.toggle('is-active', parseInt(p.getAttribute('data-seats') || '0', 10) === seats);
+        });
+
+        var isAnnual = billing === 'annual';
+        var suffix = isAnnual ? '/yr' : '/mo';
+        var mult = isAnnual ? 10 : 1;
+        var periodWord = isAnnual ? 'annual, 10x' : 'monthly';
+
+        var stdMonthly = seats <= 10 ? 0 : seats * 0.75;
+        var advMonthly = seats * 1.05;
+
+        if (stdLabel) stdLabel.textContent = 'Est. for ' + seats.toLocaleString('en-US') + ' users (' + periodWord + ')';
+        if (stdVal) stdVal.textContent = stdMonthly === 0 ? 'Free' : fmtUsd(stdMonthly * mult) + suffix;
+        if (advLabel) advLabel.textContent = 'Est. for ' + seats.toLocaleString('en-US') + ' users (' + periodWord + ')';
+        if (advVal) advVal.textContent = fmtUsd(advMonthly * mult) + suffix;
+      }
+
+      if (slider) {
+        slider.addEventListener('input', updatePricing);
+        Array.prototype.forEach.call(presets, function (p) {
+          p.addEventListener('click', function () {
+            slider.value = p.getAttribute('data-seats') || '250';
+            updatePricing();
+          });
+        });
+        Array.prototype.forEach.call(billingBtns, function (b) {
+          b.addEventListener('click', function () {
+            billing = b.getAttribute('data-billing') === 'annual' ? 'annual' : 'monthly';
+            Array.prototype.forEach.call(billingBtns, function (btn) {
+              var active = btn === b;
+              btn.classList.toggle('is-active', active);
+              btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+            });
+            updatePricing();
+          });
+        });
+        updatePricing();
+      }
+    })();
+  </script>
 </body>
 </html>
