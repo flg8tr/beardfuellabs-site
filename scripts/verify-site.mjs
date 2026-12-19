@@ -117,21 +117,16 @@ if (headersTxt) {
 
 const redirectsTxt = readText('_redirects');
 if (redirectsTxt) {
-  for (const required of [
-    '/privacy',
-    '/terms',
-    '/security',
-    '/sla',
-    '/calculator',
-    '/limits',
-    '/rovo',
-    '/compare',
-    '/cli',
-    '/partners',
-    '/sentinel',
-  ]) {
+  for (const required of ['/limits', '/rovo', '/sentinel']) {
     if (!redirectsTxt.includes(required)) {
       fail(`_redirects missing route: ${required}`);
+    }
+  }
+  for (const rawLine of redirectsTxt.split(/\r?\n/)) {
+    const line = rawLine.trim();
+    if (!line || line.startsWith('#')) continue;
+    if (/^\/([a-z0-9-]+)\s+\/\1\.html\s+200\b/i.test(line)) {
+      fail(`_redirects self-loop rewrite conflicts with Cloudflare Pages Pretty URLs: ${line}`);
     }
   }
 }

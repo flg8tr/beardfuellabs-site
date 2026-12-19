@@ -1,11 +1,3 @@
-/privacy     /privacy.html        200
-/terms       /terms.html          200
-/security    /security.html       200
-/sla         /sla.html            200
-/calculator  /calculator.html     200
-/limits      /limits-2026.html    200
-/rovo        /rovo-readiness.html 200
-/compare     /compare.html        200
-/cli         /cli.html            200
-/partners    /partners.html       200
-/sentinel    /                    301
+/limits    /limits-2026    301
+/rovo      /rovo-readiness 301
+/sentinel  /               301
